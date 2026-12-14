@@ -1854,8 +1854,6 @@ function go(i){
   }
   if(t==='break'){
     setTimeout(()=>confettiBurst(70), 350);
-    const ta = el.querySelector('.toast-audio');
-    if(ta){ ta.currentTime = 0; ta.play().catch(()=>{}); }
   }
   if(t==='moment') setTimeout(()=>confettiBurst(50), 400);
   if(t==='anniv'){
