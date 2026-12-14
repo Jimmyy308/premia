@@ -368,6 +368,10 @@ button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;posi
 }
 @keyframes letterIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
 .winner-trophy{font-size:54px;margin-top:12px;filter:drop-shadow(0 0 24px rgba(246,226,122,.7));animation:float 3s ease-in-out infinite}
+.det-task{display:none;margin-top:24px;max-width:680px;border:1px solid rgba(212,175,55,.45);border-radius:18px;padding:18px 28px;background:rgba(212,175,55,.08);text-align:center}
+.det-task.on{display:block;animation:winnerIn .6s cubic-bezier(.18,1.3,.35,1) both}
+.det-task-label{font-size:12px;font-weight:800;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-light);margin-bottom:10px}
+.det-task-text{font-family:var(--serif);font-style:italic;font-size:clamp(16px,2.4vw,24px);line-height:1.5;color:var(--ink)}
 .reset-link{margin-top:16px;font-size:11px;color:rgba(183,168,127,.55);cursor:pointer;letter-spacing:.1em;text-decoration:underline dotted}
 .reset-link:hover{color:var(--muted)}
 .big-line{font-family:var(--serif);font-weight:900;font-size:clamp(34px,6vw,68px);margin-bottom:18px}
@@ -695,7 +699,7 @@ const CEREMONY = [
     desc:'Главные завозы года. То, что мы будем вспоминать и в 2027-м.',
     hint:'жми на карточку со значком ▶ или 📷 — зал смотрит плёнку завоза.',
     nominees:[
-      { name:'Настя', note:'описала пенис Ивана Невского', emoji:'🖊️' },
+      { name:'Настя', note:'описала пенис Ивана Невского', emoji:'🖊️', media:{ kind:'video', src:'media/zavoz-nastya.mp4', cap:'То самое описание. Теперь с доказательствами.' } },
       { name:'Саня и Марика', note:'неожиданный приезд', emoji:'👯', media:{ kind:'video', src:'media/zavoz-sanya-marika.mov', cap:'Неожиданный приезд Сани и Марики. Зал не успел подготовиться.' } },
       { name:'Саня', note:'делает татуировку', emoji:'💉' },
       { name:'Антон', note:'послал Безрукова нахуй', emoji:'🖕', media:{ kind:'video', src:'media/zavoz-bezrukov.mov', cap:'Антон посылает Безрукова нахуй. Одним сообщением. Навсегда.' } },
@@ -864,7 +868,7 @@ const CEREMONY = [
     hint:'жми на карточку со значком 📷 — зал смотрит тот самый скрин из чата.' },
 
   { type:'battle', title:'Кто круче?',
-    desc:'Выберите по одному чемпиону: одну девочку и одного мальчика. Они перекликаются друг с другом, остальные поддерживают громко и жмут кнопку на сайте за своих. Сначала орут девочки, потом мальчики. Микрофон замеряет любовь.',
+    desc:'Два чемпиона — девочка и мальчик, они перекликаются друг с другом. У каждой команды один человек у кнопки, остальные не жмут ничего — они орут поддержку: кнопка считает клики, микрофон считает крик. Сначала раунд девочек, потом мальчиков. Перед каждым раундом отсчёт «3, 2, 1 — жми!»: жмём только после сигнала, шесть секунд.',
     girls:'Девочки-красотки', boys:'Мальчики-красотки' },
 
   { type:'award', num:'09', title:'Пара года',
@@ -896,6 +900,7 @@ const CEREMONY = [
   { type:'break', kind:'drink',
     title:'Выпить за любовь!',
     text:'Бокалы вверх. За пары, которые прошли через многое — и остались вместе.',
+    audio:'media/vypem-za-lyubov.mp3',
     toasts:[
       'За Яну и Антона! Событие года, между прочим.',
       'За Саня и Марику! Легенда и человек-движ.',
@@ -992,15 +997,16 @@ const CEREMONY = [
     winner:'???', winnerLabel:'тайна года · голосование зала' },
 
   { type:'detective', num:'14', title:'Кто это сделал?',
-    desc:'Завоз описан одним предложением. Угадываем виновника всем залом. Кто не угадал — пьёт.',
+    desc:'Завоз описан одним предложением. Угадываем виновника всем залом. Кто не угадал — пьёт. У каждого дела есть задание — виновник исполняет его на сцене вместе с залом: смеёшься на задании — пьёшь сам.',
     cases:[
-      { t:'описал(а) пенис Ивана Невского', a:'Настя' },
-      { t:'апгрейднул(а) притон', a:'Вероничка' },
-      { t:'послал(а) Безрукова нахуй', a:'Антон' },
-      { t:'привез(ла) сестру', a:'Марика' },
-      { t:'подписал(а) Бетбум', a:'Ваня' },
-      { t:'обжиг(ла) попу решёткой', a:'Вадим' },
-      { t:'трогал(а) письку 13 января всем девочкам', a:'Яна' },
+      { t:'описал(а) пенис Ивана Невского', a:'Настя', task:'Встань, возьми Ваню за руку и скажи ему самое романтичное признание, на которое способна. Но одно слово в признании — из того самого описания Ивана Невского. Зал угадывает, какое именно.' },
+      { t:'апгрейднул(а) притон', a:'Вероничка', task:'Собери комиссию из трёх человек — Яна, Вадим и Ваня. За минуту презентуй им план апгрейда притона: три улучшения, показывай жестами. Комиссия голосует: апгрейд принят — все пьют за тебя, отклонён — пьёшь ты.' },
+      { t:'послал(а) Безрукова нахуй', a:'Антон', task:'Вызови на сцену Ваню. Встаньте лицом к лицу и на счёт «три» оба пошлите Безрукова нахуй — максимально артистично, как в кино. Зал криком решает, чей посыл был сильнее.' },
+      { t:'привез(ла) сестру', a:'Марика', task:'Выбери из зала «сестру» — любого, кто не ты. Выведи её за руку на сцену и представь залу тремя эпитетами. Зал повторяет каждый эпитет хором.' },
+      { t:'подписал(а) Бетбум', a:'Ваня', task:'Выбери двух «инвесторов» из зала и за минуту продай им Бетбум: что подписываем, какие бонусы. В конце — рукопожатие и подпись на ладошке. Инвесторы решают: вложились — все пьют, нет — пьёшь ты.' },
+      { t:'обжиг(ла) попу решёткой', a:'Вадим', task:'Мастер-класс. Выбери трёх учеников и покажи им, как правильно обращаться с решёткой, чтобы не обжечь попу. Ученики повторяют за тобой. Зал криком голосует, кто из них выжил.' },
+      { t:'трогал(а) письку 13 января всем девочкам', a:'Яна', task:'Выйди и торжественно пожми руку каждой девочке в зале — как на вручении. Каждая в ответ говорит тебе одно слово-комплимент.' },
+      { t:'принял(а) почести, лёжа пьяненьким', a:'Саня', task:'Сядь в центр и принимай почести. Выбери троих из зала — пусть по очереди присвоят тебе титул и назовут одно твоё достижение. Ты величественно киваешь. В конце назначь преемника — зал криком его утверждает.' },
     ] },
 
   { type:'award', num:'15', title:'Кто главная орлиха компании',
@@ -1297,6 +1303,7 @@ function slideHTML(s){
       <div class="winner-label">виновник завоза</div>
       <div class="winner-name gold-text det-name"></div>
       <div class="winner-trophy">🏆</div>
+      <div class="det-task"><div class="det-task-label">задание виновника</div><div class="det-task-text det-task-body"></div></div>
     </div>`;
 
   if(s.type==='anniv'){
@@ -1326,7 +1333,7 @@ function slideHTML(s){
       shout:`<div class="break-emoji">📣</div>`,
     }[s.kind] || '';
     let actions = '';
-    if(s.kind==='drink') actions = `<div class="break-actions"><button class="btn-gold small toast-btn">Сказать тост 🥂</button></div><div class="toast-line"></div>`;
+    if(s.kind==='drink') actions = `${s.audio?`<audio class="toast-audio" src="${s.audio}" preload="auto"></audio>`:''}<div class="break-actions">${s.audio?`<button class="btn-gold small music-btn">▶ Включить Игоря Николаева</button>`:''}<button class="btn-gold small toast-btn">Сказать тост 🥂</button></div><div class="toast-line"></div>`;
     if(s.kind==='zavoz'){
       const seg = 360/s.items.length;
       actions = `
@@ -1405,7 +1412,7 @@ function slideHTML(s){
       <div class="side boys"><div class="side-emoji">🤴</div><div class="side-name">${s.boys}</div><div class="side-score b-score">0</div></div>
     </div>
     <div class="battle-meter"><div class="bm-g"></div><div class="bm-b"></div></div>
-    <div class="battle-status">Выберите чемпионов: одну девочку и одного мальчика. Зал жмёт кнопку за своих. Жми «начать» — сначала девочки.</div>
+    <div class="battle-status">Чемпионы выбраны? По одному человеку от команды — к кнопке. Жми «Начать битву»: сначала отсчёт, потом шесть секунд на девочек.</div>
     <div class="break-actions battle-actions"><button class="btn-gold battle-btn">Начать битву ⚔️</button></div>
     <div class="battle-result">
       <div class="big-line gold-text battle-winner"></div>
@@ -1542,11 +1549,15 @@ CEREMONY.forEach((s,i)=>{
     const caseEl = el.querySelector('.det-case');
     const win = el.querySelector('.det-winner');
     const name = el.querySelector('.det-name');
+    const taskBody = el.querySelector('.det-task-body');
+    const taskCard = el.querySelector('.det-task');
     const btn = el.querySelector('.det-btn');
     let idx = 0, revealed = false;
     btn.onclick = ()=>{
       if(!revealed){
         name.textContent = s.cases[idx].a;
+        if(s.cases[idx].task){ taskBody.textContent = s.cases[idx].task; taskCard.classList.add('on'); }
+        else taskCard.classList.remove('on');
         win.classList.add('on');
         fanfare(); confettiBurst(160);
         revealed = true;
@@ -1568,6 +1579,14 @@ CEREMONY.forEach((s,i)=>{
       line.classList.remove('pop'); void line.offsetWidth; line.classList.add('pop');
       clink();
     };
+    const audio = el.querySelector('.toast-audio');
+    if(audio){
+      const mb = el.querySelector('.music-btn');
+      mb.onclick = ()=>{ if(audio.paused) audio.play().catch(()=>{}); else audio.pause(); };
+      audio.onplay = ()=>{ mb.textContent = '⏸ Пауза'; };
+      audio.onpause = ()=>{ mb.textContent = '▶ Продолжить'; };
+      audio.onended = ()=>{ mb.textContent = '▶ Ещё раз'; };
+    }
   }
   if(s.type==='break' && s.kind==='zavoz'){
     const wheel = el.querySelector('.swamp-wheel');
@@ -1713,17 +1732,30 @@ CEREMONY.forEach((s,i)=>{
     let phase='idle', g=0, b=0, phaseEnd=0, timer=null;
     const paint = ()=>{ const tot=(g+b)||1; mg.style.width=(g/tot*100)+'%'; mb.style.width=(b/tot*100)+'%'; gEl.textContent=Math.round(g); bEl.textContent=Math.round(b); };
     const add = v=>{ if(phase==='girls') g+=v; else if(phase==='boys') b+=v; paint(); };
-    const shout = side=>(side==='girls'?'Чемпионы перекликаются! Зал девочек орёт и жмёт кнопку! ':'Чемпионы перекликаются! Зал мальчиков орёт и жмёт кнопку! ');
+    const sideName = side=>side==='girls'?'девочек':'мальчиков';
+    const prepPhase = (side, note)=>{
+      phase='prep'; btn.textContent='Готовьтесь…';
+      let n=3;
+      status.textContent = (note||'') + 'Раунд ' + sideName(side) + '! Один жмакатель у кнопки. Старт через ' + n + '…';
+      timer = setInterval(()=>{
+        n--;
+        if(n>0) status.textContent = (note||'') + 'Раунд ' + sideName(side) + '! Один жмакатель у кнопки. Старт через ' + n + '…';
+        else {
+          clearInterval(timer); timer=null;
+          startPhase(side);
+        }
+      },1000);
+    };
     const startPhase = side=>{
       phase = side; phaseEnd = Date.now()+6000;
       btn.textContent = side==='girls' ? '👏 Хлопаю за девочек!' : '👏 Хлопаю за мальчиков!';
-      status.textContent = shout(side) + '6 сек';
+      status.textContent = 'ЖМИ И КРИЧИ! 6 сек';
       timer = setInterval(()=>{
         const leftMs = phaseEnd - Date.now();
-        if(leftMs>0) status.textContent = shout(side) + Math.ceil(leftMs/1000) + ' сек';
+        if(leftMs>0) status.textContent = 'ЖМИ И КРИЧИ! ' + Math.ceil(leftMs/1000) + ' сек';
         else {
           clearInterval(timer); timer=null;
-          if(side==='girls') startPhase('boys'); else finish();
+          if(side==='girls') prepPhase('boys', 'Стоп! Девочки: ' + Math.round(g) + '. '); else finish();
         }
       },250);
     };
@@ -1736,7 +1768,7 @@ CEREMONY.forEach((s,i)=>{
       fanfare(); confettiBurst(220);
     };
     btn.onclick = ()=>{
-      if(phase==='idle'){ startBattleMic(); startPhase('girls'); }
+      if(phase==='idle'){ startBattleMic(); prepPhase('girls'); }
       else if(phase==='girls'||phase==='boys') add(6);
     };
     el._battleReset = ()=>{
@@ -1745,7 +1777,7 @@ CEREMONY.forEach((s,i)=>{
       result.classList.remove('on'); actions.style.display='';
       winLine.textContent='';
       btn.textContent='Начать битву ⚔️';
-      status.textContent='Выберите чемпионов: одну девочку и одного мальчика. Зал жмёт кнопку за своих. Жми «начать» — сначала девочки.';
+      status.textContent='Чемпионы выбраны? По одному человеку от команды — к кнопке. Жми «Начать битву»: сначала отсчёт, потом шесть секунд на девочек.';
     };
     el._battleAdd = add;
     el._battlePhase = ()=>phase;
@@ -1790,7 +1822,7 @@ function go(i){
   const prevT = slides[cur].dataset.type;
   if(prevT==='battle') stopBattleMic();
   if(prevT==='slowdance'){ slides[cur].querySelector('.slow-audio').pause(); document.body.classList.remove('slow-mode'); slowPlaying=false; }
-  if(prevT==='break'){ const pa = slides[cur].querySelector('.dance-audio'); if(pa) pa.pause(); }
+  if(prevT==='break'){ slides[cur].querySelectorAll('.dance-audio,.toast-audio').forEach(a=>a.pause()); }
   slides[cur].classList.remove('active','play');
   slides[cur].querySelectorAll('video').forEach(v=>v.pause());
   cur = i;
@@ -1820,7 +1852,11 @@ function go(i){
     const r = el.querySelector('.credits-roll');
     r.classList.remove('go'); void r.offsetWidth; r.classList.add('go');
   }
-  if(t==='break') setTimeout(()=>confettiBurst(70), 350);
+  if(t==='break'){
+    setTimeout(()=>confettiBurst(70), 350);
+    const ta = el.querySelector('.toast-audio');
+    if(ta){ ta.currentTime = 0; ta.play().catch(()=>{}); }
+  }
   if(t==='moment') setTimeout(()=>confettiBurst(50), 400);
   if(t==='anniv'){
     setTimeout(()=>confettiBurst(180), 500);
