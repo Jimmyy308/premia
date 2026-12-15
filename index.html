@@ -990,16 +990,16 @@ const CEREMONY = [
     items:[
       { e:'💋', t:'Поцелуй человека слева. В щёку. Мы не звери, но и не ханжи.' },
       { e:'💋', t:'Поцелуй человека справа. Для баланса вселенной.' },
-      { e:'🫂', t:'Обними Вадима. Он хочет стать ближе — помоги ему.' },
-      { e:'🕺', t:'Станцуй как Саня под Арни и Токсис. 10 секунд. Зал считает.' },
+      { e:'🫂', t:'Обними Вадима. Он хочет стать ближе — помоги ему.', not:['Вадим'] },
+      { e:'🕺', t:'Станцуй в стиле Сани под Арни и Токсис. 10 секунд. Зал считает.' },
       { e:'⏰', t:'Крикни «РИЖСКОЕ!» так, чтобы соседи снизу выучили это слово. И выпей штрафную.' },
       { e:'🕵️', t:'Расскажи о себе то, чего никто в зале не знает. Одну вещь. Настоящую.' },
       { e:'🎤', t:'Спой припев «Жопы XXL». Одна строчка. Мы поверим.' },
       { e:'🛒', t:'Изобрази покупку года. Без слов, двумя предметами. Зал угадывает, что это.' },
-      { e:'🧃', t:'Скажи тост за Марику — алкоголика года, который не пьёт.' },
+      { e:'🧃', t:'Скажи тост за Марику — алкоголика года, который не пьёт.', not:['Марика'] },
       { e:'🔥', t:'Покажи свой лучший завоз года. Зал оценивает аплодисментами.' },
-      { e:'🩺', t:'Скажи тост за Настю — нового врача красоты. Громко, с паузой, чтобы все замолчали и выпили.' },
-      { e:'🎭', t:'Изобрази кого-то из зала: походка, фраза, взгляд. Зал угадывает, кто это.' },
+      { e:'🩺', t:'Скажи тост за Настю — нового врача красоты. Громко, с паузой, чтобы все замолчали и выпили.', not:['Настя'] },
+      { e:'🎭', t:'Изобрази кого-то из зала, но не себя: походка, фраза, взгляд. Зал угадывает, кто это.' },
     ],
     who:['Антон','Яна','Саня','Марика','Ваня','Настя','Вадим','Вероника'],
     hint:'болото выбрало задание и исполнителя. отказался — пьёшь двойную.' },
@@ -1658,7 +1658,9 @@ CEREMONY.forEach((s,i)=>{
         spinning = false;
         line.textContent = s.items[idx].t;
         line.classList.remove('pop'); void line.offsetWidth; line.classList.add('pop');
-        who.textContent = 'Выполняет: ' + s.who[Math.floor(Math.random()*s.who.length)] + '. Отказался — пьёшь двойную.';
+        const it = s.items[idx];
+        const pool = it.not ? s.who.filter(w=>it.not.indexOf(w)<0) : s.who;
+        who.textContent = 'Выполняет: ' + pool[Math.floor(Math.random()*pool.length)] + '. Отказался — пьёшь двойную.';
         who.classList.remove('pop'); void who.offsetWidth; who.classList.add('pop');
         el.querySelectorAll('.swamp-ripple').forEach(r=>{ r.classList.remove('go'); void r.offsetWidth; r.classList.add('go'); });
         croak(); confettiBurst(120);
@@ -1672,7 +1674,8 @@ CEREMONY.forEach((s,i)=>{
     const scene = el.querySelector('.cinema-scene');
     const note = el.querySelector('.cinema-note');
     const btn = el.querySelector('.cinema-btn');
-    const nextScene = bag(s.scenes), nextActor = bag(s.actors);
+    const nextScene = bag(s.scenes);
+    const nextActor = (excl)=>{ const pool = s.actors.filter(a=>a!==excl); return pool[Math.floor(Math.random()*pool.length)]; };
     let st = 0, cur = null;
     const reset = ()=>{
       st = 0; cur = null;
@@ -1685,7 +1688,7 @@ CEREMONY.forEach((s,i)=>{
       st = (st+1)%5;
       if(st===1){
         cur = nextScene();
-        actor.textContent = 'Актёр: ' + nextActor();
+        actor.textContent = 'Актёр: ' + nextActor(cur.a);
         actor.classList.remove('pop'); void actor.offsetWidth; actor.classList.add('pop');
         note.textContent = 'Зал закрывает глаза. Актёр подходит к экрану и жмёт кнопку. Кто подглядывает — пьёт двойную.';
         btn.textContent = 'Показать сцену · только актёр 🙈';
