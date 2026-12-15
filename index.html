@@ -68,9 +68,11 @@ body{
 .slide{
   position:absolute;inset:0;display:none;
   flex-direction:column;align-items:center;justify-content:center;
+  justify-content:safe center;
   text-align:center;padding:70px 24px 48px;overflow-y:auto;
 }
 .slide.active{display:flex;animation:slideIn .7s cubic-bezier(.2,.8,.2,1) both}
+.slide.active>*{flex-shrink:0}
 @keyframes slideIn{from{opacity:0;transform:scale(.965) translateY(14px)}to{opacity:1;transform:none}}
 @keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 .slide.play .kicker{animation:riseIn .6s cubic-bezier(.2,.8,.2,1) .05s both}
@@ -417,7 +419,7 @@ button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;posi
 .cinema-note{margin-top:12px;max-width:620px;min-height:1.4em;font-size:14px;font-style:italic;color:rgba(233,220,190,.65)}
 
 /* болото-рулетка */
-.swamp-wrap{--ws:min(340px,72vw,38vh);position:relative;width:var(--ws);height:var(--ws);margin:18px auto 6px}
+.swamp-wrap{--ws:min(300px,64vw,32vh);position:relative;width:var(--ws);height:var(--ws);margin:18px auto 6px}
 .swamp-wrap::before{
   content:'';position:absolute;inset:-16px;border-radius:50%;
   background:radial-gradient(circle, rgba(60,90,40,.28), rgba(30,45,22,.12) 60%, transparent 72%);
@@ -604,6 +606,21 @@ body.idle .edge{opacity:0}
   .break-hint{margin-top:10px}
   .award-desc{margin-bottom:14px}
 }
+.slide.compact{padding-top:44px;padding-bottom:20px}
+.slide.compact .break-emoji{display:none}
+.slide.compact .swamp-wrap{--ws:min(240px,52vw,26vh);margin-top:10px}
+.slide.compact .toast-line{margin-top:12px}
+.slide.compact .zavoz-who{margin-top:6px}
+.slide.compact .break-hint{margin-top:8px}
+.slide.compact .nom-card{padding:12px 8px}
+.slide.compact .avatar{width:46px;height:46px;font-size:21px;margin-bottom:4px}
+.slide.compact .nom-name{font-size:16px}
+.slide.compact .nom-note{font-size:11px;line-height:1.35}
+.slide.compact .nominees{gap:8px;margin-bottom:10px}
+.slide.compact .kicker{margin-bottom:8px}
+.slide.compact .award-title{margin-bottom:2px}
+.slide.compact .award-desc{margin-bottom:14px}
+.slide.compact .envelope-zone{gap:10px}
 @media (max-width:640px){
   .nominees{gap:12px}
   .nom-card{flex:0 1 140px}
@@ -1538,6 +1555,7 @@ CEREMONY.forEach((s,i)=>{
         typeName(nameEl, s.winner);
         if(s.royal){ fanfareRoyal(); confettiSides(150); confettiBurst(140); }
         else { fanfare(); confettiBurst(200); }
+        fitSlide(el);
       }, 2550);
     };
     el.querySelector('.reset-link').onclick = ()=>{
@@ -1548,6 +1566,7 @@ CEREMONY.forEach((s,i)=>{
       seal.classList.remove('crack');
       susp.classList.remove('on');
       nameEl.innerHTML='';
+      fitSlide(el);
     };
   }
   if(s.type==='coronation'){
@@ -1844,6 +1863,13 @@ const slides = [...deck.children];
 const menuItems = [...menuList.children];
 let cur = 0;
 
+function fitSlide(el){
+  el.classList.remove('compact');
+  if(el.scrollHeight - el.clientHeight > 2) el.classList.add('compact');
+  if(el.classList.contains('compact')) el.scrollTop = 0;
+}
+addEventListener('resize', ()=>fitSlide(slides[cur]));
+
 function go(i){
   if(i<0 || i>=slides.length) return;
   if(mediaOverlay.classList.contains('on')) closeMedia();
@@ -1859,6 +1885,7 @@ function go(i){
   el.classList.add('active');
   void el.offsetWidth;
   el.classList.add('play');
+  fitSlide(el); setTimeout(()=>fitSlide(el), 260);
   menuItems.forEach((m,j)=>m.classList.toggle('on', j===cur));
   document.getElementById('edgePrev').disabled = cur===0;
   document.getElementById('edgeNext').disabled = cur===slides.length-1;
