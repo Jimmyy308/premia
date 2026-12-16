@@ -396,9 +396,9 @@ button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;posi
 .winner-name{font-family:var(--serif);font-weight:900;font-size:clamp(44px,9vw,120px);line-height:1.05;max-width:92vw;overflow-wrap:break-word}
 .winner-name .wl{
   display:inline-block;
-  background:linear-gradient(100deg,#8a6d1f 0%,var(--gold-light) 25%,#fff6d8 50%,var(--gold-light) 75%,#8a6d1f 100%);
-  background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
-  animation:letterIn .45s ease-out both, shimmer 5s linear infinite;
+  color:var(--gold-light);
+  text-shadow:0 0 34px rgba(246,226,122,.32);
+  animation:letterIn .45s ease-out both;
 }
 @keyframes letterIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
 .winner-trophy{font-size:54px;margin-top:12px;filter:drop-shadow(0 0 24px rgba(246,226,122,.7));animation:float 3s ease-in-out infinite}
@@ -1926,6 +1926,7 @@ CEREMONY.forEach((s,i)=>{
     const susp = el.querySelector('.suspense');
     const winner = el.querySelector('.winner');
     const nameEl = el.querySelector('.winner-name');
+    let winMediaTimer = null;
     el.querySelector('.reveal-btn').onclick = ()=>{
       if(env.classList.contains('shaking')) return;
       env.classList.add('shaking');
@@ -1941,9 +1942,24 @@ CEREMONY.forEach((s,i)=>{
         if(s.royal){ fanfareRoyal(); confettiSides(150); confettiBurst(140); }
         else { fanfare(); confettiBurst(200); }
         fitSlide(el);
+        const wm = (s.nominees||[])
+          .map((n,i)=>({n,i}))
+          .filter(o=>o.n.media && (o.n.media.kind==='video' || o.n.media.kind==='audio') && s.winner.includes(o.n.name))
+          .sort((a,b)=>b.n.name.length-a.n.name.length)[0];
+        if(wm){
+          const wCard = el.querySelector('.nom-card[data-mi="'+wm.i+'"]');
+          if(wCard) winMediaTimer = setTimeout(()=>{
+            if(el.classList.contains('active')) wCard.click();
+          }, s.winner.length*70 + 1100);
+        }
       }, 2550);
     };
     el.querySelector('.reset-link').onclick = ()=>{
+      clearTimeout(winMediaTimer); winMediaTimer = null;
+      closeMedia();
+      el.querySelectorAll('.nom-audio').forEach(a=>a.pause());
+      el.querySelectorAll('.nom-card').forEach(c=>c.classList.remove('playing'));
+      el.querySelectorAll('.nom-badge').forEach(b=>b.textContent='🎵');
       winner.classList.remove('on');
       el.classList.remove('revealed');
       zone.style.display='';
