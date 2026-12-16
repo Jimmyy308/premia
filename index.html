@@ -1052,6 +1052,23 @@ const CEREMONY = [
     ],
     winner:'???', winnerLabel:'главная орлиха компании' },
 
+  { type:'oath', title:'Крыло орлихи',
+    kicker:'завоз орлихи · <b>обряд</b>',
+    desc:'Главная орлиха берёт себе двоих орлёнков — любимчиков — и обнимает их обоих разом. Два орлёнка под руками — это и есть крыло. Пока держит — произносит речь. Отпустила раньше времени — речь сначала.',
+    lines:[
+      'Вы теперь под моим крылом. Обжалованию не подлежит.',
+      'Кто обидит — сначала приду я. Потом придёт всё остальное.',
+      'Кормить буду вовремя. Обнимать — и когда придёте, и когда не придёте.',
+      'Заблудитесь — верну. Замёрзнете — укрою. Заболеете — Настя выдаст справку, а я всё равно посажу под крыло.',
+      'Крыло не снимается до следующей премии. Даже во сне.',
+    ],
+    response:'ПОД КРЫЛОМ!',
+    respPrefix:'зал орёт',
+    btn:'Начать обряд ✦',
+    btnDone:'Обряд пройден ✦',
+    done:'КРЫЛО ЗАКРЫТО. ОРЛЁНКИ ПОД ЗАЩИТОЙ.',
+    hint:'орлиха обнимает двоих орлёнков и не отпускает всё время речи. строки читает она сама, кнопку жмёт Яна. кто вырвался из-под крыла — пьёт двойную.' },
+
   { type:'award', num:'16', title:'Завоз Вадима года',
     desc:'Отдельная категория. Конкурентов нет — потому что это Вадим.',
     nominees:[
@@ -1400,7 +1417,7 @@ function slideHTML(s){
   }
 
   if(s.type==='oath') return `
-    <div class="kicker">интерактив · <b>ритуал перед финалом</b></div>
+    <div class="kicker">${s.kicker || 'интерактив · <b>ритуал перед финалом</b>'}</div>
     <h2 class="award-title gold-text">${s.title}</h2>
     <div class="award-desc">${s.desc}</div>
     <div class="oath-list">
@@ -1410,8 +1427,8 @@ function slideHTML(s){
         </div>`).join('')}
     </div>
     <div class="oath-response"></div>
-    <div class="oath-done gold-text">КЛЯТВА ПРИНЯТА ЗАЛОМ</div>
-    <div class="break-actions"><button class="btn-gold oath-btn">Читать клятву ✦</button></div>
+    <div class="oath-done gold-text">${s.done || 'КЛЯТВА ПРИНЯТА ЗАЛОМ'}</div>
+    <div class="break-actions"><button class="btn-gold oath-btn">${s.btn || 'Читать клятву ✦'}</button></div>
     <div class="break-hint">${s.hint}</div>`;
 
   if(s.type==='paparazzi') return `
@@ -1729,18 +1746,18 @@ CEREMONY.forEach((s,i)=>{
       clearTimeout(tm); idx = 0;
       lines.forEach(l=>l.classList.remove('on'));
       done.classList.remove('on'); resp.textContent = '';
-      btn.textContent = 'Читать клятву ✦';
+      btn.textContent = s.btn || 'Читать клятву ✦';
     };
     el._oathReset = reset;
     btn.onclick = ()=>{
       if(idx < lines.length){
         lines[idx].classList.add('on');
-        resp.textContent = 'зал орёт: «' + s.response + '»';
+        resp.textContent = (s.respPrefix || 'зал орёт') + ': «' + s.response + '»';
         resp.classList.remove('pulse'); void resp.offsetWidth; resp.classList.add('pulse');
         sparkle();
         idx++;
         if(idx === lines.length){
-          btn.textContent = 'Клятва принята ✦ ещё раз';
+          btn.textContent = (s.btnDone || 'Клятва принята ✦') + ' ещё раз';
           tm = setTimeout(()=>{ done.classList.add('on'); confettiBurst(220); fanfare(); }, 600);
         } else {
           btn.textContent = 'Дальше ➜';
