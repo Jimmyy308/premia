@@ -251,6 +251,29 @@ h1,h2{font-family:var(--serif);font-weight:900;line-height:1.08}
   font-size:15px;font-weight:600;color:var(--ink);background:rgba(212,175,55,.07);
 }
 
+/* анонимные поздравления */
+.mail-grid{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;width:100%;max-width:1060px;margin:4px auto 18px}
+.mail-card{
+  flex:0 1 218px;min-width:0;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  padding:18px 14px 15px;cursor:pointer;font:inherit;color:var(--ink);text-align:center;
+  border:1px solid rgba(212,175,55,.45);border-radius:16px;
+  background:linear-gradient(165deg,rgba(212,175,55,.12),rgba(212,175,55,.03) 65%);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s;
+}
+.mail-card:hover{transform:translateY(-4px);border-color:rgba(246,226,122,.7);box-shadow:0 16px 34px rgba(0,0,0,.4)}
+.mail-card:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
+.mail-seal{
+  width:48px;height:48px;border-radius:50%;font-size:21px;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 32% 28%,#8d2438,#571322);
+  border:1px solid rgba(212,175,55,.55);box-shadow:0 0 16px rgba(141,36,56,.5)
+}
+.mail-num{font-family:var(--sans);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.mail-teaser{font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.35;color:var(--gold-light)}
+.mail-open{font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);opacity:.75}
+.mail-card:hover .mail-open{color:var(--gold-light);opacity:1}
+
 /* номинация */
 .award-title{font-size:clamp(30px,5.5vw,60px);margin-bottom:6px}
 .award-desc{color:var(--muted);font-style:italic;font-family:var(--serif);font-size:clamp(14px,2vw,19px);margin-bottom:26px;max-width:760px;line-height:1.5}
@@ -288,6 +311,12 @@ button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;posi
 .media-audio{width:min(560px,80vw)}
 .media-cap{max-width:640px;text-align:center;font-family:var(--serif);font-style:italic;font-size:clamp(14px,2vw,18px);color:rgba(233,220,190,.8)}
 .media-lost{text-align:center;font-family:var(--serif);font-style:italic;font-size:clamp(16px,2.4vw,22px);line-height:1.55;color:var(--gold-light)}
+.media-letter{
+  width:min(680px,86vw);max-height:62vh;overflow:auto;padding:4px 10px 4px 2px;
+  display:flex;flex-direction:column;gap:14px;text-align:left;
+  font-family:var(--serif);font-size:clamp(15px,2.1vw,20px);line-height:1.6;color:var(--gold-light)
+}
+.media-letter p{margin:0;white-space:pre-line}
 .media-close{position:absolute;top:10px;right:12px}
 .avatar,.nom-card,.nom-name{transition:.5s cubic-bezier(.2,.8,.2,1)}
 .slide.revealed .nom-card{animation:none;opacity:.5;transform:none;padding:12px 10px}
@@ -1423,6 +1452,26 @@ const CEREMONY = [
       'Красота в 2027 никуда не денется. Проверено ведущим.',
     ] },
 
+  { type:'anon', title:'Анонимные поздравления',
+    text:'Красотки прислали поздравления — анонимно. Кто именно написал — не выдаём и не угадываем. Вскрывай конверты по одному и читай вслух.',
+    letters:[
+      { teaser:'Пожелания красоткам',
+        text:'чтобы красотки никогда не распались, чтобы Ваня принял попугайчика Вадима, Марика и Яна поженились, у Насти с Ваней был секс, Антон наконец то со мной подолбился в туза, и железных нервов Вероничке, а самое главное чтобы Иван Невский под гимн трактора тонул беременный в болоте в лосинах попкой к верху, а Вадим душил себя и мастурбировал на это\n\np.s. люблю всех пиздец, особенно Антона Андреева моего мужчину мечты, выйди за меня замуж пж❤\n\np.p.s. нам нужно больше пьянок в новом году\n\nБолейте за Трактор' },
+      { teaser:'Новогодняя сказка из Эфиопии',
+        text:'Новый Год в Эфиопии. Изголодавшиеся дети собрались под кустом в ожидании Деда Мороза. Появляется Дед Мороз, поздравляет детей с праздником и собирается улетать.\n— Дедушка Мороз, а подарки?\n— А подарки только тем, кто хорошо кушал.\nКушайте хорошо и чтобы попа не болела ❤️' },
+      { teaser:'Мечта',
+        text:'Я... Хочу... Чтоб ножки.. Потели... У ВаНЬка...... Пахли..... В латексе.... И чтоб пот хлюпал там... Водичка...... Прелые ножки...... хоккеиста' },
+      { teaser:'Заявление',
+        text:'Я ХОЧУ БОЛЬШИЕ ЧЛЕНЫ МНЕ В ЖОПУ\nХОЧУ ЧТОБЫ МОЕ ОЧКО РАЗОРВАЛО ТРОЕ МУЖИКОВ Я ИВАН НЕВСКИЙ Я ПИДОРАС Я ХОЧУ СОСАТЬ ЧЛЕНЫ' },
+      { teaser:'Спасибо за год',
+        text:'я очень благодарна некому мистеру С, что свел меня с вами. год назад бы и не подумала, что буду считать своей второй семьей ребят с ебучего ИПОБ-23-5, среди которых есть невероятно сексуальная лесбиянка-еврейка, самый похотливый (красивый) терапевт, не менее пиздатая жена карабина ||, ГЛАВНЫЙ ФАНАТ ХК ТРАКТОР ak любимчик малолеток ak мой потерянный брат, кое-кто, чья фамилия очень смешно коверкается как «Геев» (я абсолютно толерантна, поэтому уважаю его больше, чем кого-либо другого), ну и тот, кому нельзя показывать повешенных женщин и ходить по болотистым местностям (ХОТЯ Я ПРИНИМАЮ И ОТНОШУСЬ С УВАЖЕНИЕМ К КАЖДОМУ ЕГО ФЕТИШУ!!). вы, мои дорогие друзья, те люди, ради которых , будучи даже в самом хуевом настроении, после трех тысяч смен подряд и прочих проблем, Я СОБЕРУСЬ И БУДУ УХАХАТЫВАТЬСЯ С ГОЛОГО ВАДИМА ВЕСЬ ВЕЧЕР, так как только вы можете ТАК поднять мне настроение. я очень люблю вас и искренне счастлива, что в тот новый год оказалась именно на притоне,именно в вашей компании. конечно, не стоит и забывать о моем дорогом и горячо любимом мистере С, чья роспись стоит на договоре о том, что однажды он возьмет меня в жены, чего я безумно жду, а на нашей свадьбе, через время, больше всего хотела бы увидеть именно вас, моих любимых, самых ценных и важных красоток. моя любовь к вам уступает только любви к Саше, но это уже немного другое) С НОВОЙ ГОЙДОЙ!!!!!!!!' },
+      { teaser:'Коротко и по делу',
+        text:'Короче очень сильно вас всех люблю и хочу пожелать что бы мы продолжали всегда так тестно и дружно общаться, безумно вас нахуй всех люблю и обнимаю' },
+      { teaser:'Пожелания девчонкам и парнишкам',
+        text:'Девчонкам в новом году желаю оставаться такими же милыми красотками , пусть все желания сбываются, пусть мужчины дарят вам букеты и не из венерических заболеваний , если что приходите ко мне на аборт , мне практика нужна .\n\nПарнишки , я желаю вам успехов , пусть все поставленные цели осуществляются , конечно же крепкого здоровья и давайте уже Вадиму ногу отрубим , он вроде бы не против . Мне в этом плане тоже практика нужна.\n\nЛюблю вас письки , всех с наступающим ❤️' },
+    ],
+    hint:'а дальше — «Слово пацана». листай ➜' },
+
   { type:'word', title:'Слово пацана',
     name:'Сабина',
     vow:'даём слово, что Сабину не забудем',
@@ -1720,6 +1769,22 @@ function slideHTML(s){
     <div class="fortune-card"><div class="fortune-star">✨</div><div class="fortune-text"></div></div>
     <div class="break-actions"><button class="btn-gold fortune-btn">Вытянуть предсказание</button></div>`;
 
+  if(s.type==='anon') return `
+    <div class="kicker">почта красоток · <b>анонимно</b></div>
+    <div class="break-emoji">💌</div>
+    <h2 class="break-title gold-text">${s.title}</h2>
+    <div class="break-text">${s.text}</div>
+    <div class="mail-grid">
+      ${s.letters.map((l,i)=>`
+        <button class="mail-card" type="button">
+          <div class="mail-seal">❤</div>
+          <div class="mail-num">конверт ${i+1}</div>
+          <div class="mail-teaser">${l.teaser}</div>
+          <div class="mail-open">вскрыть ✦</div>
+        </button>`).join('')}
+    </div>
+    <div class="break-hint">${s.hint}</div>`;
+
   if(s.type==='battle') return `
     <div class="kicker">битва года · <b>голосуем криком</b></div>
     <h2 class="award-title gold-text">${s.title}</h2>
@@ -1817,7 +1882,7 @@ function slideHTML(s){
 
 /* ================= сборка и навигация ================= */
 const slideTitles = { welcome:'Приветствие', disclaimer:'Дисклеймер', rules:'Правила', stats:'Год в цифрах', jury:'Ведущий',
-  oath:'Клятва', paparazzi:'Папарацци', fortune:'Предсказания', word:'Слово пацана', pose:'Повтори, красотка!', finale:'Финал' };
+  oath:'Клятва', paparazzi:'Папарацци', fortune:'Предсказания', anon:'Поздравления', word:'Слово пацана', pose:'Повтори, красотка!', finale:'Финал' };
 
 CEREMONY.forEach((s,i)=>{
   const el = document.createElement('section');
@@ -1831,7 +1896,7 @@ CEREMONY.forEach((s,i)=>{
   mi.className = 'menu-item';
   const kind = {award:'номинация', detective:'номинация', break:'отбивка', moment:'итог года', quote:'итог года',
     oath:'интерактив', paparazzi:'интерактив', fortune:'интерактив', coronation:'интерактив',
-    battle:'интерактив', slowdance:'интерактив', pose:'игра', word:'момент'}[s.type] || 'церемония';
+    battle:'интерактив', slowdance:'интерактив', pose:'игра', anon:'момент', word:'момент'}[s.type] || 'церемония';
   mi.innerHTML = `<span class="mi-kind">${kind}</span><span class="mi-title">${s.title || slideTitles[s.type] || ''}</span>`;
   mi.onclick = ()=>{ go(i); closeMenu(); };
   menuList.appendChild(mi);
@@ -2165,6 +2230,11 @@ CEREMONY.forEach((s,i)=>{
       sparkle();
     };
   }
+  if(s.type==='anon'){
+    el.querySelectorAll('.mail-card').forEach((card,i)=>{
+      card.onclick = ()=>openMedia({kind:'letter', text:s.letters[i].text, cap:'анонимно · от красоток'}, 'Конверт №'+(i+1)+' · '+s.letters[i].teaser);
+    });
+  }
   if(s.type==='battle'){
     const btn = el.querySelector('.battle-btn');
     const actions = el.querySelector('.battle-actions');
@@ -2497,6 +2567,15 @@ function openMedia(m, name){
   } else if(m.kind==='aftermath'){
     mediaStage.innerHTML = '<div class="media-lost">🎬 Плёнка самого похода утрачена.<br>Свидетели молчат. Но уцелела запись того, что было после.</div><button class="btn-gold small media-after-btn" type="button">Смотреть, что было после ➜</button>';
     mediaStage.querySelector('.media-after-btn').onclick = ()=>playZavoz(m);
+  } else if(m.kind==='letter'){
+    const box = document.createElement('div');
+    box.className = 'media-letter';
+    m.text.split('\n\n').forEach(par=>{
+      const p = document.createElement('p');
+      p.textContent = par;
+      box.appendChild(p);
+    });
+    mediaStage.appendChild(box);
   } else playZavoz(m);
   mediaOverlay.classList.add('on');
 }
