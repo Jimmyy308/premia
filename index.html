@@ -597,6 +597,7 @@ body.slow-mode .slow-glow{opacity:1}
 .cr-role{font-size:15px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-light);margin-bottom:7px;text-shadow:0 2px 10px rgba(0,0,0,.9)}
 .cr-name{font-family:var(--serif);font-weight:700;font-size:clamp(21px,3.2vw,31px);color:#fff;line-height:1.35;text-shadow:0 2px 16px rgba(0,0,0,.95),0 0 42px rgba(0,0,0,.8)}
 .cr-name small{display:block;font-family:var(--sans);font-weight:600;font-size:16px;color:rgba(245,236,215,.88);margin-top:4px;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.cr-line{font-family:var(--serif);font-style:italic;font-size:clamp(16px,2.3vw,21px);color:rgba(245,236,215,.94);margin-top:8px;line-height:1.5;text-shadow:0 2px 12px rgba(0,0,0,.95)}
 .cr-title{font-family:var(--serif);font-weight:900;font-size:clamp(30px,4.8vw,46px);margin-bottom:30px;line-height:1.15}
 .cr-photo{margin:10px auto 30px;max-width:360px}
 .cr-photo img{width:100%;border-radius:12px;border:2px solid rgba(212,175,55,.55);box-shadow:0 14px 40px rgba(0,0,0,.6)}
@@ -1539,15 +1540,17 @@ function slideHTML(s){
       <div class="show-shade"></div>
       <div class="credits-viewport"><div class="credits-roll">
         <div class="cr-title gold-text">ПРЕМИЯ КРАСОТОК<br>2026</div>
-        <div class="cr-block"><div class="cr-role">ведущий · организатор · апелляционная инстанция</div><div class="cr-name">Антон Андреев</div></div>
-        <div class="cr-block"><div class="cr-role">прекрасная жена · соавтор сценария</div><div class="cr-name">Яна Хасанова</div></div>
-        <div class="cr-block"><div class="cr-role">завозы года · бег без трусов</div><div class="cr-name">Вадим</div></div>
-        <div class="cr-block"><div class="cr-role">танцпол под Арни и Токсис</div><div class="cr-name">Саня</div></div>
-        <div class="cr-block"><div class="cr-role">алкоголик года (не пьёт)</div><div class="cr-name">Марика</div></div>
-        <div class="cr-block"><div class="cr-role">попугайчик · Бетбум</div><div class="cr-name">Ваня</div></div>
-        <div class="cr-block"><div class="cr-role">врач красоты</div><div class="cr-name">Настя</div></div>
-        <div class="cr-block"><div class="cr-role">апгрейд притона</div><div class="cr-name">Вероника</div></div>
-        <div class="cr-block"><div class="cr-role">приезд года</div><div class="cr-name">Саша</div></div>
+        <div class="cr-line">год, который случился с нами</div>
+        <div class="cr-title gold-text" style="margin-top:70px">В ГЛАВНЫХ РОЛЯХ</div>
+        <div class="cr-block"><div class="cr-name">Саня</div><div class="cr-line">танцует так, будто смотрят все. и все действительно смотрят</div></div>
+        <div class="cr-block"><div class="cr-name">Марика</div><div class="cr-line">красота с достоинством — даже когда зал сходит с ума</div></div>
+        <div class="cr-block"><div class="cr-name">Антон Андреев</div><div class="cr-line">собрал всех в одну комнату. каждый год — снова</div></div>
+        <div class="cr-block"><div class="cr-name">Яна Хасанова</div><div class="cr-line">держит этот вечер своими руками — и одной кнопкой вправо</div></div>
+        <div class="cr-block"><div class="cr-name">Ваня</div><div class="cr-line">добрейший голос чата. улыбается раньше всех</div></div>
+        <div class="cr-block"><div class="cr-name">Вадим</div><div class="cr-line">энергия, которую невозможно остановить. и не нужно</div></div>
+        <div class="cr-block"><div class="cr-name">Настя</div><div class="cr-line">врачует одним присутствием. лицензия не требуется</div></div>
+        <div class="cr-block"><div class="cr-name">Вероника</div><div class="cr-line">каждый раз немного новая. и каждый раз — всё та же лучшая</div></div>
+        <div class="cr-title gold-text" style="margin-top:70px">А ТАКЖЕ</div>
         <div class="cr-block"><div class="cr-role">сценарий</div><div class="cr-name">Антон и Яна<small>писали ночью. жена помогала. жена же и проверила.</small></div></div>
         <div class="cr-block"><div class="cr-role">голосование</div><div class="cr-name">весь зал<small>чей крик громче — тот и прав</small></div></div>
         <div class="cr-block"><div class="cr-role">костюмы</div><div class="cr-name">что было чистого</div></div>
@@ -1555,10 +1558,8 @@ function slideHTML(s){
         <div class="cr-block"><div class="cr-role">саундтрек</div><div class="cr-name">Жопа XXL и трек года<small>а финал — Баста, «Сансара». она сейчас и играет.</small></div></div>
         <div class="cr-block"><div class="cr-role">каскадёры</div><div class="cr-name">пирамида<small>трюки выполнены без дублёров</small></div></div>
         <div class="cr-photo"><img src="media/pyramid.jpg" alt=""><div class="photo-cap">общее фото года. все живы. почти все одеты.</div></div>
-        <div class="cr-block"><div class="cr-role">болото</div><div class="cr-name">настоящее<small>комары тоже настоящие</small></div></div>
-        <div class="cr-block"><div class="cr-role">тайны года</div><div class="cr-name">остались тайнами<small>расследование продолжается</small></div></div>
-        <div class="cr-block"><div class="cr-role">ни один попугай не пострадал</div><div class="cr-name">Вадим — немного</div></div>
         <div class="cr-block"><div class="cr-role">съёмки проходили</div><div class="cr-name">баня · берёзки · притон · чат</div></div>
+        <div class="cr-block"><div class="cr-role">тайны года</div><div class="cr-name">остались тайнами<small>расследование продолжается</small></div></div>
         <div class="cr-block"><div class="cr-role">фотоархив вечера</div><div class="cr-name">85 кадров<small>всё, что вы сейчас видите позади титров</small></div></div>
         <div class="cr-block"><div class="cr-role">в главной роли</div><div class="cr-name gold-text">КРАСОТА</div></div>
         <div class="cr-block"><div class="cr-fin">Увидимся на церемонии 2027.<br>PowerPoint больше не будет. 💛</div></div>
