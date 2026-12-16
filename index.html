@@ -49,9 +49,9 @@ body{
   display:flex;align-items:center;justify-content:space-between;
   padding:14px 22px;
 }
-.brand{font-family:var(--serif);font-size:14px;letter-spacing:.28em;color:var(--gold);text-transform:uppercase}
+.brand{font-family:var(--serif);font-size:16px;letter-spacing:.28em;color:var(--gold);text-transform:uppercase}
 .demo-badge{
-  font-size:11px;font-weight:800;letter-spacing:.2em;color:#0b0805;
+  font-size:13px;font-weight:800;letter-spacing:.2em;color:#0b0805;
   background:linear-gradient(90deg,var(--gold-light),var(--gold));
   padding:3px 10px;border-radius:99px;margin-left:12px;vertical-align:2px;
 }
@@ -83,7 +83,7 @@ body{
 .slide.play .break-hint,.slide.play .hint{animation:riseIn .65s cubic-bezier(.2,.8,.2,1) .42s both}
 
 .kicker{
-  font-size:12px;font-weight:800;letter-spacing:.42em;text-transform:uppercase;
+  font-size:15px;font-weight:800;letter-spacing:.42em;text-transform:uppercase;
   color:var(--muted);margin-bottom:14px;
 }
 .kicker b{color:var(--gold)}
@@ -118,7 +118,7 @@ h1,h2{font-family:var(--serif);font-weight:900;line-height:1.08}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 .title-main{font-size:clamp(38px,7.5vw,88px);margin:10px 0 6px}
 .title-sub{font-family:var(--serif);font-style:italic;font-size:clamp(15px,2.2vw,22px);color:var(--muted);margin-bottom:22px}
-.cast-kicker{font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.cast-kicker{font-size:14px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
 .cast-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:24px;max-width:780px}
 .cast-card{
   min-width:78px;padding:10px 12px 8px;border:1px solid rgba(212,175,55,.35);border-radius:14px;
@@ -128,7 +128,7 @@ h1,h2{font-family:var(--serif);font-weight:900;line-height:1.08}
 }
 .cast-card:hover{transform:translateY(-3px);border-color:var(--gold-light);box-shadow:0 0 16px rgba(246,226,122,.3)}
 .cast-emoji{font-size:22px;line-height:1.2}
-.cast-name{font-family:var(--serif);font-size:14px;color:var(--gold-light);margin-top:4px}
+.cast-name{font-family:var(--serif);font-size:16px;color:var(--gold-light);margin-top:4px}
 @keyframes castIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 .countdown{display:flex;gap:14px;margin-bottom:26px}
 .cd-cell{
@@ -136,7 +136,7 @@ h1,h2{font-family:var(--serif);font-weight:900;line-height:1.08}
   background:rgba(212,175,55,.06);
 }
 .cd-num{font-family:var(--serif);font-size:30px;font-weight:700;color:var(--gold-light)}
-.cd-lab{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.cd-lab{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:4px}
 .btn-gold{
   font-family:var(--sans);font-weight:800;font-size:15px;letter-spacing:.12em;text-transform:uppercase;
   color:#1a1206;background:linear-gradient(120deg,var(--gold-light),var(--gold) 60%,var(--gold-dark));
@@ -148,9 +148,9 @@ h1,h2{font-family:var(--serif);font-weight:900;line-height:1.08}
 .btn-gold{position:relative;overflow:hidden}
 .btn-gold::after{content:'';position:absolute;top:0;left:-90%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-18deg);transition:left .45s ease;pointer-events:none}
 .btn-gold:hover::after{left:140%}
-.btn-gold.small{font-size:12px;padding:12px 26px}
-.hint{margin-top:16px;font-size:12px;color:rgba(183,168,127,.7);letter-spacing:.06em}
-.evo-line{margin-top:14px;font-family:var(--serif);font-style:italic;font-size:14px;color:rgba(183,168,127,.85)}
+.btn-gold.small{font-size:14px;padding:12px 26px}
+.hint{margin-top:16px;font-size:15px;color:rgba(183,168,127,.75);letter-spacing:.06em}
+.evo-line{margin-top:14px;font-family:var(--serif);font-style:italic;font-size:16px;color:rgba(183,168,127,.85)}
 
 /* правила */
 .rules{display:flex;flex-direction:column;gap:12px;width:100%;max-width:640px;text-align:left}
@@ -173,8 +173,8 @@ h1,h2{font-family:var(--serif);font-weight:900;line-height:1.08}
   background:radial-gradient(circle at 50% 0%, rgba(212,175,55,.14), rgba(212,175,55,.03) 70%);
 }
 .stat-num{font-family:var(--serif);font-weight:900;font-size:clamp(34px,5vw,52px);color:var(--gold-light)}
-.stat-lab{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:8px;line-height:1.5}
-.footnote{font-size:12px;font-style:italic;font-family:var(--serif);color:rgba(183,168,127,.65)}
+.stat-lab{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:8px;line-height:1.5}
+.footnote{font-size:15px;font-style:italic;font-family:var(--serif);color:rgba(183,168,127,.7)}
 
 /* ведущий */
 .jury-card{
@@ -204,7 +204,7 @@ h1,h2{font-family:var(--serif);font-weight:900;line-height:1.08}
 .photo-frame:nth-child(even){transform:rotate(2deg)}
 .photo-frame:hover{transform:rotate(0) scale(1.04);z-index:2}
 .photo-frame img{display:block;max-height:30vh;max-width:38vw;object-fit:cover;border-radius:2px}
-.photo-cap{font-family:var(--serif);font-style:italic;font-size:11px;color:#5a4a22;margin-top:5px}
+.photo-cap{font-family:var(--serif);font-style:italic;font-size:14px;color:#5a4a22;margin-top:5px}
 .censor-bar{
   position:absolute;left:6%;right:6%;top:44%;height:20%;
   background:linear-gradient(90deg,var(--gold-dark),var(--gold-light),var(--gold-dark));
@@ -238,17 +238,17 @@ h1,h2{font-family:var(--serif);font-weight:900;line-height:1.08}
 .quote-card{max-width:760px;position:relative;padding:10px 20px}
 .quote-mark{font-family:var(--serif);font-size:80px;line-height:.6;color:var(--gold);opacity:.7;margin-bottom:14px}
 .quote-text{font-family:var(--serif);font-style:italic;font-size:clamp(18px,3vw,30px);line-height:1.5;color:var(--ink)}
-.quote-author{margin-top:20px;font-size:12px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-light)}
-.quote-date{margin-top:6px;font-size:12px;color:rgba(183,168,127,.6);letter-spacing:.14em}
+.quote-author{margin-top:20px;font-size:15px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-light)}
+.quote-date{margin-top:6px;font-size:15px;color:rgba(183,168,127,.65);letter-spacing:.14em}
 .quotes-mini{display:flex;flex-direction:column;gap:8px;margin-bottom:22px;max-width:700px}
-.quote-mini{font-family:var(--serif);font-style:italic;font-size:clamp(13px,1.9vw,17px);color:var(--muted)}
-.quote-mini b{color:var(--gold-light);font-style:normal;font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.quote-mini{font-family:var(--serif);font-style:italic;font-size:clamp(15px,2vw,18px);color:var(--muted)}
+.quote-mini b{color:var(--gold-light);font-style:normal;font-family:var(--sans);font-size:13px;letter-spacing:.16em;text-transform:uppercase}
 
 /* список карточек (кринж, покупки) */
 .list-cards{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:24px;max-width:760px}
 .list-card{
   border:1px solid rgba(212,175,55,.35);border-radius:99px;padding:9px 18px;
-  font-size:13px;font-weight:600;color:var(--ink);background:rgba(212,175,55,.07);
+  font-size:15px;font-weight:600;color:var(--ink);background:rgba(212,175,55,.07);
 }
 
 /* номинация */
@@ -270,7 +270,7 @@ h1,h2{font-family:var(--serif);font-weight:900;line-height:1.08}
 button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;position:relative}
 .nom-card.has-media:hover{transform:translateY(-3px)}
 .nom-card.has-media:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
-.nom-badge{position:absolute;top:8px;right:10px;font-size:12px;color:var(--gold-light);opacity:.85}
+.nom-badge{position:absolute;top:8px;right:10px;font-size:14px;color:var(--gold-light);opacity:.85}
 .nom-card.playing{border-color:rgba(246,226,122,.78);box-shadow:0 0 34px rgba(212,175,55,.34);transform:translateY(-4px)}
 .nom-card.playing .nom-badge{opacity:1;animation:badgePulse 1.1s ease-in-out infinite}
 @keyframes badgePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
@@ -284,7 +284,7 @@ button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;posi
 .media-grid{display:flex;gap:14px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
 .media-grid figure{margin:0;flex:0 1 240px;min-width:0;display:flex;flex-direction:column;gap:6px}
 .media-grid .media-img{width:100%;height:min(46vh,380px);object-fit:cover}
-.media-grid figcaption{text-align:center;font-family:var(--serif);font-style:italic;font-size:14px;color:rgba(233,220,190,.8)}
+.media-grid figcaption{text-align:center;font-family:var(--serif);font-style:italic;font-size:15px;color:rgba(233,220,190,.85)}
 .media-audio{width:min(560px,80vw)}
 .media-cap{max-width:640px;text-align:center;font-family:var(--serif);font-style:italic;font-size:clamp(14px,2vw,18px);color:rgba(233,220,190,.8)}
 .media-lost{text-align:center;font-family:var(--serif);font-style:italic;font-size:clamp(16px,2.4vw,22px);line-height:1.55;color:var(--gold-light)}
@@ -303,8 +303,8 @@ button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;posi
   border:2px solid rgba(246,226,122,.55);
   box-shadow:0 0 18px rgba(212,175,55,.25) inset, 0 0 14px rgba(212,175,55,.2);
 }
-.nom-name{font-family:var(--serif);font-weight:700;font-size:19px;color:var(--ink)}
-.nom-note{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.45}
+.nom-name{font-family:var(--serif);font-weight:700;font-size:21px;color:var(--ink)}
+.nom-note{font-size:15px;color:var(--muted);margin-top:6px;line-height:1.45}
 
 /* конверт с сургучной печатью */
 .envelope-zone{display:flex;flex-direction:column;align-items:center;gap:14px}
@@ -363,7 +363,7 @@ button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;posi
 .winner{display:none;flex-direction:column;align-items:center}
 .winner.on{display:flex;animation:winnerIn .9s cubic-bezier(.18,1.3,.35,1) both}
 @keyframes winnerIn{from{opacity:0;transform:scale(.4) rotate(-4deg)}to{opacity:1;transform:none}}
-.winner-label{font-size:13px;font-weight:800;letter-spacing:.4em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.winner-label{font-size:15px;font-weight:800;letter-spacing:.4em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
 .winner-name{font-family:var(--serif);font-weight:900;font-size:clamp(44px,9vw,120px);line-height:1.05;max-width:92vw;overflow-wrap:break-word}
 .winner-name .wl{
   display:inline-block;
@@ -375,9 +375,9 @@ button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;posi
 .winner-trophy{font-size:54px;margin-top:12px;filter:drop-shadow(0 0 24px rgba(246,226,122,.7));animation:float 3s ease-in-out infinite}
 .det-task{display:none;margin-top:24px;max-width:680px;border:1px solid rgba(212,175,55,.45);border-radius:18px;padding:18px 28px;background:rgba(212,175,55,.08);text-align:center}
 .det-task.on{display:block;animation:winnerIn .6s cubic-bezier(.18,1.3,.35,1) both}
-.det-task-label{font-size:12px;font-weight:800;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-light);margin-bottom:10px}
+.det-task-label{font-size:15px;font-weight:800;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-light);margin-bottom:10px}
 .det-task-text{font-family:var(--serif);font-style:italic;font-size:clamp(16px,2.4vw,24px);line-height:1.5;color:var(--ink)}
-.reset-link{margin-top:16px;font-size:11px;color:rgba(183,168,127,.55);cursor:pointer;letter-spacing:.1em;text-decoration:underline dotted}
+.reset-link{margin-top:16px;font-size:14px;color:rgba(183,168,127,.6);cursor:pointer;letter-spacing:.1em;text-decoration:underline dotted}
 .reset-link:hover{color:var(--muted)}
 .big-line{font-family:var(--serif);font-weight:900;font-size:clamp(34px,6vw,68px);margin-bottom:18px}
 
@@ -410,13 +410,13 @@ button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;posi
 .toast-line.pop{animation:toastIn .5s cubic-bezier(.2,1.3,.4,1) both}
 @keyframes toastIn{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
 .break-actions{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.break-hint{margin-top:16px;font-size:14px;font-style:italic;color:rgba(233,220,190,.65)}
+.break-hint{margin-top:16px;font-size:16px;font-style:italic;color:rgba(233,220,190,.72)}
 .quiz-quote{margin-top:8px}
 .cinema-actor{min-height:1.6em;margin-top:10px;font-family:var(--serif);font-style:italic;font-size:clamp(18px,2.8vw,26px);color:var(--gold-light)}
 .cinema-actor.pop{animation:toastIn .5s cubic-bezier(.2,1.3,.4,1) both}
 .cinema-card{display:none;margin-top:8px}
 .cinema-card.on{display:block}
-.cinema-note{margin-top:12px;max-width:620px;min-height:1.4em;font-size:14px;font-style:italic;color:rgba(233,220,190,.65)}
+.cinema-note{margin-top:12px;max-width:620px;min-height:1.4em;font-size:16px;font-style:italic;color:rgba(233,220,190,.72)}
 
 /* болото-рулетка */
 .swamp-wrap{--ws:min(300px,64vw,32vh);position:relative;width:var(--ws);height:var(--ws);margin:18px auto 6px}
@@ -465,7 +465,7 @@ button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;posi
   background:radial-gradient(circle at 35% 30%, #24301a, #131a0e 70%);
   border:3px solid rgba(212,175,55,.7);box-shadow:0 6px 20px rgba(0,0,0,.6);
 }
-.swamp-hub .btn-gold{font-size:12px;padding:10px 12px;letter-spacing:.08em}
+.swamp-hub .btn-gold{font-size:13px;padding:10px 12px;letter-spacing:.08em}
 .zavoz-who{
   margin-top:10px;font-family:var(--serif);font-size:clamp(16px,2.4vw,22px);
   color:var(--gold-light);min-height:1.5em;letter-spacing:.06em;
@@ -513,7 +513,7 @@ body.slow-mode .slow-glow{opacity:1}
 }
 .disclaimer-line:last-child{border-bottom:none}
 .disclaimer-line b{color:var(--gold-light)}
-.disclaimer-foot{margin-top:18px;font-size:13px;font-style:italic;color:rgba(233,220,190,.6)}
+.disclaimer-foot{margin-top:18px;font-size:15px;font-style:italic;color:rgba(233,220,190,.68)}
 
 /* клятва */
 .oath-list{display:flex;flex-direction:column;gap:8px;width:min(640px,88vw);margin:12px auto 10px;text-align:left}
@@ -532,7 +532,7 @@ body.slow-mode .slow-glow{opacity:1}
 @keyframes oathIn{from{opacity:0;transform:scale(2.2)}to{opacity:1;transform:scale(1)}}
 
 /* папарацци */
-.pap-counter{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:22px}
+.pap-counter{font-size:15px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:22px}
 .pap-caption{margin-top:10px;font-family:var(--serif);font-style:italic;font-size:clamp(15px,2.2vw,20px);color:var(--gold-light);min-height:1.6em}
 
 /* предсказания */
@@ -545,33 +545,72 @@ body.slow-mode .slow-glow{opacity:1}
 .fortune-text{font-family:var(--serif);font-style:italic;font-size:clamp(18px,2.8vw,26px);line-height:1.5;color:var(--ink)}
 .fortune-star{font-size:30px;margin-bottom:12px}
 
-/* финал */
-.finale-title{font-size:clamp(28px,5vw,54px);margin-bottom:10px}
-.finale-text{font-family:var(--serif);font-style:italic;font-size:clamp(15px,2.2vw,20px);color:var(--muted);margin-bottom:16px;line-height:1.55}
-.hearts{font-size:30px;margin-bottom:12px;letter-spacing:12px}
-.credits-viewport{
-  width:min(640px,92vw);height:44vh;overflow:hidden;position:relative;margin:0 auto 18px;
-  -webkit-mask-image:linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
-  mask-image:linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+/* финал: фотошоу под «Сансару» + титры поверх */
+.slide[data-type="finale"]{padding:0;overflow:hidden}
+.finale-scene{position:absolute;inset:0;overflow:hidden;background:#070503}
+.show-layer{position:absolute;inset:0}
+.show-img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;transition:opacity 2s ease;
 }
-.credits-roll{position:absolute;left:0;right:0;top:0;text-align:center;transform:translateY(46vh)}
-.credits-roll.go{animation:credits 46s linear both}
-@keyframes credits{from{transform:translateY(46vh)}to{transform:translateY(-100%)}}
-.cr-block{margin-bottom:30px}
-.cr-role{font-size:12px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-.cr-name{font-family:var(--serif);font-weight:700;font-size:clamp(19px,3vw,27px);color:var(--ink);line-height:1.35}
-.cr-name small{display:block;font-family:var(--sans);font-weight:600;font-size:13px;color:var(--muted);margin-top:3px}
-.cr-title{font-family:var(--serif);font-weight:900;font-size:clamp(26px,4.4vw,40px);margin-bottom:26px}
-.cr-photo{margin:8px auto 26px;max-width:340px}
+.show-img.on{opacity:1;animation:kenA 10s ease-out both}
+.show-img.on.ken-b{animation:kenB 10s ease-out both}
+@keyframes kenA{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.12) translate(-1.4%,-1%)}}
+@keyframes kenB{from{transform:scale(1.12) translate(1.2%,0.8%)}to{transform:scale(1.02) translate(0,0)}}
+.show-shade{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(7,5,3,.88),rgba(7,5,3,.22) 18%,rgba(7,5,3,.10) 42%,rgba(7,5,3,.34) 72%,rgba(7,5,3,.92)),
+    radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(7,5,3,.55) 100%);
+}
+.finale-hud{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;justify-content:safe center;padding:64px 24px 30px;pointer-events:none}
+.finale-hud>*{pointer-events:auto;flex-shrink:0}
+.finale-intro{display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity 1.2s ease, transform 1.2s ease}
+.finale-intro.hidden{opacity:0;transform:translateY(-26px);pointer-events:none}
+.finale-title{font-size:clamp(30px,5.2vw,58px);margin-bottom:10px}
+.finale-text{font-family:var(--serif);font-style:italic;font-size:clamp(16px,2.3vw,22px);color:var(--muted);margin-bottom:18px;line-height:1.55}
+.hearts{font-size:30px;margin-bottom:12px;letter-spacing:12px}
+.finale-controls{
+  position:absolute;left:0;right:0;bottom:0;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;
+  padding:18px 24px 22px;opacity:0;transform:translateY(14px);transition:.5s;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(7,5,3,.85) 55%);
+}
+.finale-controls.on{opacity:1;transform:none;pointer-events:auto}
+.credits-viewport{
+  position:absolute;left:50%;top:0;bottom:0;width:min(820px,92vw);transform:translateX(-50%);
+  overflow:hidden;z-index:3;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+  mask-image:linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+}
+.credits-roll{
+  position:absolute;left:0;right:0;top:0;text-align:center;
+  transform:translateY(100vh);opacity:0;
+}
+.credits-roll.go{opacity:1;animation:credits 300s linear 20s both}
+.slide[data-type="finale"].paused .credits-roll.go{animation-play-state:paused}
+@keyframes credits{from{transform:translateY(100vh)}to{transform:translateY(-101%)}}
+.cr-block{margin-bottom:34px}
+.cr-role{font-size:15px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-light);margin-bottom:7px;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.cr-name{font-family:var(--serif);font-weight:700;font-size:clamp(21px,3.2vw,31px);color:#fff;line-height:1.35;text-shadow:0 2px 16px rgba(0,0,0,.95),0 0 42px rgba(0,0,0,.8)}
+.cr-name small{display:block;font-family:var(--sans);font-weight:600;font-size:16px;color:rgba(245,236,215,.88);margin-top:4px;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.cr-title{font-family:var(--serif);font-weight:900;font-size:clamp(30px,4.8vw,46px);margin-bottom:30px;line-height:1.15}
+.cr-photo{margin:10px auto 30px;max-width:360px}
 .cr-photo img{width:100%;border-radius:12px;border:2px solid rgba(212,175,55,.55);box-shadow:0 14px 40px rgba(0,0,0,.6)}
-.cr-photo .photo-cap{margin-top:8px}
-.cr-fin{font-family:var(--serif);font-style:italic;font-size:clamp(18px,3vw,26px);color:var(--gold-light)}
+.cr-photo .photo-cap{margin-top:8px;font-size:15px;color:rgba(245,236,215,.85);text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.cr-fin{font-family:var(--serif);font-style:italic;font-size:clamp(20px,3.2vw,28px);color:var(--gold-light);text-shadow:0 2px 14px rgba(0,0,0,.95)}
+.finale-outro{
+  position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;
+  padding:40px 30px;text-align:center;opacity:0;pointer-events:none;transition:opacity 2.2s ease;
+  background:radial-gradient(ellipse at 50% 50%, rgba(7,5,3,.62), rgba(7,5,3,.88));
+}
+.finale-outro.on{opacity:1}
+.finale-outro-text{font-family:var(--serif);font-weight:900;font-size:clamp(30px,5.4vw,62px);line-height:1.28;max-width:1000px}
 
 /* ---- нижняя навигация ---- */
 /* ---- навигация ---- */
 .progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:70;background:rgba(212,175,55,.12)}
 .progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-light));box-shadow:0 0 12px rgba(246,226,122,.7);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-.counter-chip{font-size:12px;letter-spacing:.18em;color:rgba(233,220,190,.7);border:1px solid rgba(212,175,55,.3);border-radius:99px;padding:6px 12px;background:rgba(20,15,8,.6)}
+.counter-chip{font-size:14px;letter-spacing:.18em;color:rgba(233,220,190,.75);border:1px solid rgba(212,175,55,.3);border-radius:99px;padding:6px 12px;background:rgba(20,15,8,.6)}
 .edge{
   position:fixed;top:50%;transform:translateY(-50%);z-index:65;
   width:52px;height:88px;border:none;border-radius:14px;cursor:pointer;
@@ -591,11 +630,11 @@ body.idle .edge{opacity:0}
 .menu-panel{width:min(760px,94vw);max-height:84vh;overflow-y:auto;border:1px solid rgba(212,175,55,.4);border-radius:20px;background:linear-gradient(160deg,#171208,#0d0a05);padding:22px 24px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .menu-head{display:flex;align-items:center;justify-content:space-between;font-family:var(--serif);font-size:20px;color:var(--gold-light);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
 .menu-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
-.menu-item{text-align:left;border:1px solid rgba(212,175,55,.25);border-radius:12px;background:rgba(212,175,55,.05);color:var(--cream);padding:10px 12px;cursor:pointer;transition:.2s;font-size:14px}
+.menu-item{text-align:left;border:1px solid rgba(212,175,55,.25);border-radius:12px;background:rgba(212,175,55,.05);color:var(--cream);padding:10px 12px;cursor:pointer;transition:.2s;font-size:15px}
 .menu-item:hover{border-color:var(--gold-light);background:rgba(212,175,55,.14);transform:translateY(-2px)}
 .menu-item.on{border-color:var(--gold-light);background:rgba(212,175,55,.2);box-shadow:0 0 14px rgba(246,226,122,.3)}
-.menu-item .mi-kind{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(233,220,190,.55);margin-bottom:3px}
-.menu-item .mi-title{font-family:var(--serif);font-size:15px;color:var(--gold-light)}
+.menu-item .mi-kind{display:block;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:rgba(233,220,190,.6);margin-bottom:3px}
+.menu-item .mi-title{font-family:var(--serif);font-size:16px;color:var(--gold-light)}
 
 @media (max-height:760px){
   .slide{padding:52px 24px 26px}
@@ -612,15 +651,26 @@ body.idle .edge{opacity:0}
 .slide.compact .toast-line{margin-top:12px}
 .slide.compact .zavoz-who{margin-top:6px}
 .slide.compact .break-hint{margin-top:8px}
-.slide.compact .nom-card{padding:12px 8px}
-.slide.compact .avatar{width:46px;height:46px;font-size:21px;margin-bottom:4px}
-.slide.compact .nom-name{font-size:16px}
-.slide.compact .nom-note{font-size:11px;line-height:1.35}
-.slide.compact .nominees{gap:8px;margin-bottom:10px}
-.slide.compact .kicker{margin-bottom:8px}
+.slide.compact .nom-card{padding:10px 8px;flex:0 1 150px}
+.slide.compact .avatar{width:40px;height:40px;font-size:18px;margin-bottom:4px}
+.slide.compact .nom-name{font-size:15px}
+.slide.compact .nom-note{font-size:12px;line-height:1.3}
+.slide.compact .nominees{gap:6px;margin-bottom:8px}
+.slide.compact .kicker{margin-bottom:8px;font-size:13px}
 .slide.compact .award-title{margin-bottom:2px}
-.slide.compact .award-desc{margin-bottom:14px}
+.slide.compact .award-desc{margin-bottom:10px;font-size:clamp(13px,1.7vw,17px)}
 .slide.compact .envelope-zone{gap:10px}
+.slide.compact .btn-gold{font-size:14px;padding:12px 28px}
+.slide.compact .rule{padding:10px 14px;gap:12px}
+.slide.compact .rule-text{font-size:14px;line-height:1.35}
+.slide.compact .jury-card{padding:18px 30px}
+.slide.compact .jury-line{font-size:clamp(15px,2.1vw,19px);line-height:1.55}
+.slide.compact .disclaimer-card{margin-top:12px;padding:16px 22px}
+.slide.compact .disclaimer-line{font-size:clamp(15px,2vw,18px);padding:6px 0}
+.slide.compact .stats{gap:12px;margin-bottom:12px}
+.slide.compact .stat{padding:16px 12px}
+.slide.compact .oath-list{gap:6px;margin:8px auto 6px}
+.slide.compact .oath-line{padding:5px 12px}
 @media (max-width:640px){
   .nominees{gap:12px}
   .nom-card{flex:0 1 140px}
@@ -1479,36 +1529,55 @@ function slideHTML(s){
     <div class="break-hint">${s.hint}</div>`;
 
   if(s.type==='finale') return `
-    <div class="hearts">💛 ✨ 💛</div>
-    <h2 class="finale-title gold-text">Это была Премия Красоток 2026</h2>
-    <div class="credits-viewport"><div class="credits-roll">
-      <div class="cr-title gold-text">ПРЕМИЯ КРАСОТОК<br>2026</div>
-      <div class="cr-block"><div class="cr-role">ведущий · организатор · апелляционная инстанция</div><div class="cr-name">Антон Андреев</div></div>
-      <div class="cr-block"><div class="cr-role">прекрасная жена · соавтор сценария</div><div class="cr-name">Яна Хасанова</div></div>
-      <div class="cr-block"><div class="cr-role">завозы года · бег без трусов</div><div class="cr-name">Вадим</div></div>
-      <div class="cr-block"><div class="cr-role">танцпол под Арни и Токсис</div><div class="cr-name">Саня</div></div>
-      <div class="cr-block"><div class="cr-role">алкоголик года (не пьёт)</div><div class="cr-name">Марика</div></div>
-      <div class="cr-block"><div class="cr-role">попугайчик · Бетбум</div><div class="cr-name">Ваня</div></div>
-      <div class="cr-block"><div class="cr-role">врач красоты</div><div class="cr-name">Настя</div></div>
-      <div class="cr-block"><div class="cr-role">апгрейд притона</div><div class="cr-name">Вероника</div></div>
-      <div class="cr-block"><div class="cr-role">приезд года</div><div class="cr-name">Саша</div></div>
-      <div class="cr-block"><div class="cr-role">сценарий</div><div class="cr-name">Антон и Яна<small>писали ночью. жена помогала. жена же и проверила.</small></div></div>
-      <div class="cr-block"><div class="cr-role">голосование</div><div class="cr-name">весь зал<small>чей крик громче — тот и прав</small></div></div>
-      <div class="cr-block"><div class="cr-role">костюмы</div><div class="cr-name">что было чистого</div></div>
-      <div class="cr-block"><div class="cr-role">кейтеринг</div><div class="cr-name">всё, что не успели сфоткать</div></div>
-      <div class="cr-block"><div class="cr-role">саундтрек</div><div class="cr-name">Жопа XXL и трек года</div></div>
-      <div class="cr-block"><div class="cr-role">каскадёры</div><div class="cr-name">пирамида<small>трюки выполнены без дублёров</small></div></div>
-      <div class="cr-photo"><img src="media/pyramid.jpg" alt=""><div class="photo-cap">общее фото года. все живы. почти все одеты.</div></div>
-      <div class="cr-block"><div class="cr-role">болото</div><div class="cr-name">настоящее<small>комары тоже настоящие</small></div></div>
-      <div class="cr-block"><div class="cr-role">тайны года</div><div class="cr-name">остались тайнами<small>расследование продолжается</small></div></div>
-      <div class="cr-block"><div class="cr-role">ни один попугай не пострадал</div><div class="cr-name">Вадим — немного</div></div>
-      <div class="cr-block"><div class="cr-role">съёмки проходили</div><div class="cr-name">баня · берёзки · притон · чат</div></div>
-      <div class="cr-block"><div class="cr-role">в главной роли</div><div class="cr-name gold-text">КРАСОТА</div></div>
-      <div class="cr-block"><div class="cr-fin">Увидимся на церемонии 2027.<br>PowerPoint больше не будет. 💛</div></div>
-    </div></div>
-    <div class="break-actions">
-      <button class="btn-gold small" id="creditsAgain">Титры заново 🎬</button>
-      <button class="btn-gold small" id="moreConfetti">Конфетти 🎉</button>
+    <div class="finale-scene">
+      <div class="show-layer">
+        <img class="show-img" alt="">
+        <img class="show-img" alt="">
+      </div>
+      <div class="show-shade"></div>
+      <div class="credits-viewport"><div class="credits-roll">
+        <div class="cr-title gold-text">ПРЕМИЯ КРАСОТОК<br>2026</div>
+        <div class="cr-block"><div class="cr-role">ведущий · организатор · апелляционная инстанция</div><div class="cr-name">Антон Андреев</div></div>
+        <div class="cr-block"><div class="cr-role">прекрасная жена · соавтор сценария</div><div class="cr-name">Яна Хасанова</div></div>
+        <div class="cr-block"><div class="cr-role">завозы года · бег без трусов</div><div class="cr-name">Вадим</div></div>
+        <div class="cr-block"><div class="cr-role">танцпол под Арни и Токсис</div><div class="cr-name">Саня</div></div>
+        <div class="cr-block"><div class="cr-role">алкоголик года (не пьёт)</div><div class="cr-name">Марика</div></div>
+        <div class="cr-block"><div class="cr-role">попугайчик · Бетбум</div><div class="cr-name">Ваня</div></div>
+        <div class="cr-block"><div class="cr-role">врач красоты</div><div class="cr-name">Настя</div></div>
+        <div class="cr-block"><div class="cr-role">апгрейд притона</div><div class="cr-name">Вероника</div></div>
+        <div class="cr-block"><div class="cr-role">приезд года</div><div class="cr-name">Саша</div></div>
+        <div class="cr-block"><div class="cr-role">сценарий</div><div class="cr-name">Антон и Яна<small>писали ночью. жена помогала. жена же и проверила.</small></div></div>
+        <div class="cr-block"><div class="cr-role">голосование</div><div class="cr-name">весь зал<small>чей крик громче — тот и прав</small></div></div>
+        <div class="cr-block"><div class="cr-role">костюмы</div><div class="cr-name">что было чистого</div></div>
+        <div class="cr-block"><div class="cr-role">кейтеринг</div><div class="cr-name">всё, что не успели сфоткать</div></div>
+        <div class="cr-block"><div class="cr-role">саундтрек</div><div class="cr-name">Жопа XXL и трек года<small>а финал — Баста, «Сансара». она сейчас и играет.</small></div></div>
+        <div class="cr-block"><div class="cr-role">каскадёры</div><div class="cr-name">пирамида<small>трюки выполнены без дублёров</small></div></div>
+        <div class="cr-photo"><img src="media/pyramid.jpg" alt=""><div class="photo-cap">общее фото года. все живы. почти все одеты.</div></div>
+        <div class="cr-block"><div class="cr-role">болото</div><div class="cr-name">настоящее<small>комары тоже настоящие</small></div></div>
+        <div class="cr-block"><div class="cr-role">тайны года</div><div class="cr-name">остались тайнами<small>расследование продолжается</small></div></div>
+        <div class="cr-block"><div class="cr-role">ни один попугай не пострадал</div><div class="cr-name">Вадим — немного</div></div>
+        <div class="cr-block"><div class="cr-role">съёмки проходили</div><div class="cr-name">баня · берёзки · притон · чат</div></div>
+        <div class="cr-block"><div class="cr-role">фотоархив вечера</div><div class="cr-name">85 кадров<small>всё, что вы сейчас видите позади титров</small></div></div>
+        <div class="cr-block"><div class="cr-role">в главной роли</div><div class="cr-name gold-text">КРАСОТА</div></div>
+        <div class="cr-block"><div class="cr-fin">Увидимся на церемонии 2027.<br>PowerPoint больше не будет. 💛</div></div>
+      </div></div>
+      <div class="finale-outro"><div class="finale-outro-text gold-text">Увидимся на церемонии 2027.<br>PowerPoint больше не будет. 💛</div></div>
+      <audio class="finale-audio" src="media/basta-sansara.mp3" preload="none"></audio>
+    </div>
+    <div class="finale-hud">
+      <div class="finale-intro">
+        <div class="hearts">💛 ✨ 💛</div>
+        <h2 class="finale-title gold-text">Это была Премия Красоток 2026</h2>
+        <div class="finale-text">85 фотографий года. «Сансара» целиком. Титры поверх.<br>Одна кнопка — и дальше только смотрим.</div>
+        <div class="break-actions"><button class="btn-gold finale-start">▶ Запустить финал</button></div>
+        <div class="break-hint">кнопку жмёт Яна. песня — целиком, шесть минут. слайды листать не надо — тут они сами.</div>
+      </div>
+      <div class="finale-controls">
+        <button class="btn-gold small finale-toggle">⏸ Пауза</button>
+        <button class="btn-gold small finale-again">Титры заново 🎬</button>
+        <button class="btn-gold small finale-confetti">Конфетти 🎉</button>
+        <button class="btn-gold small finale-restart">Сначала 🎬</button>
+      </div>
     </div>`;
 }
 
@@ -1873,9 +1942,90 @@ CEREMONY.forEach((s,i)=>{
     audio.onerror = noTrack;
   }
   if(s.type==='finale'){
+    const audio = el.querySelector('.finale-audio');
+    const intro = el.querySelector('.finale-intro');
+    const controls = el.querySelector('.finale-controls');
+    const startBtn = el.querySelector('.finale-start');
+    const toggleBtn = el.querySelector('.finale-toggle');
     const roll = el.querySelector('.credits-roll');
-    el.querySelector('#creditsAgain').onclick = ()=>{ roll.classList.remove('go'); void roll.offsetWidth; roll.classList.add('go'); };
-    el.querySelector('#moreConfetti').onclick = ()=>{ confettiBurst(260); fanfare(); };
+    const outro = el.querySelector('.finale-outro');
+    const imgs = [...el.querySelectorAll('.show-img')];
+    const SHOW = Array.from({length:85},(_,i)=>'media/show/s'+String(i+1).padStart(2,'0')+'.jpg');
+    const PER = 4250;
+    let idx = 0, front = 0, showTimer = null, running = false, warmed = false;
+    const paint = i=>{
+      const back = 1 - front;
+      imgs[back].src = SHOW[i];
+      imgs[back].classList.toggle('ken-b', i % 2 === 1);
+      imgs[back].classList.add('on');
+      imgs[front].classList.remove('on');
+      front = back;
+      const nxt = new Image(); nxt.src = SHOW[(i+1) % SHOW.length];
+    };
+    const step = ()=>{ idx = (idx+1) % SHOW.length; paint(idx); showTimer = setTimeout(step, PER); };
+    const warm = ()=>{
+      if(warmed) return;
+      warmed = true;
+      SHOW.forEach(src=>{ const i = new Image(); i.src = src; });
+      audio.preload = 'auto'; audio.load();
+    };
+    const resetRoll = (instant)=>{
+      roll.classList.remove('go'); void roll.offsetWidth;
+      roll.style.animationDelay = instant ? '0s' : '';
+      roll.classList.add('go');
+    };
+    el._finalePoster = ()=>{ if(!running && !intro.classList.contains('hidden') && idx===0 && front===0 && !imgs[1].src) paint(0); };
+    el._finaleWarm = warm;
+    el._finalePause = ()=>{ if(running) toggleBtn.click(); };
+    startBtn.onclick = ()=>{
+      warm();
+      running = true;
+      intro.classList.add('hidden');
+      controls.classList.add('on');
+      el.classList.remove('paused');
+      toggleBtn.textContent = '⏸ Пауза';
+      outro.classList.remove('on');
+      audio.currentTime = 0;
+      audio.play().catch(()=>{});
+      idx = 0; paint(idx);
+      clearTimeout(showTimer); showTimer = setTimeout(step, PER);
+      resetRoll(false);
+    };
+    toggleBtn.onclick = ()=>{
+      if(running){
+        running = false;
+        el.classList.add('paused');
+        audio.pause();
+        clearTimeout(showTimer); showTimer = null;
+        toggleBtn.textContent = '▶ Продолжить';
+      } else {
+        running = true;
+        el.classList.remove('paused');
+        audio.play().catch(()=>{});
+        clearTimeout(showTimer); showTimer = setTimeout(step, PER);
+        toggleBtn.textContent = '⏸ Пауза';
+      }
+    };
+    el.querySelector('.finale-again').onclick = ()=>{ outro.classList.remove('on'); resetRoll(true); };
+    el.querySelector('.finale-confetti').onclick = ()=>{ confettiBurst(260); fanfare(); };
+    el.querySelector('.finale-restart').onclick = ()=>{
+      running = false;
+      clearTimeout(showTimer); showTimer = null;
+      audio.pause(); audio.currentTime = 0;
+      el.classList.remove('paused');
+      intro.classList.remove('hidden');
+      controls.classList.remove('on');
+      outro.classList.remove('on');
+      roll.classList.remove('go'); void roll.offsetWidth; roll.style.animationDelay = '';
+      idx = 0;
+      imgs.forEach(im=>im.classList.remove('on'));
+      front = 0; paint(0);
+    };
+    roll.addEventListener('animationend', e=>{
+      if(e.target !== roll || !roll.classList.contains('go')) return;
+      outro.classList.add('on');
+      confettiBurst(320);
+    });
   }
 });
 
@@ -1884,6 +2034,7 @@ const menuItems = [...menuList.children];
 let cur = 0;
 
 function fitSlide(el){
+  if(el.dataset.type==='finale') return;
   el.classList.remove('compact');
   if(el.scrollHeight - el.clientHeight > 2) el.classList.add('compact');
   if(el.classList.contains('compact')) el.scrollTop = 0;
@@ -1896,6 +2047,7 @@ function go(i){
   const prevT = slides[cur].dataset.type;
   if(prevT==='battle') stopBattleMic();
   if(prevT==='slowdance'){ slides[cur].querySelector('.slow-audio').pause(); document.body.classList.remove('slow-mode'); slowPlaying=false; }
+  if(prevT==='finale' && slides[cur]._finalePause) slides[cur]._finalePause();
   if(prevT==='break'){ slides[cur].querySelectorAll('.dance-audio,.toast-audio').forEach(a=>a.pause()); }
   if(prevT==='award'){ slides[cur].querySelectorAll('.nom-audio').forEach(a=>{ a.pause(); const c=a.closest('.nom-card'); c.classList.remove('playing'); const b=c.querySelector('.nom-badge'); if(b) b.textContent='🎵'; }); }
   slides[cur].classList.remove('active','play');
@@ -1925,8 +2077,8 @@ function go(i){
   if(t==='slowdance') document.body.classList.add('slow-mode');
   if(t==='finale'){
     setTimeout(()=>confettiBurst(200), 450);
-    const r = el.querySelector('.credits-roll');
-    r.classList.remove('go'); void r.offsetWidth; r.classList.add('go');
+    if(el._finaleWarm) el._finaleWarm();
+    if(el._finalePoster) el._finalePoster();
   }
   if(t==='break'){
     setTimeout(()=>confettiBurst(70), 350);
