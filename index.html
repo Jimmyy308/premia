@@ -548,15 +548,15 @@ body.slow-mode .slow-glow{opacity:1}
 /* финал: фотошоу под «Сансару» + титры поверх */
 .slide[data-type="finale"]{padding:0;overflow:hidden}
 .finale-scene{position:absolute;inset:0;overflow:hidden;background:#070503}
-.show-layer{position:absolute;inset:0}
-.show-img{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  opacity:0;transition:opacity 2s ease;
+.show-layer{position:absolute;inset:0;opacity:0;transition:opacity 2s ease}
+.show-layer.on{opacity:1}
+.show-bg{
+  position:absolute;inset:-5%;background-size:cover;background-position:center;
+  filter:blur(28px) brightness(.5) saturate(1.1);transform:scale(1.06);
 }
-.show-img.on{opacity:1;animation:kenA 10s ease-out both}
-.show-img.on.ken-b{animation:kenB 10s ease-out both}
-@keyframes kenA{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.12) translate(-1.4%,-1%)}}
-@keyframes kenB{from{transform:scale(1.12) translate(1.2%,0.8%)}to{transform:scale(1.02) translate(0,0)}}
+.show-img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+}
 .show-shade{
   position:absolute;inset:0;pointer-events:none;
   background:
@@ -576,6 +576,10 @@ body.slow-mode .slow-glow{opacity:1}
   background:linear-gradient(180deg,transparent,rgba(7,5,3,.85) 55%);
 }
 .finale-controls.on{opacity:1;transform:none;pointer-events:auto}
+.finale-sound{
+  width:100%;text-align:center;font-size:14px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--gold-light);opacity:.9;text-shadow:0 2px 10px rgba(0,0,0,.9);
+}
 .credits-viewport{
   position:absolute;left:50%;top:0;bottom:0;width:min(820px,92vw);transform:translateX(-50%);
   overflow:hidden;z-index:3;pointer-events:none;
@@ -586,7 +590,7 @@ body.slow-mode .slow-glow{opacity:1}
   position:absolute;left:0;right:0;top:0;text-align:center;
   transform:translateY(100vh);opacity:0;
 }
-.credits-roll.go{opacity:1;animation:credits 300s linear 20s both}
+.credits-roll.go{opacity:1;animation:credits 320s linear 0s both}
 .slide[data-type="finale"].paused .credits-roll.go{animation-play-state:paused}
 @keyframes credits{from{transform:translateY(100vh)}to{transform:translateY(-101%)}}
 .cr-block{margin-bottom:34px}
@@ -1530,10 +1534,8 @@ function slideHTML(s){
 
   if(s.type==='finale') return `
     <div class="finale-scene">
-      <div class="show-layer">
-        <img class="show-img" alt="">
-        <img class="show-img" alt="">
-      </div>
+      <div class="show-layer"><div class="show-bg"></div><img class="show-img" alt=""></div>
+      <div class="show-layer"><div class="show-bg"></div><img class="show-img" alt=""></div>
       <div class="show-shade"></div>
       <div class="credits-viewport"><div class="credits-roll">
         <div class="cr-title gold-text">ПРЕМИЯ КРАСОТОК<br>2026</div>
@@ -1577,6 +1579,7 @@ function slideHTML(s){
         <button class="btn-gold small finale-again">Титры заново 🎬</button>
         <button class="btn-gold small finale-confetti">Конфетти 🎉</button>
         <button class="btn-gold small finale-restart">Сначала 🎬</button>
+        <div class="finale-sound">♪ звук готов</div>
       </div>
     </div>`;
 }
@@ -1949,16 +1952,30 @@ CEREMONY.forEach((s,i)=>{
     const toggleBtn = el.querySelector('.finale-toggle');
     const roll = el.querySelector('.credits-roll');
     const outro = el.querySelector('.finale-outro');
-    const imgs = [...el.querySelectorAll('.show-img')];
+    const soundEl = el.querySelector('.finale-sound');
+    const layers = [...el.querySelectorAll('.show-layer')];
+    const imgs = layers.map(l=>l.querySelector('.show-img'));
+    const bgs = layers.map(l=>l.querySelector('.show-bg'));
     const SHOW = Array.from({length:85},(_,i)=>'media/show/s'+String(i+1).padStart(2,'0')+'.jpg');
     const PER = 4250;
     let idx = 0, front = 0, showTimer = null, running = false, warmed = false;
+    const playMusic = ()=>{
+      const p = audio.play();
+      if(p && p.catch) p.catch(()=>{ soundEl.textContent = '♪ не стартовала — жми «Продолжить» ещё раз'; });
+    };
     const paint = i=>{
       const back = 1 - front;
       imgs[back].src = SHOW[i];
-      imgs[back].classList.toggle('ken-b', i % 2 === 1);
-      imgs[back].classList.add('on');
-      imgs[front].classList.remove('on');
+      bgs[back].style.backgroundImage = 'url(' + SHOW[i] + ')';
+      const from = i % 2 ? 'translate(1%, -0.6%) scale(1.02)' : 'translate(-1%, 0.6%) scale(1.02)';
+      const to   = i % 2 ? 'translate(-1.2%, 0.8%) scale(1.09)' : 'translate(1.2%, -0.8%) scale(1.09)';
+      imgs[back].style.transition = 'none';
+      imgs[back].style.transform = from;
+      void imgs[back].offsetWidth;
+      imgs[back].style.transition = 'transform 11s ease-out';
+      imgs[back].style.transform = to;
+      layers[back].classList.add('on');
+      layers[front].classList.remove('on');
       front = back;
       const nxt = new Image(); nxt.src = SHOW[(i+1) % SHOW.length];
     };
@@ -1967,13 +1984,16 @@ CEREMONY.forEach((s,i)=>{
       if(warmed) return;
       warmed = true;
       SHOW.forEach(src=>{ const i = new Image(); i.src = src; });
-      audio.preload = 'auto'; audio.load();
+      audio.preload = 'auto';
     };
     const resetRoll = (instant)=>{
       roll.classList.remove('go'); void roll.offsetWidth;
       roll.style.animationDelay = instant ? '0s' : '';
       roll.classList.add('go');
     };
+    audio.onplay = ()=>{ soundEl.textContent = '♪ Баста — «Сансара». играет'; };
+    audio.onpause = ()=>{ if(running) soundEl.textContent = '♪ на паузе'; };
+    audio.onerror = ()=>{ soundEl.textContent = '♪ файл не грузится — проверь интернет'; };
     el._finalePoster = ()=>{ if(!running && !intro.classList.contains('hidden') && idx===0 && front===0 && !imgs[1].src) paint(0); };
     el._finaleWarm = warm;
     el._finalePause = ()=>{ if(running) toggleBtn.click(); };
@@ -1985,8 +2005,9 @@ CEREMONY.forEach((s,i)=>{
       el.classList.remove('paused');
       toggleBtn.textContent = '⏸ Пауза';
       outro.classList.remove('on');
-      audio.currentTime = 0;
-      audio.play().catch(()=>{});
+      soundEl.textContent = '♪ «Сансара» грузится…';
+      try{ audio.currentTime = 0; }catch(e){}
+      playMusic();
       idx = 0; paint(idx);
       clearTimeout(showTimer); showTimer = setTimeout(step, PER);
       resetRoll(false);
@@ -1998,27 +2019,33 @@ CEREMONY.forEach((s,i)=>{
         audio.pause();
         clearTimeout(showTimer); showTimer = null;
         toggleBtn.textContent = '▶ Продолжить';
+        soundEl.textContent = '♪ на паузе';
       } else {
         running = true;
         el.classList.remove('paused');
-        audio.play().catch(()=>{});
+        playMusic();
         clearTimeout(showTimer); showTimer = setTimeout(step, PER);
         toggleBtn.textContent = '⏸ Пауза';
       }
     };
-    el.querySelector('.finale-again').onclick = ()=>{ outro.classList.remove('on'); resetRoll(true); };
+    el.querySelector('.finale-again').onclick = ()=>{
+      outro.classList.remove('on');
+      if(!running) toggleBtn.click();
+      resetRoll(true);
+    };
     el.querySelector('.finale-confetti').onclick = ()=>{ confettiBurst(260); fanfare(); };
     el.querySelector('.finale-restart').onclick = ()=>{
       running = false;
       clearTimeout(showTimer); showTimer = null;
-      audio.pause(); audio.currentTime = 0;
+      audio.pause(); try{ audio.currentTime = 0; }catch(e){}
       el.classList.remove('paused');
       intro.classList.remove('hidden');
       controls.classList.remove('on');
       outro.classList.remove('on');
+      soundEl.textContent = '♪ звук готов';
       roll.classList.remove('go'); void roll.offsetWidth; roll.style.animationDelay = '';
       idx = 0;
-      imgs.forEach(im=>im.classList.remove('on'));
+      layers.forEach(l=>l.classList.remove('on'));
       front = 0; paint(0);
     };
     roll.addEventListener('animationend', e=>{
