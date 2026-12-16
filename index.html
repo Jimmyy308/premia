@@ -545,6 +545,73 @@ body.slow-mode .slow-glow{opacity:1}
 .fortune-text{font-family:var(--serif);font-style:italic;font-size:clamp(18px,2.8vw,26px);line-height:1.5;color:var(--ink)}
 .fortune-star{font-size:30px;margin-bottom:12px}
 
+/* слайд «Слово пацана» — афиша сериала */
+.slide[data-type="word"]{padding:0;overflow:hidden;background:#0a090b}
+.word-scene{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:56px 5vw 84px;
+  background:
+    radial-gradient(ellipse at 22% 18%, rgba(146,32,24,.34), transparent 52%),
+    radial-gradient(ellipse at 80% 85%, rgba(60,12,10,.4), transparent 55%),
+    linear-gradient(180deg,#141114,#0a090b 65%);
+}
+.word-grain{
+  position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.28'/></svg>");
+}
+.word-panel{
+  position:relative;display:flex;align-items:center;justify-content:center;gap:min(5vw,64px);
+  max-width:1120px;width:100%;flex:0 0 auto;
+}
+.word-photo{
+  flex:0 0 auto;width:min(38vw,400px);aspect-ratio:1;position:relative;
+  border:3px solid #171315;border-radius:4px;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(178,42,32,.5), 0 30px 80px rgba(0,0,0,.85), 0 0 70px rgba(146,32,24,.28);
+}
+.word-photo img{width:100%;height:100%;object-fit:cover;filter:contrast(1.1) saturate(.82) brightness(.9)}
+.word-photo::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent 55%,rgba(10,9,11,.55));
+}
+.word-copy{flex:0 1 560px;min-width:0}
+.word-kicker{
+  font-family:var(--sans);font-size:15px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;
+  color:#c8402f;margin-bottom:14px;
+}
+.word-kicker b{color:#e9e2d2}
+.word-title{
+  font-family:var(--serif);font-weight:900;font-size:clamp(52px,7.6vw,110px);line-height:.92;
+  text-transform:uppercase;letter-spacing:.015em;color:#ece5d6;margin-bottom:22px;
+  text-shadow:0 6px 34px rgba(0,0,0,.9), 0 0 90px rgba(146,32,24,.35);
+}
+.word-vow{
+  font-family:var(--serif);font-style:italic;font-size:clamp(21px,2.9vw,32px);line-height:1.45;
+  color:#d8cfc0;margin-bottom:28px;max-width:520px;
+}
+.word-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.word-btn{
+  font-family:var(--sans);font-size:16px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  color:#f0e6d2;background:#1b1214;border:2px solid #b22a20;border-radius:6px;
+  padding:15px 32px;cursor:pointer;transition:background .2s, transform .2s, border-color .2s;
+  box-shadow:0 12px 34px rgba(0,0,0,.6);
+}
+.word-btn:hover{background:#2a1618;border-color:#e0523c;transform:translateY(-2px)}
+.word-btn:active{transform:translateY(0)}
+.word-status{
+  font-family:var(--sans);font-size:15px;color:#9c8f82;margin-top:14px;letter-spacing:.06em;
+}
+.word-hint{
+  position:absolute;left:0;right:0;bottom:26px;text-align:center;
+  font-family:var(--sans);font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#7d7269;
+}
+@media (max-width:820px){
+  .word-panel{flex-direction:column;gap:26px}
+  .word-photo{width:min(62vw,300px)}
+  .word-copy{text-align:center}
+  .word-vow{margin-left:auto;margin-right:auto}
+  .word-actions{justify-content:center}
+}
+
 /* финал: фотошоу под «Сансару» + титры поверх */
 .slide[data-type="finale"]{padding:0;overflow:hidden}
 .finale-scene{position:absolute;inset:0;overflow:hidden;background:#070503}
@@ -1239,6 +1306,12 @@ const CEREMONY = [
       'Красота в 2027 никуда не денется. Проверено ведущим.',
     ] },
 
+  { type:'word', title:'Слово пацана',
+    name:'Сабина',
+    vow:'даём слово, что Сабину не забудем',
+    track:'media/aigel-pyala.mp3',
+    hint:'а дальше — финал. листай ➜' },
+
   { type:'finale' },
 ];
 
@@ -1533,6 +1606,23 @@ function slideHTML(s){
     <div class="toast-line slow-status"></div>
     <div class="break-hint">${s.hint}</div>`;
 
+  if(s.type==='word') return `
+    <div class="word-scene">
+      <div class="word-grain"></div>
+      <div class="word-panel">
+        <div class="word-photo"><img src="media/word-sabina.jpg" alt=""></div>
+        <div class="word-copy">
+          <div class="word-kicker">новая серия · <b>${s.name}</b></div>
+          <h2 class="word-title">Слово<br>пацана</h2>
+          <div class="word-vow">«${s.vow}»</div>
+          <audio class="word-audio" src="${s.track}" preload="auto"></audio>
+          <div class="word-actions"><button class="word-btn">▶ Пыяла · Аигел</button></div>
+          <div class="word-status">♪ нажми — заиграет «Пыяла»</div>
+        </div>
+      </div>
+      <div class="word-hint">${s.hint}</div>
+    </div>`;
+
   if(s.type==='finale') return `
     <div class="finale-scene">
       <div class="show-layer"><div class="show-bg"></div><img class="show-img" alt=""></div>
@@ -1551,11 +1641,8 @@ function slideHTML(s){
         <div class="cr-block"><div class="cr-name">Настя</div><div class="cr-line">врачует одним присутствием. лицензия не требуется</div></div>
         <div class="cr-block"><div class="cr-name">Вероника</div><div class="cr-line">каждый раз немного новая. и каждый раз — всё та же лучшая</div></div>
         <div class="cr-title gold-text" style="margin-top:70px">А ТАКЖЕ</div>
-        <div class="cr-block"><div class="cr-role">сценарий</div><div class="cr-name">Антон и Яна<small>писали ночью. жена помогала. жена же и проверила.</small></div></div>
         <div class="cr-block"><div class="cr-role">голосование</div><div class="cr-name">весь зал<small>чей крик громче — тот и прав</small></div></div>
-        <div class="cr-block"><div class="cr-role">костюмы</div><div class="cr-name">что было чистого</div></div>
         <div class="cr-block"><div class="cr-role">кейтеринг</div><div class="cr-name">всё, что не успели сфоткать</div></div>
-        <div class="cr-block"><div class="cr-role">саундтрек</div><div class="cr-name">Жопа XXL и трек года<small>а финал — Баста, «Сансара». она сейчас и играет.</small></div></div>
         <div class="cr-block"><div class="cr-role">каскадёры</div><div class="cr-name">пирамида<small>трюки выполнены без дублёров</small></div></div>
         <div class="cr-photo"><img src="media/pyramid.jpg" alt=""><div class="photo-cap">общее фото года. все живы. почти все одеты.</div></div>
         <div class="cr-block"><div class="cr-role">съёмки проходили</div><div class="cr-name">баня · берёзки · притон · чат</div></div>
@@ -1587,7 +1674,7 @@ function slideHTML(s){
 
 /* ================= сборка и навигация ================= */
 const slideTitles = { welcome:'Приветствие', disclaimer:'Дисклеймер', rules:'Правила', stats:'Год в цифрах', jury:'Ведущий',
-  oath:'Клятва', paparazzi:'Папарацци', fortune:'Предсказания', finale:'Финал' };
+  oath:'Клятва', paparazzi:'Папарацци', fortune:'Предсказания', word:'Слово пацана', finale:'Финал' };
 
 CEREMONY.forEach((s,i)=>{
   const el = document.createElement('section');
@@ -1601,7 +1688,7 @@ CEREMONY.forEach((s,i)=>{
   mi.className = 'menu-item';
   const kind = {award:'номинация', detective:'номинация', break:'отбивка', moment:'итог года', quote:'итог года',
     oath:'интерактив', paparazzi:'интерактив', fortune:'интерактив', coronation:'интерактив',
-    battle:'интерактив', slowdance:'интерактив'}[s.type] || 'церемония';
+    battle:'интерактив', slowdance:'интерактив', word:'момент'}[s.type] || 'церемония';
   mi.innerHTML = `<span class="mi-kind">${kind}</span><span class="mi-title">${s.title || slideTitles[s.type] || ''}</span>`;
   mi.onclick = ()=>{ go(i); closeMenu(); };
   menuList.appendChild(mi);
@@ -1945,6 +2032,19 @@ CEREMONY.forEach((s,i)=>{
     audio.onended = ()=>{ slowPlaying=false; btn.textContent='▶ Ещё раз'; status.textContent='Трек закончился. Можно целоваться снова. 💛'; };
     audio.onerror = noTrack;
   }
+  if(s.type==='word'){
+    const audio = el.querySelector('.word-audio');
+    const btn = el.querySelector('.word-btn');
+    const status = el.querySelector('.word-status');
+    btn.onclick = ()=>{
+      if(audio.paused) audio.play().catch(()=>{ status.textContent='♪ не запустилась — жми ещё раз'; });
+      else audio.pause();
+    };
+    audio.onplay = ()=>{ btn.textContent='⏸ Пауза'; status.textContent='♪ Аигел — «Пыяла». играет'; };
+    audio.onpause = ()=>{ btn.textContent='▶ Продолжить'; status.textContent='♪ на паузе'; };
+    audio.onended = ()=>{ btn.textContent='▶ Ещё раз'; status.textContent='♪ закончилась. но мы не забудем'; };
+    audio.onerror = ()=>{ status.textContent='♪ файл не грузится — проверь интернет'; };
+  }
   if(s.type==='finale'){
     const audio = el.querySelector('.finale-audio');
     const intro = el.querySelector('.finale-intro');
@@ -2075,6 +2175,7 @@ function go(i){
   const prevT = slides[cur].dataset.type;
   if(prevT==='battle') stopBattleMic();
   if(prevT==='slowdance'){ slides[cur].querySelector('.slow-audio').pause(); document.body.classList.remove('slow-mode'); slowPlaying=false; }
+  if(prevT==='word'){ const wa = slides[cur].querySelector('.word-audio'); if(wa) wa.pause(); }
   if(prevT==='finale' && slides[cur]._finalePause) slides[cur]._finalePause();
   if(prevT==='break'){ slides[cur].querySelectorAll('.dance-audio,.toast-audio').forEach(a=>a.pause()); }
   if(prevT==='award'){ slides[cur].querySelectorAll('.nom-audio').forEach(a=>{ a.pause(); const c=a.closest('.nom-card'); c.classList.remove('playing'); const b=c.querySelector('.nom-badge'); if(b) b.textContent='🎵'; }); }
