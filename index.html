@@ -603,26 +603,12 @@ button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;posi
 .bm-g{background:linear-gradient(90deg,#ff5c8a,#ff8fb0);width:50%;transition:width .25s}
 .bm-b{background:linear-gradient(90deg,var(--gold),var(--gold-light));width:50%;transition:width .25s}
 .battle-status{font-family:var(--serif);font-style:italic;font-size:clamp(15px,2.4vw,21px);color:var(--gold-light);min-height:1.6em;margin-bottom:10px}
-.battle-result{display:none;flex-direction:column;align-items:center;gap:6px;margin-top:4px}
+.battle-result{display:none;flex-direction:column;align-items:center;gap:8px;margin-top:8px}
 .battle-result.on{display:flex;animation:winnerIn .8s cubic-bezier(.18,1.3,.35,1) both}
-.battle-wow{color:var(--pink);font-size:clamp(24px,4.2vw,44px);animation:pulse 1s ease-in-out infinite}
+.battle-wow{color:var(--pink);font-size:clamp(28px,5vw,54px);animation:pulse 1s ease-in-out infinite}
+.battle-drinks{color:var(--ink);font-size:clamp(20px,3.2vw,30px)}
 .battle-love{margin-top:6px}
 .battle-love b{color:var(--gold-light)}
-.battle-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;width:min(760px,90vw);margin-top:4px}
-.battle-card{display:flex;flex-direction:column;gap:5px;text-align:left;margin:0;padding:14px 18px;animation:winnerIn .8s cubic-bezier(.18,1.3,.35,1) both}
-.battle-chore{animation-delay:.35s}
-.battle-card-title{color:var(--gold-light);font-family:var(--serif);font-size:clamp(15px,2.2vw,19px)}
-.battle-card-text{color:var(--ink);font-size:clamp(12px,1.7vw,15px);line-height:1.45}
-.slide.compact .battle-arena{margin:10px 0 6px}
-.slide.compact .side-emoji{font-size:clamp(32px,5vw,48px)}
-.slide.compact .battle-card{padding:11px 14px}
-.slide.compact .award-desc{font-size:clamp(14px,1.9vw,18px)}
-.slide.compact .battle-wow{font-size:clamp(22px,3.6vw,36px)}
-.slide.battle-done .battle-arena{margin:6px 0 2px}
-.slide.battle-done .side-emoji{font-size:clamp(28px,4vw,40px)}
-.slide.battle-done .side-score{font-size:clamp(18px,3vw,26px)}
-.slide.battle-done .battle-status{font-size:clamp(13px,2vw,17px);min-height:0;margin-bottom:6px}
-.slide.battle-done .battle-winner{font-size:clamp(24px,4vw,42px)}
 
 /* медлячок */
 .slow-heart{animation:heartbeat 1.6s ease-in-out infinite}
@@ -1816,10 +1802,7 @@ function slideHTML(s){
     <div class="battle-result">
       <div class="big-line gold-text battle-winner"></div>
       <div class="big-line battle-wow">ВОУ ВОУ ВОУ</div>
-      <div class="battle-cards">
-        <div class="disclaimer-card battle-card battle-prize"><b class="battle-card-title">🏆 Победителям</b><span class="battle-card-text"></span></div>
-        <div class="disclaimer-card battle-card battle-chore"><b class="battle-card-title">💌 Проигравшим</b><span class="battle-card-text"></span></div>
-      </div>
+      <div class="big-line battle-drinks"></div>
       <div class="disclaimer-card battle-love">Зал посчитал крики и постановил: круче тот, кто любит.<br><b>Мы любим друг друга.</b> Это главный итог года.</div>
       <div class="break-hint">итог принят. дальше — про любовь. листай ➜</div>
     </div>`;
@@ -2315,24 +2298,8 @@ CEREMONY.forEach((s,i)=>{
       status.textContent = 'Битва окончена. Зал удаляется на совещание… уже вернулся.';
       const draw = g===b;
       winLine.textContent = draw ? 'Ничья! Красота вне пола.' : g>b ? 'Девочки-красотки круче!' : 'Мальчики-красотки круче!';
-      const prizeT = el.querySelector('.battle-prize .battle-card-title');
-      const prizeX = el.querySelector('.battle-prize .battle-card-text');
-      const choreT = el.querySelector('.battle-chore .battle-card-title');
-      const choreX = el.querySelector('.battle-chore .battle-card-text');
-      if(draw){
-        prizeT.textContent = '🏆 Обеим командам';
-        prizeX.textContent = 'Кубок Крутости красоток-2026 (воображаемый, но очень тяжёлый) — один на всех. Титул «Крутые до конца вечера» — и девочкам, и мальчикам.';
-        choreT.textContent = '💌 Расплата для всех';
-        choreX.textContent = 'Все вместе — девочки и мальчики — выходят в центр и три раза хором кричат «МЫ КРАСИВЫЕ И ТОЧКА!» Потом обнимашки.';
-      } else {
-        const loseSide = g>b ? s.boys : s.girls;
-        prizeT.textContent = '🏆 Победителям';
-        prizeX.textContent = 'Кубок Крутости красоток-2026 (воображаемый, но очень тяжёлый). Титул «Крутые до конца вечера»: проигравшие зовут их «ваше крутейшество» и первыми наливают.';
-        choreT.textContent = '💌 Проигравшим';
-        choreX.textContent = loseSide + ' выходят в центр и три раза хором с залом кричат «МЫ ВТОРЫЕ, НО КРАСИВЫЕ!» И обнимаются с победителями — в битве нет проигравших.';
-      }
+      el.querySelector('.battle-drinks').textContent = draw ? '🥃 Ничья! Пьют все двойную!' : '🥃 Проигравшие пьют двойную!';
       result.classList.add('on');
-      el.classList.add('battle-done');
       fanfare(); confettiBurst(220);
       fitSlide(el);
     };
@@ -2344,7 +2311,6 @@ CEREMONY.forEach((s,i)=>{
       clearInterval(timer); timer=null; stopBattleMic();
       phase='idle'; g=0; b=0; paint();
       result.classList.remove('on'); actions.style.display='';
-      el.classList.remove('battle-done');
       winLine.textContent='';
       btn.textContent='Начать битву ⚔️';
       status.textContent='Чемпионы выбраны? По одному человеку от команды — к кнопке. Жми «Начать битву»: сначала отсчёт, потом шесть секунд на девочек.';
