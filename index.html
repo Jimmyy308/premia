@@ -472,6 +472,94 @@ button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;posi
 }
 .zavoz-who.pop{animation:toastIn .5s cubic-bezier(.2,1.3,.4,1) both}
 
+/* повтори, красотка! — фото-рулетка */
+.pose-scene{display:flex;align-items:center;justify-content:center;gap:clamp(18px,4vw,48px);margin:14px 0 4px}
+.pose-wrap{--ws:min(272px,58vw,34vh);position:relative;width:var(--ws);height:var(--ws);flex:0 0 auto}
+.pose-wrap::before{
+  content:'';position:absolute;inset:-18px;border-radius:50%;
+  background:radial-gradient(circle, rgba(150,50,70,.3), rgba(80,25,38,.14) 60%, transparent 72%);
+  pointer-events:none;
+}
+.pose-ripple{position:absolute;inset:-4px;border-radius:50%;pointer-events:none;opacity:0;border:2px solid rgba(246,200,120,.5)}
+.pose-ripple.go{animation:ripple 1.15s ease-out 2}
+.pose-ripple.r2.go{animation-delay:.22s}
+.pose-wheel{
+  position:absolute;inset:0;border-radius:50%;
+  border:6px solid rgba(212,175,55,.8);
+  box-shadow:0 0 0 5px rgba(46,16,25,.95), 0 0 34px rgba(190,70,100,.28), 0 18px 50px rgba(0,0,0,.62), inset 0 0 60px rgba(0,0,0,.55);
+  transition:transform 4.2s cubic-bezier(.12,.8,.2,1);
+}
+.pose-wheel::after{
+  content:'';position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%, rgba(190,80,110,.26), transparent 55%),
+             radial-gradient(circle at 70% 74%, rgba(120,40,60,.34), transparent 52%),
+             repeating-radial-gradient(circle at 50% 50%, transparent 0 22px, rgba(246,226,122,.06) 22px 25px);
+  pointer-events:none;
+}
+.pose-thumb{
+  position:absolute;left:50%;top:50%;width:44px;height:44px;padding:2px;
+  border-radius:50%;background:linear-gradient(140deg,#f6e27a,#b8912f);
+  box-shadow:0 4px 9px rgba(0,0,0,.55);
+  transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(var(--ws)/-2 + 32px));
+}
+.pose-thumb img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.pose-pointer{
+  position:absolute;top:-15px;left:50%;transform:translateX(-50%);z-index:3;
+  width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;
+  border-top:24px solid var(--gold-light);filter:drop-shadow(0 3px 6px rgba(0,0,0,.75));
+}
+.pose-hub{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;
+  width:calc(var(--ws)*.46);height:calc(var(--ws)*.46);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 30%, #3a1522, #1d0b12 70%);
+  border:3px solid rgba(212,175,55,.7);box-shadow:0 6px 20px rgba(0,0,0,.6);
+}
+.pose-hub .btn-gold{font-size:13px;padding:10px 12px;letter-spacing:.08em}
+.pose-btn:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
+.pose-stage{flex:0 1 360px;max-width:min(360px,86vw)}
+.pose-frame{
+  position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;
+  border:3px solid rgba(212,175,55,.55);background:rgba(12,7,10,.82);
+  box-shadow:0 22px 50px rgba(0,0,0,.55), inset 0 0 44px rgba(0,0,0,.5);
+  display:flex;align-items:center;justify-content:center;
+}
+.pose-frame img{
+  width:100%;height:100%;object-fit:contain;display:block;
+  transform:scale(.86);opacity:0;transition:transform .55s cubic-bezier(.2,1.15,.35,1), opacity .45s ease;
+}
+.pose-frame.on img{transform:scale(1);opacity:1}
+.pose-stamp{
+  position:absolute;right:12px;top:12px;z-index:2;
+  font-family:var(--serif);font-size:15px;letter-spacing:.16em;text-transform:uppercase;
+  color:#2a0e16;background:linear-gradient(150deg,#f6e27a,#d4af37);
+  padding:7px 12px;border-radius:8px;transform:rotate(7deg);
+  box-shadow:0 8px 18px rgba(0,0,0,.45);
+  opacity:0;transition:opacity .35s ease .2s, transform .45s cubic-bezier(.2,1.4,.4,1) .2s;
+}
+.pose-frame.on .pose-stamp{opacity:1;transform:rotate(-6deg)}
+.pose-cap{margin-top:10px;min-height:1.4em;font-family:var(--serif);font-size:clamp(15px,2.1vw,19px);color:rgba(233,220,190,.85);letter-spacing:.05em}
+.pose-cap b{color:var(--gold-light)}
+.pose-names{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:2.2em}
+.pose-name{
+  font-family:var(--serif);font-size:clamp(16px,2.3vw,21px);letter-spacing:.06em;
+  color:#2a1008;background:linear-gradient(160deg,#f6e27a,#d4af37);
+  border-radius:99px;padding:6px 15px;box-shadow:0 6px 14px rgba(212,175,55,.28);
+  animation:toastIn .5s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(var(--i)*.18s);
+}
+.pose-roster{margin-top:12px;display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.pose-chip{
+  font-size:14px;letter-spacing:.06em;color:rgba(233,220,190,.8);
+  border:1px solid rgba(212,175,55,.3);border-radius:99px;padding:5px 11px;background:rgba(212,175,55,.06);
+  transition:border-color .25s, background-color .25s, color .25s, transform .25s;
+}
+.pose-chip .pose-x{color:var(--gold-light);font-size:11px;margin-left:4px}
+.pose-chip.on{border-color:var(--gold-light);background-color:rgba(212,175,55,.22);color:var(--gold-light);transform:translateY(-2px)}
+@media (prefers-reduced-motion: reduce){
+  .pose-wheel,.pose-frame img,.pose-stamp,.pose-chip{transition:none}
+  .pose-name{animation:none}
+}
+
 /* битва девочек и мальчиков */
 .battle-arena{display:flex;align-items:center;justify-content:center;gap:clamp(14px,4vw,44px);margin:18px 0 10px}
 .side{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:120px}
@@ -610,6 +698,8 @@ body.slow-mode .slow-glow{opacity:1}
   .word-copy{text-align:center}
   .word-vow{margin-left:auto;margin-right:auto}
   .word-actions{justify-content:center}
+  .pose-scene{flex-direction:column;gap:18px}
+  .pose-stage{max-width:min(420px,92vw);width:100%}
 }
 
 /* финал: фотошоу под «Сансару» + титры поверх */
@@ -716,10 +806,15 @@ body.idle .edge{opacity:0}
   .zavoz-who{margin-top:6px}
   .break-hint{margin-top:10px}
   .award-desc{margin-bottom:14px}
+  .pose-scene{gap:16px;margin:8px 0 2px}
 }
 .slide.compact{padding-top:44px;padding-bottom:20px}
 .slide.compact .break-emoji{display:none}
 .slide.compact .swamp-wrap{--ws:min(240px,52vw,26vh);margin-top:10px}
+.slide.compact .pose-wrap{--ws:min(212px,46vw,26vh)}
+.slide.compact .pose-scene{gap:16px;margin:8px 0 2px}
+.slide.compact .pose-roster{margin-top:8px}
+.slide.compact .pose-cap{margin-top:8px;font-size:15px}
 .slide.compact .toast-line{margin-top:12px}
 .slide.compact .zavoz-who{margin-top:6px}
 .slide.compact .break-hint{margin-top:8px}
@@ -1213,6 +1308,28 @@ const CEREMONY = [
     video:'media/break-mol.mp4',
     hint:'свет — его слабость. завоз — его сила.' },
 
+  { type:'pose', title:'Повтори, красотка!',
+    text:'Рулетка выбирает кадр — а мы его оживляем. Сколько людей на фотографии, столько и встаёт повторять. Фотография года уже готова — осталось переснять её живьём.',
+    photos:[
+      { src:'media/poses/p01.jpg', cap:'Гигантские джинсы', n:2 },
+      { src:'media/poses/p02.jpg', cap:'Пирамида', n:3 },
+      { src:'media/poses/p03.jpg', cap:'Звезда', n:6 },
+      { src:'media/poses/p04.jpg', cap:'Стрелка', n:2 },
+      { src:'media/poses/p05.jpg', cap:'Полёт', n:2 },
+      { src:'media/poses/p06.jpg', cap:'Человеческий стол', n:4 },
+      { src:'media/poses/p07.jpg', cap:'Цветок', n:5 },
+      { src:'media/poses/p08.jpg', cap:'Рамка', n:6 },
+      { src:'media/poses/p09.jpg', cap:'Мост на закате', n:3 },
+      { src:'media/poses/p10.jpg', cap:'Офисный стул', n:2 },
+      { src:'media/poses/p11.jpg', cap:'Гамак', n:3 },
+      { src:'media/poses/p12.jpg', cap:'Живой мост', n:7 },
+      { src:'media/poses/p13.jpg', cap:'Приветствие', n:5 },
+      { src:'media/poses/p14.jpg', cap:'Невесомая', n:4 },
+      { src:'media/poses/p15.jpg', cap:'Мама-джинсы', n:3 },
+    ],
+    who:['Саня','Марика','Антон','Яна','Ваня','Вадим','Настя','Вероника'],
+    hint:'жребий честный: рулетка сама следит, чтобы никто не отсиделся — повторяй кадры, пока внизу не засветятся все восемь. повторили — жми «Ещё кадр».' },
+
   { type:'award', num:'17', title:'С кем в болото?',
     desc:'Голосуем за одного человека, с которым пошли бы в болото заниматься сексом. За своих любимых и свои парочки не голосуем — голосуем честно. Болото одно, место одно, выбор один.',
     nominees:[
@@ -1499,6 +1616,32 @@ function slideHTML(s){
       </div>`;
   }
 
+  if(s.type==='pose'){
+    const seg = 360/s.photos.length;
+    return `
+      <div class="kicker">игра · <b>живая фотография</b></div>
+      <h2 class="break-title gold-text">${s.title}</h2>
+      <div class="break-text">${s.text}</div>
+      <div class="pose-scene">
+        <div class="pose-wrap">
+          <div class="pose-ripple r1"></div>
+          <div class="pose-ripple r2"></div>
+          <div class="pose-pointer"></div>
+          <div class="pose-wheel" style="background:repeating-conic-gradient(from ${-seg/2}deg, #35131d 0deg ${seg}deg, #230b13 ${seg}deg ${2*seg}deg)">
+            ${s.photos.map((p,i)=>`<div class="pose-thumb" style="--a:${i*seg + seg/2}deg"><img src="${p.src}" alt=""></div>`).join('')}
+          </div>
+          <div class="pose-hub"><button class="btn-gold small pose-btn">Крутить кадр 📸</button></div>
+        </div>
+        <div class="pose-stage">
+          <div class="pose-frame"><img class="pose-img" alt=""><div class="pose-stamp">повторить!</div></div>
+          <div class="pose-cap">выбирай кадр — и повторяй</div>
+        </div>
+      </div>
+      <div class="pose-names"></div>
+      <div class="pose-roster"></div>
+      <div class="break-hint">${s.hint} <span class="reset-link">↺ сбросить счёт (для репетиции)</span></div>`;
+  }
+
   if(s.type==='break'){
     const emoji = {
       drink:`<div class="break-emoji cheers"><span>🥂</span><span>🥂</span></div>`,
@@ -1674,7 +1817,7 @@ function slideHTML(s){
 
 /* ================= сборка и навигация ================= */
 const slideTitles = { welcome:'Приветствие', disclaimer:'Дисклеймер', rules:'Правила', stats:'Год в цифрах', jury:'Ведущий',
-  oath:'Клятва', paparazzi:'Папарацци', fortune:'Предсказания', word:'Слово пацана', finale:'Финал' };
+  oath:'Клятва', paparazzi:'Папарацци', fortune:'Предсказания', word:'Слово пацана', pose:'Повтори, красотка!', finale:'Финал' };
 
 CEREMONY.forEach((s,i)=>{
   const el = document.createElement('section');
@@ -1688,7 +1831,7 @@ CEREMONY.forEach((s,i)=>{
   mi.className = 'menu-item';
   const kind = {award:'номинация', detective:'номинация', break:'отбивка', moment:'итог года', quote:'итог года',
     oath:'интерактив', paparazzi:'интерактив', fortune:'интерактив', coronation:'интерактив',
-    battle:'интерактив', slowdance:'интерактив', word:'момент'}[s.type] || 'церемония';
+    battle:'интерактив', slowdance:'интерактив', pose:'игра', word:'момент'}[s.type] || 'церемония';
   mi.innerHTML = `<span class="mi-kind">${kind}</span><span class="mi-title">${s.title || slideTitles[s.type] || ''}</span>`;
   mi.onclick = ()=>{ go(i); closeMenu(); };
   menuList.appendChild(mi);
@@ -1844,6 +1987,80 @@ CEREMONY.forEach((s,i)=>{
         btn.textContent = 'Крутить ещё 🐸';
       }, 4300);
     };
+  }
+  if(s.type==='pose'){
+    const wheel = el.querySelector('.pose-wheel');
+    const frame = el.querySelector('.pose-frame');
+    const img = el.querySelector('.pose-img');
+    const cap = el.querySelector('.pose-cap');
+    const namesEl = el.querySelector('.pose-names');
+    const roster = el.querySelector('.pose-roster');
+    const btn = el.querySelector('.pose-btn');
+    const nextPhoto = bag(s.photos);
+    const seg = 360/s.photos.length;
+    const counts = {};
+    let rot = 0, spinning = false, celebrated = false;
+    roster.innerHTML = s.who.map(w=>`<span class="pose-chip" data-w="${w}">${w}<sup class="pose-x"></sup></span>`).join('');
+    const paint = (on)=>{
+      roster.querySelectorAll('.pose-chip').forEach(c=>{
+        const w = c.dataset.w;
+        c.classList.toggle('on', !!on && on.indexOf(w)>=0);
+        c.querySelector('.pose-x').textContent = counts[w] ? '×'+counts[w] : '';
+      });
+    };
+    const pick = (k)=>{
+      const sh = s.who.slice().sort(()=>Math.random()-.5);
+      sh.sort((a,b)=>(counts[a]||0)-(counts[b]||0));
+      return sh.slice(0,k);
+    };
+    btn.onclick = ()=>{
+      if(spinning) return;
+      spinning = true;
+      const p = nextPhoto();
+      const a = s.photos.indexOf(p)*seg + seg/2;
+      const curMod = ((rot % 360)+360)%360;
+      const target = (360 - a) % 360;
+      rot += 360*4 + ((target - curMod + 360) % 360);
+      wheel.style.transform = `rotate(${rot}deg)`;
+      namesEl.innerHTML = '';
+      frame.classList.remove('on');
+      cap.textContent = 'кадр выбирается…';
+      drumroll(4.0);
+      setTimeout(()=>{
+        spinning = false;
+        img.src = p.src; img.alt = 'Поза для повторения: ' + p.cap;
+        frame.classList.add('on');
+        cap.innerHTML = `кадр: <b>${p.cap}</b> · людей в кадре: <b>${p.n}</b> — столько и встаёт`;
+        el.querySelectorAll('.pose-ripple').forEach(r=>{ r.classList.remove('go'); void r.offsetWidth; r.classList.add('go'); });
+        shutter();
+        const chosen = pick(p.n);
+        chosen.forEach(w=>counts[w]=(counts[w]||0)+1);
+        namesEl.innerHTML = chosen.map((w,i)=>`<span class="pose-name" style="--i:${i}">${w}</span>`).join('');
+        paint(chosen);
+        btn.textContent = 'Ещё кадр 📸';
+        setTimeout(()=>{
+          clapSound();
+          if(!celebrated && s.who.every(w=>counts[w]>0)){
+            celebrated = true;
+            cap.innerHTML += ' · <b>все восемь в деле!</b>';
+            sparkle(); confettiBurst(140);
+          }
+          fitSlide(el);
+        }, 420 + chosen.length*180);
+      }, 4300);
+    };
+    el.querySelector('.reset-link').onclick = ()=>{
+      for(const k in counts) delete counts[k];
+      celebrated = false;
+      namesEl.innerHTML = '';
+      frame.classList.remove('on');
+      img.removeAttribute('src');
+      cap.textContent = 'выбирай кадр — и повторяй';
+      btn.textContent = 'Крутить кадр 📸';
+      paint(null);
+      fitSlide(el);
+    };
+    paint(null);
   }
   if(s.type==='break' && s.kind==='cinema'){
     const actor = el.querySelector('.cinema-actor');
