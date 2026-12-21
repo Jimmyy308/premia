@@ -4360,7 +4360,7 @@ CEREMONY.forEach((s,i)=>{
         current = song;
         const forced = (song.solo && s.who.indexOf(song.solo) >= 0) ? [song.solo] : null;
         const base = Math.max(1, Math.min(8, song.n || 1));
-        const k = forced ? 1 : (base > 1 ? base + Math.floor(Math.random() * Math.max(1, 5 - base)) : 1);
+        const k = forced ? 1 : base;
         const chosen = forced || pick(k, avoidSolo);
         recent.unshift(chosen.slice());
         if(recent.length > 2) recent.pop();
