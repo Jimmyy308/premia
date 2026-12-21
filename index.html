@@ -979,8 +979,8 @@ button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;posi
 @keyframes medPill{from{transform:translateY(-12px) rotate(-24deg)}to{transform:translateY(18px) rotate(22deg)}}
 /* кашерный свег: флаг, звезда, шекели */
 .kos-glow{position:absolute;inset:0;background:radial-gradient(60% 50% at 78% 18%, rgba(90,150,255,.28), transparent 70%),radial-gradient(50% 46% at 14% 80%, rgba(255,255,255,.14), transparent 70%)}
-.kos-flag{position:absolute;right:5%;top:9%;width:clamp(170px,24vw,320px);aspect-ratio:8/5;border-radius:6px;overflow:hidden;background:linear-gradient(180deg,#0038b8 0 15%, #ffffff 15% 85%, #0038b8 85% 100%);box-shadow:0 14px 34px rgba(0,0,0,.45), 0 0 0 2px rgba(255,255,255,.35), 0 0 34px rgba(90,150,255,.35);opacity:.94;transform-origin:50% 50%;animation:kosFlag 6s ease-in-out infinite alternate}
-.kos-flag-star{position:absolute;left:50%;top:50%;width:30%;transform:translate(-50%,-50%);display:block}
+.kos-flag{position:absolute;right:5%;top:9%;width:clamp(180px,25vw,330px);aspect-ratio:11/8;border-radius:6px;overflow:hidden;background:linear-gradient(180deg,#ffffff 0 9.4%, #0038b8 9.4% 25%, #ffffff 25% 75%, #0038b8 75% 90.6%, #ffffff 90.6% 100%);box-shadow:0 14px 34px rgba(0,0,0,.45), 0 0 0 2px rgba(255,255,255,.35), 0 0 34px rgba(90,150,255,.35);opacity:.94;transform-origin:50% 50%;animation:kosFlag 6s ease-in-out infinite alternate}
+.kos-flag-star{position:absolute;left:50%;top:50%;width:33.5%;transform:translate(-50%,-50%);display:block}
 .kos-flag::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg, rgba(255,255,255,0) 20%, rgba(255,255,255,.4) 42%, rgba(0,0,60,.12) 58%, rgba(255,255,255,0) 80%);animation:kosShine 5.5s ease-in-out infinite alternate}
 @keyframes kosFlag{from{transform:perspective(700px) rotateY(-10deg) rotate(-2deg) skewY(-1.6deg) scale(1)}to{transform:perspective(700px) rotateY(9deg) rotate(2deg) skewY(1.6deg) scale(1.02)}}
 @keyframes kosShine{from{transform:translateX(-16%)}to{transform:translateX(16%)}}
@@ -4236,8 +4236,8 @@ CEREMONY.forEach((s,i)=>{
         <i class="med-pill med-pill1"></i><i class="med-pill med-pill2"></i><i class="med-pill med-pill3"></i><i class="med-pill med-pill4"></i>`,
       kosher: `
         <div class="kos-glow"></div>
-        <svg class="kos-mogen" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#9cc4ff" stroke-width="5" stroke-linejoin="round"><path d="M60 12 L98 78 H22 Z"/><path d="M60 108 L22 42 H98 Z"/></g></svg>
-        <div class="kos-flag" aria-hidden="true"><svg class="kos-flag-star" viewBox="0 0 100 100"><path d="M50 10 L77 58 H23 Z M50 90 L23 42 H77 Z" fill="none" stroke="#0038b8" stroke-width="7" stroke-linejoin="round"/></svg></div>
+        <svg class="kos-mogen" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#9cc4ff" stroke-width="5" stroke-linejoin="round"><path d="M60 8 L105 86 H15 Z"/><path d="M60 112 L15 34 H105 Z"/></g></svg>
+        <div class="kos-flag" aria-hidden="true"><svg class="kos-flag-star" viewBox="0 0 100 100"><path d="M50 5 L88.97 72.5 H11.03 Z M50 95 L11.03 27.5 H88.97 Z" fill="none" stroke="#0038b8" stroke-width="6.4" stroke-linejoin="round"/></svg></div>
         <div class="kos-sheks"></div>`,
       praxx: `
         <div class="prx-glow"></div>
