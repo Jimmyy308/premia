@@ -6,7 +6,7 @@
 <title>Премия Красоток 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,600&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,600&family=Manrope:wght@400;600;800&family=Russo+One&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0b0805;
@@ -18,6 +18,7 @@
   --muted:#b7a87f;
   --serif:'Playfair Display', Georgia, 'Times New Roman', serif;
   --sans:'Manrope', 'Segoe UI', Arial, sans-serif;
+  --chorus:'Russo One', 'Manrope', 'Segoe UI', Arial, sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%}
@@ -700,12 +701,16 @@ button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;posi
 .karaoke-line{margin:0 0 2px;color:#f4e9d2;opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease,color .35s ease,text-shadow .35s ease}
 .karaoke-line.past{opacity:.3;transform:none}
 .karaoke-line.cur{opacity:1;transform:none;color:var(--gold-light);text-shadow:0 0 16px rgba(246,226,122,.45)}
+.karaoke-line.r0{color:#ffe08a}
 .karaoke-line.r1{color:#ffa8bd}
 .karaoke-line.r2{color:#8fe9d4}
 .karaoke-line.r3{color:#c5b8ff}
+.karaoke-line.r0.cur{color:#ffe08a;text-shadow:0 0 16px rgba(246,226,122,.45)}
 .karaoke-line.r1.cur{color:#ffa8bd;text-shadow:0 0 16px rgba(240,101,138,.5)}
 .karaoke-line.r2.cur{color:#8fe9d4;text-shadow:0 0 16px rgba(76,201,174,.5)}
 .karaoke-line.r3.cur{color:#c5b8ff;text-shadow:0 0 16px rgba(146,130,242,.55)}
+.karaoke-line.rall{font-family:var(--chorus);font-weight:400;text-transform:uppercase;letter-spacing:.05em;font-size:.78em;line-height:1.85;color:#ffd9e6}
+.karaoke-line.rall.cur{color:#fff;background:linear-gradient(92deg,#fff0bd,#ffa3c0 45%,#fff0bd);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 0 12px rgba(255,130,170,.7))}
 .karaoke-next{display:inline-flex;align-items:center;gap:7px;margin-top:6px;min-height:24px;padding:1px 12px 2px;border-radius:99px;border:1px solid rgba(246,226,122,.32);background:rgba(0,0,0,.26);font-family:var(--sans);font-size:13px;line-height:1.55;color:rgba(233,220,190,.72);opacity:0;transition:opacity .25s ease,border-color .25s ease,box-shadow .25s ease}
 .karaoke-next.on{opacity:1}
 .karaoke-next.soon{border-color:rgba(246,226,122,.7);box-shadow:0 0 14px rgba(246,226,122,.28)}
@@ -714,13 +719,13 @@ button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;posi
 .karaoke-next-who.nx-1{color:#ffa8bd}
 .karaoke-next-who.nx-2{color:#8fe9d4}
 .karaoke-next-who.nx-3{color:#c5b8ff}
-.karaoke-next-who.nx-all{color:var(--gold-light);font-style:italic;font-weight:600}
+.karaoke-next-who.nx-all{font-family:var(--chorus);font-style:normal;font-weight:400;letter-spacing:.06em;text-transform:uppercase;font-size:11px;color:#ffb3cb}
 .karaoke-next-t{font-variant-numeric:tabular-nums;color:rgba(246,226,122,.9);min-width:38px;text-align:right}
 .karaoke-who{display:block;width:fit-content;margin:0 auto 1px;padding:0 9px 1px;border-radius:99px;font-family:var(--sans);font-size:.68em;line-height:1.5;font-weight:700;letter-spacing:.03em;color:#2a1008;background:linear-gradient(160deg,#f6e27a,#d4af37);box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .karaoke-who.kw-1{color:#2b0a14;background:linear-gradient(160deg,#ffa8bd,#f0658a)}
 .karaoke-who.kw-2{color:#0c2620;background:linear-gradient(160deg,#9df0db,#4cc9ae)}
 .karaoke-who.kw-3{color:#17103a;background:linear-gradient(160deg,#c5b8ff,#9282f2)}
-.karaoke-who.all{font-style:italic;font-weight:600;letter-spacing:.06em;color:var(--gold-light);background:rgba(246,226,122,.1);border:1px solid rgba(246,226,122,.42);box-shadow:none;padding:0 10px 1px}
+.karaoke-who.all{font-family:var(--chorus);font-style:normal;font-weight:400;letter-spacing:.1em;text-transform:uppercase;font-size:.62em;color:#2a0a18;background:linear-gradient(100deg,#ffd36e,#ff8fb0 55%,#ffd36e);border:none;box-shadow:0 2px 10px rgba(255,120,160,.45);padding:1px 11px 2px}
 
 .karaoke-gap{height:.7em;margin:0}
 .karaoke-controls{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
@@ -1631,6 +1636,7 @@ const CEREMONY = [
     text:'Рулетка выбирает песню — а жребий решает, кто поёт. От одного до восьми. Микрофон не спрашивает, умеешь ли ты.',
     songs:[
       { title:'Глаза не врут', artist:'Кореш', n:1, audio:'media/karaoke-glaza-ne-vrut.mp3',
+        parts:'AAAAAAAAAA.AAAAA.***********',
         times:[15.62,19.86,23.96,27.92,31.78,33.64,35.98,37.72,39.78,43.96,null,47.92,49.46,51.48,55.68,59.76,null,70.9,71.86,75.88,79.92,84,87.82,89.6,92.04,93.76,95.82,99.92],
         lines:[
           'Сколько бы не было слов, я знаю, что глаза не врут (Не врут)', 'Сколько бы не было слов, такую как ты уже не найду (Нет)',
@@ -1644,6 +1650,7 @@ const CEREMONY = [
           'Сука, снова твой голос (Бля)', 'Я бы хотел всё вернуть назад (Но), но уже поздно (Ха)', 'Я бы хотел посмотреть в глаза, стоп, ты серьёзно?',
         ] },
       { title:'Кондиции (Слэй Кинг)', artist:'Влад Раговский', n:1, audio:'media/karaoke-kondicii.mp3',
+        parts:'AAAA.AAAAAAA.AAA.AAAA.AAAAAAA.****',
         times:[0,3.46,5.45,7.44,null,15.1,18.9,26.7,30.92,34.36,38.8,43.38,null,47.1,51.22,53.36,null,54.86,57.04,59.46,61.04,null,62.88,65.88,67.9,71.6,73.56,75.58,77.54,null,79.6,83.54,86.37,89.2],
         lines:[
           'Сиськи, кондиции, сиськи Сидни Суини', 'Сиськи, кондиции, сиськи Сидни Суини', 'Сиськи, кондиции, сиськи Сидни Суини',
@@ -1668,6 +1675,7 @@ const CEREMONY = [
           'Декабрь, Январь и Февраль.',
         ] },
       { title:'Девочка с каре', artist:'МУККА', n:1, audio:'media/karaoke-devochka-s-kare.mp3',
+        parts:'AAAA.AAAAAAAA.AAAAAAAA.AAAAAAAA.************',
         times:[12.84,16.32,19.6,22.84,null,26.06,29.28,32.5,35.84,38.84,41.34,45.16,47.72,null,51.66,54.84,57.44,61.3,64.52,67.7,70.62,74.1,null,89.5,93.16,96,99.54,102.66,107.6,109.08,113.94,null,115.68,118.86,122.18,125.28,128.42,131.64,134.88,138.06,141.3,144.44,147.5,150.5],
         lines:[
           'А у меня во дворе ходит девочка с каре', 'Она любит мефедрон, она любит мефедрон', 'А у меня во дворе ходит девочка с каре',
@@ -1686,6 +1694,7 @@ const CEREMONY = [
           'А у меня во дворе ходит девочка с каре', 'И я так в неё влюблён, и я так в неё влюблён',
         ] },
       { title:'Я российский новый пират', artist:'Александр Пистолетов', n:1, audio:'media/karaoke-novyj-pirat.mp3',
+        parts:'AAAAAAAAAAAAA.AAAA.AAAAAAAA.AAAA.********.AAAA.AAAAAAAA.****',
         times:[4.02,7.36,10.86,14.12,17.66,19.4,20.86,22.82,24.56,26.06,27.62,30,34,null,37.46,40.64,45.02,47.9,null,67.2,70.58,74.2,78.22,81.56,85.62,89.42,93.16,null,97.14,100.84,104.04,108.22,null,111.4,115.52,119.12,122.84,126.54,130.26,134,137.84,null,141.34,145.08,148.72,152.36,null,170.22,174.2,177.88,181.76,185.4,189.2,192.82,196.66,null,200.46,203.94,207.86,211.4],
         lines:[
           'Продолженье приключений между яхтовых сражений', 'Началось в день после бури, как я встретил свой фрегат.', 'Пусть узнают гости моря все владычество пирата:',
@@ -1722,6 +1731,7 @@ const CEREMONY = [
           'Не будет по любви, будет по-другому',
         ] },
       { title:'Шарик', artist:'Бутырка', n:1, audio:'media/karaoke-sharik.mp3',
+        parts:'AAAAAAAA.AAAAAAAA.AAAAAAAA.AAAAAAAA.AAAA.********',
         times:[14.56,20.16,24.9,28.32,31.9,36.2,39.98,44.38,null,50.08,54.5,58.76,62.48,66.5,71.06,74.08,78.48,null,81.48,86.62,90.56,94.6,98.6,102.6,107.06,109.9,null,116.46,120.58,124.62,128.48,132.84,136.74,140.6,144.5,null,164.11,167.38,172.54,177.34,null,180.62,184.56,188.58,192.46,196.62,200.76,205.42,208.44],
         lines:[
           'Ну что ты, Шарик, лаешь на меня?', 'Что, не узнал? Я понимаю.', 'Старушка-мать, хозяюшка твоя', 'Давным-давно меня уж ожидает.',
@@ -1747,6 +1757,7 @@ const CEREMONY = [
           'Храни его на письменном столе,', 'Где ноты неоконченных мелодий.', 'Скажи всегда ревнующей жене:', 'Её причёска вот уж год не в моде.',
         ] },
       { title:'Прогулки по воде', artist:'Наутилус Помпилиус', n:1, audio:'media/karaoke-progulki-po-vode.mp3',
+        parts:'AAAAAAAA.AAAAA.AAAAAAAA.*****',
         times:[48.8,52.26,54.7,57.6,60.52,63.5,66.08,69.16,null,72.1,77.6,83.66,87.94,91.76,null,120.28,124.02,126.78,129.5,132.38,135.36,138.1,140.98,null,166.36,171.5,177.08,182.26,186],
         lines:[
           'С причала рыбачил апостол Андрей,', 'А Спаситель ходил по воде.', 'И Андрей доставал из воды пескарей,', 'А Спаситель — погибших людей.',
@@ -1777,6 +1788,7 @@ const CEREMONY = [
           '', 'Здесь так красиво, я перестаю дышать', 'Звуки на минимум, чтобы не мешать', 'Эти облака — фиолетовая вата', 'Магия цветов со льдом в наших стаканах',
         ] },
       { title:'Магнитола', artist:'Мэвл', n:1, audio:'media/karaoke-magnitola.mp3',
+        parts:'AAAAAAA.AAAAAAAA.AAAAAAA.********',
         times:[0,11.32,15.94,18.66,20.66,25.46,31.2,null,38.96,42.96,46.22,49.88,55.12,57.86,61.9,65.88,null,71.08,74.9,78.78,82.48,86.28,94.04,99.7,null,101.72,106.44,109.72,113.46,118.44,122.5,126.28,130.22],
         lines:[
           'Я кучу лет бежал, не замечая то, что должен', 'Бродил как лютый волк, не видя счастья в этот полдень', 'Шестнадцатое марта показало то, что должен',
@@ -1839,6 +1851,7 @@ const CEREMONY = [
           'Если ты меня не любишь, то я тоже нет', 'Если ты меня забудешь, то и я в ответ', 'Если ты меня не любишь, то я тоже нет', 'Если ты меня забудешь, то и я в ответ!',
         ] },
       { title:'Asphalt 8', artist:'Macan', n:1, audio:'media/karaoke-macan-asphalt-8.mp3',
+        parts:'AAAAAAAA.AAAAAAAA.AAAAAAAA.AAAAAAAA.AAAAAAAA.********',
         times:[15.08,16.7,18.7,20.68,22.6,24.46,26.46,28.48,null,31.42,32.6,34.7,36.54,38.12,39.92,41.76,43.6,null,45.7,47.66,49.66,51.7,53.28,55.44,57.42,59.4,null,76.5,78.5,80.42,82.4,84.28,86.64,88.14,90.14,null,92.08,94.14,96.12,98.14,99.72,101.9,103.88,105.88,null,107.78,109.66,111.6,113.66,115.5,117.4,119.5,121.4],
         lines:[
           'Подо мной M5, Asphalt 8 (Воу)', 'У неё Birkin цвета осень (Воу)', 'Она закурит, но я бросил (Воу)', 'Ice занижает градус в роксе (А)',
@@ -1857,6 +1870,7 @@ const CEREMONY = [
           'Ice занижает градус в роксе (А-я)',
         ] },
       { title:'Туман', artist:'Сектор Газа', n:1, audio:'media/karaoke-sektor-gaza-tuman.mp3',
+        parts:'AAAAAA.AAAAA.AAAAAA.AAAAA.AAAAAA.************',
         times:[18.78,21.32,25.3,31.06,34.12,37.36,null,41.68,48.58,52.88,57.68,60.66,null,66.86,70.46,73.42,78.66,82.4,85.56,null,90.64,96.48,100.74,105.48,108.32,null,138.3,142,145.48,151.1,153.84,156.86,null,161.78,168.46,174.5,177.74,180.64,184.72,192.5,198.14,201.64,204.64,208.82,216.1],
         lines:[
           'Было хорошо.', 'Было так легко.', 'Но на шею бросили аркан.', 'Солнечный огонь,',
@@ -1873,6 +1887,7 @@ const CEREMONY = [
           'Но мы пройдём опасный путь через туман!',
         ] },
       { title:'Юморист', artist:'Face', n:1, audio:'media/karaoke-face-jumorist.mp3',
+        parts:'AA.AAAA.AAAA.AAAA.AAAA.AAAA.AAAAAAAA.AAAA.AAAA.********.AA',
         times:[7.3,8.2,null,11.5,15.18,18.12,21.26,null,24.52,27.72,30.92,34.04,null,36.86,38.52,40.44,41.66,null,43.44,45,46.58,48.26,null,49.76,52.82,55.92,58.66,null,62.6,65.02,68.08,71.44,74.94,77.42,80.54,83.9,null,86.96,90.46,93.6,96.34,null,99.88,102.5,105.44,108.7,null,112.56,114.86,117.86,121.3,124.3,127.32,130.36,133.74,null,137.8,140.2],
         lines:[
           'Я, ха-ха! хэй!', 'Я, юморист! On my wrist.', '', 'Нам не выжить без смеха, прям как без русского мата.',
@@ -1919,6 +1934,7 @@ const CEREMONY = [
           'Новый-новый-новый-новый год, в новогодний вечер,', 'Новый год, Новый год, Новый год!', 'Новый год, Новый год, Новый год!', 'Новый год, Новый год, Новый год!',
         ] },
       { title:'Магнитка', artist:'Лев Лещенко', n:1, audio:'media/karaoke-leshchenko-magnitka.mp3',
+        parts:'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA******',
         times:[13.6,20.32,24.7,28.74,37.48,42.2,50,56,61.68,67.34,71.28,76.08,79.32,85.18,91.6,96.56,102.7,108,113.58,117.68,122.96,125.18,131.74,139.06,143.08,149.18,154.4,160.32,165.74,168.62,172,178.06,183.34,189.16,194.74,200.56,205.68],
         lines:[
           'Словно в песне у Магнитной горы', 'Снова вспыхнули былые костры,', 'И пришли на свет костра', 'Молодые мастера из далёкой, довоенной поры.',
@@ -1949,6 +1965,7 @@ const CEREMONY = [
           'Медуза, медуза, медуза, мы друзья', 'Медуза, медуза', 'Медуза, медуза, медуза, мы друзья', 'Медуза, медуза',
         ] },
       { title:'Либералы', artist:'Icegergert', n:1, audio:'media/karaoke-icegergert-liberaly.mp3',
+        parts:'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA******',
         times:[14.54,17.96,21.16,24.32,27.34,30.84,34.3,37.28,40.82,42.54,45,47.04,48.96,51,52.86,56.2,59.44,62.74,65.94,69.16,72.3,75.4,78.66,81.76,84.92,88.1,91.94,94.6,97.72,100.92,104.81,106.32,108.9,110.88,112.78,115.16],
         lines:[
           'Деньги белые, как дым, но кто сказал, что все?', 'Если твоя банда hard, интерес умножь на семь', 'RIP Долматов Рома, зарплата на десне', 'Если ты обычный куст, я пиздатый дровосек (Иди сюда)',
@@ -2003,6 +2020,7 @@ const CEREMONY = [
           'Тлеет на столе шантаж', 'Тлеет на столе шантаж (Селяви)', 'Всё, что захотим — отдашь', 'Всё, что захотим — отдашь',
         ] },
       { title:'Седая ночь', artist:'Юрий Шатунов', n:1, audio:'media/karaoke-shatunov-sedaya-noch.mp3',
+        parts:'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA******',
         times:[49.38,56.26,64.86,71.84,79.54,85.68,93.06,96.7,101.6,108.7,111.52,115.06,123.94,131.06,138.8,146.7,153.9,160.18,167.38,171.14,175.78,182.38,186.42,191.1,231.58,239,245.32,254.32,260.16,267.94,274.48,279.04,282.66,289,294.34,298.57],
         lines:[
           'Я не знаю, что сказать тебе при встрече', 'Не могу найти хотя бы пары слов', 'А недолгий вечер, а недолгий вечер', 'Скоро станет ночью тёмною без снов',
@@ -2032,7 +2050,7 @@ const CEREMONY = [
           'Пока не научусь летать', 'А моя любовь живёт на двадцать пятом этаже', 'А моя любовь живёт на двадцать пятом этаже',
         ] },
       { title:'Генералы песчаных карьеров', artist:'Несчастный случай', n:2, audio:'media/karaoke-neschastnyj-sluchaj-generaly.mp3',
-        parts:'ABABABCDCDCDABABABCDCDCD',
+        parts:'ABABABCDCDCDABABABCDCD**',
         times:[31.9,37.7,44.88,50.2,56.2,62.55,70.95,77.1,82.02,88.96,94.76,100.14,117.14,124.02,129.44,136.02,141.64,147.48,186,192.2,198,204.2,209.6,216],
         lines:[
           'Я начал жизнь в трущобах городских', 'И добрых слов я не слыхал.', 'Когда ласкали вы детей своих,', 'Я есть просил, я замерзал.',
@@ -3020,12 +3038,39 @@ CEREMONY.forEach((s,i)=>{
         const chosen = pick(k);
         const lines = song.lines || [];
         const parts = typeof song.parts === 'string' && song.parts.length === lines.length ? song.parts : '';
+        const rolePlan = (()=>{
+          const out = new Array(lines.length).fill(null);
+          const sing = [];
+          for(let i=0;i<lines.length;i++){
+            if(!lines[i]) continue;
+            const c = parts[i];
+            if(c === '*') out[i] = -1;
+            else if(c >= 'A' && c <= 'D'){ out[i] = 0; sing.push(i); }
+          }
+          const T = sing.length;
+          if(!T || k <= 1) return out;
+          const w = Math.min(3, Math.max(1, Math.floor(T / (k * 4))));
+          const cuts = [0];
+          for(let r=1;r<k;r++){
+            const base = Math.round(T * r / k);
+            const lo = Math.max(cuts[cuts.length-1] + 1, base - w);
+            const hi = Math.min(T - (k - r), base + w);
+            let best = Math.min(hi, Math.max(lo, base));
+            let bestScore = -1;
+            for(let p=lo;p<=hi;p++){
+              const b = (p > 0 && p < T && parts[sing[p-1]] !== parts[sing[p]]) ? 1 : 0;
+              const d = Math.abs(p - base);
+              if(b > bestScore || (b === bestScore && d < Math.abs(best - base))){ bestScore = b; best = p; }
+            }
+            cuts.push(best);
+          }
+          cuts.push(T);
+          for(let r=0;r<k;r++) for(let p=cuts[r]; p<cuts[r+1]; p++) out[sing[p]] = r;
+          return out;
+        })();
         const roleOf = (i)=>{
           if(!parts || !lines[i]) return null;
-          const c = parts[i];
-          if(c === '*') return -1;
-          if(c >= 'A' && c <= 'D') return (c.charCodeAt(0) - 65) % k;
-          return null;
+          return rolePlan[i];
         };
         let prevRole = null;
         const lyricHTML = lines.map((l,i)=>{
