@@ -764,7 +764,7 @@ button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;posi
 .k-remind{
   --kr-a:#f6e27a;--kr-glow:rgba(212,175,55,.3);--kr-bg1:#2a0f1c;--kr-bg2:#140610;
   position:absolute;right:clamp(10px,1.5vw,24px);top:50%;transform:translateY(-50%);z-index:6;
-  width:min(238px,21vw);max-height:calc(100vh - 150px);overflow-y:auto;
+  width:clamp(180px,21vw,238px);max-height:calc(100vh - 150px);overflow-y:auto;
   display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;
   padding:14px 13px 12px;border-radius:18px;color:#f4e9d2;
   background:radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,.08), transparent 55%), linear-gradient(168deg, var(--kr-bg1), var(--kr-bg2));
@@ -791,12 +791,21 @@ button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;posi
 .k-remind.kr-praxx{--kr-a:#ff7ae8;--kr-glow:rgba(255,60,220,.34);--kr-bg1:#2a0738;--kr-bg2:#0e0314}
 .k-remind.kr-night{--kr-a:#cdd8ff;--kr-glow:rgba(120,150,255,.32);--kr-bg1:#0b1233;--kr-bg2:#050818}
 @media (max-width:1180px){
+  .k-remind{width:clamp(170px,22vw,214px);padding:11px 10px 10px;gap:5px}
+  .k-remind-cap{font-size:9.5px;letter-spacing:.2em}
+  .k-remind-tx{font-size:12.5px;line-height:1.36}
+  .k-remind-foot{font-size:8.5px;letter-spacing:.08em}
+  .slide.k-has-remind .karaoke-scene{padding-right:calc(clamp(170px,22vw,214px) + clamp(12px,2vw,22px));gap:14px}
+  .slide.k-has-remind .karaoke-wrap{--ws:min(200px,44vw,26vh)}
+  .slide.k-has-remind .karaoke-stage{flex:1 1 280px;max-width:360px;min-width:0}
+}
+@media (max-width:640px){
   .k-remind{position:static;transform:none;width:min(520px,92vw);max-height:none;margin:8px auto 0;animation:none}
   .k-remind::before{display:none}
 }
 
 /* ---- фоны песен караоке ---- */
-.slide[data-type="karaoke"] > :not(.karaoke-bg){position:relative;z-index:2}
+.slide[data-type="karaoke"] > :not(.karaoke-bg):not(.k-remind){position:relative;z-index:2}
 .karaoke-bg{
   position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
   opacity:0;transition:opacity .8s ease;
@@ -3909,7 +3918,7 @@ CEREMONY.forEach((s,i)=>{
     };
 
     let ly = null, introEl = null, lineEls = [], lineT = [], lineRole = [], lineWho = [], curIdx = -2, rafId = 0;
-    let prepActive = false, prepEl = null, surpriseEl = null;
+    let prepActive = false, prepEl = null, surpriseEl = null, curSpPlan = null;
     let nextEl = null, nextWhoEl = null, nextTEl = null, nextKey = '';
     const buildTimes = (song)=>{
       const lines = song.lines || [];
@@ -4072,6 +4081,7 @@ CEREMONY.forEach((s,i)=>{
       return { cfg, names, taskHtml: cfg.mkTask ? cfg.mkTask(names) : cfg.task };
     };
     const hideRemind = ()=>{
+      el.classList.remove('k-has-remind');
       if(!remindEl) return;
       remindEl.hidden = true;
       remindEl.className = 'k-remind';
@@ -4083,6 +4093,7 @@ CEREMONY.forEach((s,i)=>{
       remindEl.className = 'k-remind kr-' + song.fx;
       remindEl.querySelector('.k-remind-song').innerHTML = (song.artist ? song.artist + ' · ' : '') + '<b>' + song.title + '</b>';
       remindEl.querySelector('.k-remind-tx').innerHTML = plan.taskHtml;
+      el.classList.add('k-has-remind');
       remindEl.hidden = false;
     };
     const hideSurprise = ()=>{
@@ -4299,6 +4310,7 @@ CEREMONY.forEach((s,i)=>{
     const startSong = ()=>{
       if(!prepActive || !current) return;
       stopPrep();
+      if(current.fx && curSpPlan) showRemind(current, curSpPlan);
       showIdx(-1, false);
       play();
     };
@@ -4423,9 +4435,8 @@ CEREMONY.forEach((s,i)=>{
         setKTheme(song);
         setHockey(song.fx === 'hockey');
         if(song.fx){
-          const spPlan = buildSpPlan(song);
-          showSurprise(song, spPlan);
-          showRemind(song, spPlan);
+          curSpPlan = buildSpPlan(song);
+          showSurprise(song, curSpPlan);
         }
         chosen.forEach(w=>counts[w]=(counts[w]||0)+1);
         namesEl.innerHTML = chosen.map((w,i)=>`<span class="pose-name kw-${i}" style="--i:${i}">${w}</span>`).join('');
@@ -4453,7 +4464,7 @@ CEREMONY.forEach((s,i)=>{
     el.querySelector('.reset-link').onclick = ()=>{
       for(const k in counts) delete counts[k];
       celebrated = false; current = null;
-      hideSurprise(); hideRemind(); setHockey(false); setKTheme(null);
+      hideSurprise(); hideRemind(); curSpPlan = null; setHockey(false); setKTheme(null);
       prepActive = false; prepEl = null;
       if(rafId){ cancelAnimationFrame(rafId); rafId = 0; }
       audio.pause(); audio.removeAttribute('src'); audio.load();
