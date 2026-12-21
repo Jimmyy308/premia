@@ -699,6 +699,22 @@ button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;posi
 .karaoke-line{margin:0 0 2px;color:#f4e9d2;opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease,color .35s ease,text-shadow .35s ease}
 .karaoke-line.past{opacity:.3;transform:none}
 .karaoke-line.cur{opacity:1;transform:none;color:var(--gold-light);text-shadow:0 0 16px rgba(246,226,122,.45)}
+.karaoke-line.r1{color:#ffa8bd}
+.karaoke-line.r2{color:#8fe9d4}
+.karaoke-line.r3{color:#c5b8ff}
+.karaoke-line.r1.cur{color:#ffa8bd;text-shadow:0 0 16px rgba(240,101,138,.5)}
+.karaoke-line.r2.cur{color:#8fe9d4;text-shadow:0 0 16px rgba(76,201,174,.5)}
+.karaoke-line.r3.cur{color:#c5b8ff;text-shadow:0 0 16px rgba(146,130,242,.55)}
+.karaoke-next{display:inline-flex;align-items:center;gap:7px;margin-top:6px;min-height:24px;padding:1px 12px 2px;border-radius:99px;border:1px solid rgba(246,226,122,.32);background:rgba(0,0,0,.26);font-family:var(--sans);font-size:13px;line-height:1.55;color:rgba(233,220,190,.72);opacity:0;transition:opacity .25s ease,border-color .25s ease,box-shadow .25s ease}
+.karaoke-next.on{opacity:1}
+.karaoke-next.soon{border-color:rgba(246,226,122,.7);box-shadow:0 0 14px rgba(246,226,122,.28)}
+.karaoke-next-lbl{font-style:italic}
+.karaoke-next-who{font-weight:700;letter-spacing:.02em;color:#f6e27a}
+.karaoke-next-who.nx-1{color:#ffa8bd}
+.karaoke-next-who.nx-2{color:#8fe9d4}
+.karaoke-next-who.nx-3{color:#c5b8ff}
+.karaoke-next-who.nx-all{color:var(--gold-light);font-style:italic;font-weight:600}
+.karaoke-next-t{font-variant-numeric:tabular-nums;color:rgba(246,226,122,.9);min-width:38px;text-align:right}
 .karaoke-who{display:block;width:fit-content;margin:0 auto 1px;padding:0 9px 1px;border-radius:99px;font-family:var(--sans);font-size:.68em;line-height:1.5;font-weight:700;letter-spacing:.03em;color:#2a1008;background:linear-gradient(160deg,#f6e27a,#d4af37);box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .karaoke-who.kw-1{color:#2b0a14;background:linear-gradient(160deg,#ffa8bd,#f0658a)}
 .karaoke-who.kw-2{color:#0c2620;background:linear-gradient(160deg,#9df0db,#4cc9ae)}
@@ -715,6 +731,7 @@ button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;posi
 .karaoke-status{font-size:14px;font-style:italic;color:rgba(233,220,190,.78);min-width:96px}
 .slide.compact .karaoke-screen{min-height:170px;padding:12px 14px 10px}
 .slide.compact .karaoke-lyrics{max-height:min(30vh,190px)}
+.slide.compact .karaoke-next{margin-top:4px;min-height:22px;font-size:12px}
 @media (prefers-reduced-motion: reduce){
   .karaoke-wheel{transition:none}
   .karaoke-song{animation:none}
@@ -2710,7 +2727,8 @@ CEREMONY.forEach((s,i)=>{
       try{ localStorage.setItem(VOL_KEY, String(volume)); }catch(e){}
     };
 
-    let ly = null, introEl = null, lineEls = [], lineT = [], curIdx = -2, rafId = 0;
+    let ly = null, introEl = null, lineEls = [], lineT = [], lineRole = [], lineWho = [], curIdx = -2, rafId = 0;
+    let nextEl = null, nextWhoEl = null, nextTEl = null, nextKey = '';
     const buildTimes = (song)=>{
       const lines = song.lines || [];
       const n = lines.length;
@@ -2762,6 +2780,29 @@ CEREMONY.forEach((s,i)=>{
       if(introEl) introEl.hidden = ci >= 0;
       if(scroll) scrollToLine(ci);
     };
+    const updateNext = (ci, t)=>{
+      if(!nextEl) return;
+      let j = -1;
+      for(let i = ci + 1; i < lineT.length; i++){ if(lineT[i] !== null){ j = i; break; } }
+      const role = j >= 0 ? lineRole[j] : null;
+      const name = j >= 0 ? lineWho[j] : '';
+      const curRole = ci >= 0 ? lineRole[ci] : undefined;
+      const show = role !== null && role !== undefined && !!name && (ci < 0 || curRole !== role);
+      if(!show){
+        if(nextKey !== ''){ nextKey = ''; nextEl.classList.remove('on','soon'); }
+        return;
+      }
+      const dt = Math.max(0, lineT[j] - t);
+      const key = role + '|' + Math.round(dt*10);
+      if(key !== nextKey){
+        nextKey = key;
+        nextWhoEl.textContent = name;
+        nextWhoEl.className = 'karaoke-next-who ' + (role < 0 ? 'nx-all' : 'nx-' + role);
+        nextTEl.textContent = dt.toFixed(1) + 'с';
+        nextEl.classList.add('on');
+        nextEl.classList.toggle('soon', dt <= 2.5);
+      }
+    };
     const tick = ()=>{
       if(!ly || !current) return;
       const t = audio.currentTime || 0;
@@ -2772,6 +2813,7 @@ CEREMONY.forEach((s,i)=>{
         if(ti <= t + 0.35) ci = i; else break;
       }
       if(ci !== curIdx) showIdx(ci, true);
+      updateNext(ci, t);
     };
     const loop = ()=>{
       rafId = 0;
@@ -2844,22 +2886,31 @@ CEREMONY.forEach((s,i)=>{
               : `<span class="karaoke-who kw-${r}">${chosen[r]}</span>`;
           }
           prevRole = r;
-          return `<p class="karaoke-line" data-i="${i}">${tag}${l}</p>`;
+          const rcls = r === null ? '' : (r < 0 ? ' rall' : ' r' + r);
+          return `<p class="karaoke-line${rcls}" data-i="${i}">${tag}${l}</p>`;
         }).join('');
         screenEl.innerHTML = `
           <div class="karaoke-song">
             <div class="karaoke-top"><span class="karaoke-eq"><span></span><span></span><span></span><span></span></span><span class="karaoke-artist">${song.artist || 'караоке'}</span></div>
             <div class="karaoke-song-title">${song.title}</div>
             <div class="karaoke-rule"></div>
+            <div class="karaoke-next"><span class="karaoke-next-lbl">дальше</span><span class="karaoke-next-who"></span><span class="karaoke-next-t"></span></div>
             <div class="karaoke-lyrics"><p class="karaoke-intro">♪ вступление…</p>${lyricHTML}</div>
           </div>`;
         ly = screenEl.querySelector('.karaoke-lyrics');
         introEl = screenEl.querySelector('.karaoke-intro');
-        lineEls = []; lineT = [];
+        nextEl = screenEl.querySelector('.karaoke-next');
+        nextWhoEl = screenEl.querySelector('.karaoke-next-who');
+        nextTEl = screenEl.querySelector('.karaoke-next-t');
+        nextKey = '';
+        lineEls = []; lineT = []; lineRole = []; lineWho = [];
         const times = buildTimes(song);
         for(let i=0;i<lines.length;i++){
           lineEls.push(lines[i] ? ly.querySelector(`.karaoke-line[data-i="${i}"]`) : null);
           lineT.push(lines[i] ? times[i] : null);
+          const rr = lines[i] ? roleOf(i) : null;
+          lineRole.push(rr);
+          lineWho.push(rr === null ? '' : (rr < 0 ? 'все вместе' : chosen[rr]));
         }
         curIdx = -2;
         if(ly) ly.scrollTop = 0;
@@ -2896,7 +2947,7 @@ CEREMONY.forEach((s,i)=>{
       celebrated = false; current = null;
       if(rafId){ cancelAnimationFrame(rafId); rafId = 0; }
       audio.pause(); audio.removeAttribute('src'); audio.load();
-      ly = null; introEl = null; lineEls = []; lineT = []; curIdx = -2;
+      ly = null; introEl = null; nextEl = null; lineEls = []; lineT = []; lineRole = []; lineWho = []; curIdx = -2;
       namesEl.innerHTML = '';
       screenEl.innerHTML = idleHTML;
       controls.hidden = true;
