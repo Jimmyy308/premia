@@ -2139,7 +2139,7 @@ function mediaHTML(s){
   }
   if(s.video){
     out += `<div class="media-row"><div class="video-frame">
-      <video src="${s.video}" ${s.videoLoop ? 'autoplay muted loop playsinline' : 'controls playsinline'}></video>
+      <video src="${s.video}" preload="metadata" ${s.videoLoop ? 'autoplay muted loop playsinline' : 'controls playsinline'}></video>
     </div></div>`;
   }
   if(s.list){
