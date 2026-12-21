@@ -409,6 +409,12 @@ button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;posi
 .det-task-text{font-family:var(--serif);font-style:italic;font-size:clamp(16px,2.4vw,24px);line-height:1.5;color:var(--ink)}
 .reset-link{margin-top:16px;font-size:14px;color:rgba(183,168,127,.6);cursor:pointer;letter-spacing:.1em;text-decoration:underline dotted}
 .reset-link:hover{color:var(--muted)}
+.buddy-zone{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:10px;width:min(720px,90vw)}
+.buddy-title{font-family:var(--serif);font-style:italic;font-size:clamp(15px,2.2vw,20px);color:var(--gold-light)}
+.buddy-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.buddy-verdict{min-height:1.2em;font-family:var(--serif);font-size:clamp(17px,2.6vw,24px);color:var(--ink);animation:winnerIn .5s cubic-bezier(.18,1.3,.35,1) both}
+.buddy-verdict b{color:var(--gold-light)}
+.buddy-joke{font-size:clamp(13px,1.8vw,16px);font-style:italic;color:var(--muted);margin-top:4px}
 .big-line{font-family:var(--serif);font-weight:900;font-size:clamp(34px,6vw,68px);margin-bottom:18px}
 
 /* отбивки */
@@ -1220,7 +1226,18 @@ const CEREMONY = [
       { name:'Вероничка', note:'апгрейднула притон — там было что пить', emoji:'🍸' },
       { name:'Марика', note:'тёмная лошадка. очень тёмная', emoji:'🧃' },
     ],
-    winner:'Марика', winnerLabel:'алкоголик года' },
+    winner:'Марика', winnerLabel:'алкоголик года',
+    buddy:{ title:'Марика выбирает, кто составит ей компанию — двойная за счёт победителя!',
+      withName:'Марикой',
+      picks:[
+        { name:'Вадим', joke:'Двойная? Это для него разминка. Ведро уже ждёт.' },
+        { name:'Ваня', joke:'Твёрдость характера проверяется именно так.' },
+        { name:'Антон', joke:'Ведущий должен стоять до финала. Проверим?' },
+        { name:'Настя', joke:'Врач предупреждала. Врач не послушала.' },
+        { name:'Яна', joke:'Листает слайды — пусть листает и бокалы.' },
+        { name:'Вероничка', joke:'Притон закрыт, но традиции живы.' },
+        { name:'Саня', joke:'Уже спит? Разбудим. Дело того стоит.' },
+      ] } },
 
   { type:'moment', title:'Скандал в прямом эфире',
     desc:'Алкоголик года — Марика. Да, та самая Марика, которая не пьёт вообще. Ни капли. За весь год.',
@@ -1623,6 +1640,11 @@ function slideHTML(s){
       <div class="winner-label">${s.winnerLabel || 'победитель номинации'}</div>
       <div class="winner-name gold-text" data-name="${s.winner}"></div>
       <div class="winner-trophy">🏆</div>
+      ${s.buddy ? `<div class="buddy-zone">
+        <div class="buddy-title">${s.buddy.title}</div>
+        <div class="buddy-chips">${s.buddy.picks.map((p,i)=>`<button class="pose-chip buddy-chip" data-bi="${i}">${p.name}</button>`).join('')}</div>
+        <div class="buddy-verdict"></div>
+      </div>` : ''}
       <div class="reset-link">↺ показать конверт ещё раз (для репетиции)</div>
     </div>`;
 
@@ -1972,6 +1994,25 @@ CEREMONY.forEach((s,i)=>{
       nameEl.innerHTML='';
       fitSlide(el);
     };
+    if(s.buddy){
+      const bVerdict = el.querySelector('.buddy-verdict');
+      el.querySelectorAll('.buddy-chip').forEach(chip=>{
+        chip.addEventListener('click', ()=>{
+          el.querySelectorAll('.buddy-chip').forEach(c=>c.classList.remove('on'));
+          chip.classList.add('on');
+          const p = s.buddy.picks[+chip.dataset.bi];
+          bVerdict.innerHTML = `🥃 <b>${p.name}</b> — двойная вместе с ${s.buddy.withName || s.winner}!<div class="buddy-joke">${p.joke}</div>`;
+          bVerdict.style.animation='none'; void bVerdict.offsetWidth; bVerdict.style.animation='';
+          confettiBurst(40);
+          fitSlide(el);
+        });
+      });
+      el.querySelector('.reset-link').addEventListener('click', ()=>{
+        el.querySelectorAll('.buddy-chip').forEach(c=>c.classList.remove('on'));
+        bVerdict.innerHTML='';
+        fitSlide(el);
+      });
+    }
   }
   if(s.type==='coronation'){
     const line = el.querySelector('.coron-line');
