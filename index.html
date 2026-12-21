@@ -1875,7 +1875,7 @@ const CEREMONY = [
         ] },
     ],
     who:['Саня','Марика','Антон','Яна','Ваня','Вадим','Настя','Вероника'],
-    hint:'жребий честный: за круг споют все восемь — рулетка следит, чтобы никто не отсиделся. в дуэтах и трио поёт от двух до четырёх: цветные метки показывают, кто ведёт строку, припев — все вместе. спели — жми «Ещё песню». сбросить счёт — для репетиции.' },
+    hint:'жребий честный: за круг споют все восемь — рулетка следит, чтобы никто не отсиделся. песни на несколько голосов выпадают чаще, и после соло следующей всегда идёт такая: в них поёт от двух до четырёх, цветные метки показывают, кто ведёт строку, припев — все вместе. спели — жми «Ещё песню». сбросить счёт — для репетиции.' },
 
 
   { type:'fortune', title:'Предсказания на 2027',
@@ -2660,7 +2660,33 @@ CEREMONY.forEach((s,i)=>{
     const namesEl = el.querySelector('.karaoke-names');
     const roster = el.querySelector('.karaoke-roster');
     const btn = el.querySelector('.karaoke-btn');
-    const nextSong = bag(s.songs);
+    const nextSong = (()=>{
+      let pool = [], lastSolo = false, lastSong = null;
+      const refill = ()=>{
+        pool = [];
+        for(const sg of s.songs){ pool.push(sg); if((sg.n||1) > 1) pool.push(sg); }
+        for(let i=pool.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); const t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+      };
+      return ()=>{
+        if(!pool.length) refill();
+        let idx = -1;
+        if(lastSolo){
+          const ms = [];
+          for(let i=0;i<pool.length;i++) if((pool[i].n||1) > 1 && pool[i] !== lastSong) ms.push(i);
+          if(ms.length) idx = ms[Math.floor(Math.random()*ms.length)];
+        }
+        if(idx < 0){
+          const cs = [];
+          for(let i=0;i<pool.length;i++) if(pool[i] !== lastSong) cs.push(i);
+          const arr = cs.length ? cs : pool.map((_,i)=>i);
+          idx = arr[Math.floor(Math.random()*arr.length)];
+        }
+        const sg = pool.splice(idx,1)[0];
+        lastSolo = (sg.n||1) <= 1;
+        lastSong = sg;
+        return sg;
+      };
+    })();
     const seg = 360/s.songs.length;
     const counts = {};
     const idleHTML = screenEl.innerHTML;
