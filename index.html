@@ -501,8 +501,8 @@ button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;posi
   background:radial-gradient(circle at 35% 30%, #24301a, #131a0e 70%);
   border:3px solid rgba(212,175,55,.7);box-shadow:0 6px 20px rgba(0,0,0,.6);
 }
-.swamp-hub .btn-gold, .pose-hub .btn-gold,
-.slide.compact .swamp-hub .btn-gold, .slide.compact .pose-hub .btn-gold{
+.swamp-hub .btn-gold, .pose-hub .btn-gold, .karaoke-hub .btn-gold,
+.slide.compact .swamp-hub .btn-gold, .slide.compact .pose-hub .btn-gold, .slide.compact .karaoke-hub .btn-gold{
   width:100%;height:100%;box-sizing:border-box;border-radius:50%;padding:6px;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
   font-size:clamp(11px,1.7vw,13px);letter-spacing:.05em;line-height:1.25;text-align:center;
@@ -598,6 +598,109 @@ button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;posi
 @media (prefers-reduced-motion: reduce){
   .pose-wheel,.pose-frame img,.pose-stamp,.pose-chip{transition:none}
   .pose-name{animation:none}
+}
+
+/* караоке красоток — рулетка песен */
+.karaoke-scene{display:flex;align-items:center;justify-content:center;gap:clamp(18px,4vw,44px);margin:14px 0 4px;flex-wrap:wrap}
+.karaoke-wrap{--ws:min(250px,56vw,32vh);position:relative;width:var(--ws);height:var(--ws);flex:0 0 auto}
+.karaoke-wrap::before{
+  content:'';position:absolute;inset:-18px;border-radius:50%;
+  background:radial-gradient(circle, rgba(255,92,138,.24), rgba(150,56,110,.12) 58%, transparent 72%);
+  pointer-events:none;
+}
+.karaoke-wheel{
+  position:absolute;inset:0;border-radius:50%;
+  border:6px solid rgba(212,175,55,.85);
+  box-shadow:0 0 0 5px rgba(40,14,26,.95), 0 0 36px rgba(255,92,138,.26), 0 18px 50px rgba(0,0,0,.62), inset 0 0 60px rgba(0,0,0,.55);
+  transition:transform 4.2s cubic-bezier(.12,.8,.2,1);
+}
+.karaoke-wheel::after{
+  content:'';position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%, rgba(255,110,150,.24), transparent 55%),
+             radial-gradient(circle at 70% 74%, rgba(140,56,120,.32), transparent 52%),
+             repeating-radial-gradient(circle at 50% 50%, transparent 0 22px, rgba(246,226,122,.06) 22px 25px);
+  pointer-events:none;
+}
+.karaoke-thumb{
+  position:absolute;left:50%;top:50%;width:42px;height:42px;
+  display:flex;align-items:center;justify-content:center;font-size:19px;
+  border-radius:50%;background:radial-gradient(circle at 35% 28%, #5a1e33, #2a0e1a 72%);
+  border:2px solid rgba(246,226,122,.85);
+  box-shadow:0 4px 9px rgba(0,0,0,.55), inset 0 -4px 8px rgba(0,0,0,.4);
+  transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(var(--ws)/-2 + 31px));
+}
+.karaoke-thumb span{display:block;transform:rotate(calc(-1 * var(--a)))}
+.karaoke-hub{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;
+  width:calc(var(--ws)*.48);height:calc(var(--ws)*.48);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 30%, #3c1526, #1c0a14 70%);
+  border:3px solid rgba(212,175,55,.7);box-shadow:0 6px 20px rgba(0,0,0,.6);
+}
+.karaoke-btn:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
+.karaoke-stage{flex:0 1 460px;max-width:min(460px,90vw)}
+.karaoke-screen{
+  position:relative;border-radius:18px;overflow:hidden;
+  border:2px solid rgba(212,175,55,.6);
+  background:
+    radial-gradient(120% 90% at 50% -10%, rgba(255,92,138,.22), transparent 55%),
+    radial-gradient(90% 80% at 50% 115%, rgba(120,50,110,.28), transparent 60%),
+    linear-gradient(165deg, #260d16 0%, #160810 60%, #10060c 100%);
+  box-shadow:0 22px 50px rgba(0,0,0,.55), inset 0 0 60px rgba(0,0,0,.5), 0 0 34px rgba(255,92,138,.12);
+  min-height:230px;padding:16px 18px 14px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.karaoke-screen::before{
+  content:'♪';position:absolute;left:14px;top:8px;font-family:var(--serif);
+  font-size:20px;color:rgba(246,226,122,.3);pointer-events:none;
+}
+.karaoke-screen::after{
+  content:'♫';position:absolute;right:14px;bottom:8px;font-family:var(--serif);
+  font-size:20px;color:rgba(246,226,122,.3);pointer-events:none;
+}
+.karaoke-idle{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.karaoke-idle-ico{font-size:clamp(34px,5vw,48px);filter:drop-shadow(0 0 18px rgba(255,92,138,.45));animation:karaokeFloat 2.8s ease-in-out infinite}
+@keyframes karaokeFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+.karaoke-idle-t1{font-family:var(--serif);font-size:clamp(17px,2.3vw,21px);color:var(--gold-light);letter-spacing:.04em}
+.karaoke-idle-t2{font-size:14px;font-style:italic;color:rgba(233,220,190,.7)}
+.karaoke-song{width:100%;display:flex;flex-direction:column;align-items:center;animation:toastIn .55s cubic-bezier(.2,1.2,.4,1) both}
+.karaoke-top{display:flex;align-items:center;justify-content:center;gap:10px}
+.karaoke-eq{display:inline-flex;align-items:flex-end;gap:2px;height:14px}
+.karaoke-eq span{width:3px;height:100%;border-radius:2px;background:linear-gradient(180deg,var(--pink),var(--gold-light));transform-origin:bottom;transform:scaleY(.3);animation:eqBar .9s ease-in-out infinite;animation-play-state:paused}
+.karaoke-eq span:nth-child(2){animation-delay:.15s}
+.karaoke-eq span:nth-child(3){animation-delay:.3s}
+.karaoke-eq span:nth-child(4){animation-delay:.45s}
+.karaoke-eq.on span{animation-play-state:running}
+@keyframes eqBar{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.karaoke-artist{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:rgba(246,226,122,.8)}
+.karaoke-song-title{
+  margin-top:4px;text-align:center;font-family:var(--serif);font-weight:800;
+  font-size:clamp(22px,3.4vw,32px);line-height:1.12;
+  background:linear-gradient(180deg,#fff3c4,#f6e27a 45%,#d4af37);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 14px rgba(212,175,55,.25));
+}
+.karaoke-rule{width:70px;height:1px;margin:8px auto 2px;background:linear-gradient(90deg,transparent,var(--gold-light),transparent)}
+.karaoke-lyrics{
+  margin-top:8px;width:100%;max-height:min(36vh,250px);overflow-y:auto;
+  padding:2px 10px 4px 4px;text-align:center;font-family:var(--serif);
+  font-size:clamp(16px,2.15vw,21px);line-height:1.5;color:#f4e9d2;
+  scrollbar-width:thin;scrollbar-color:rgba(212,175,55,.5) transparent;
+}
+.karaoke-lyrics::-webkit-scrollbar{width:6px}
+.karaoke-lyrics::-webkit-scrollbar-thumb{background:rgba(212,175,55,.45);border-radius:99px}
+.karaoke-line{margin:0 0 2px;opacity:0;animation:karaokeLine .5s ease forwards;animation-delay:var(--d,0ms)}
+.karaoke-gap{height:.7em;margin:0}
+@keyframes karaokeLine{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.karaoke-controls{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.karaoke-controls[hidden]{display:none}
+.karaoke-status{font-size:14px;font-style:italic;color:rgba(233,220,190,.78);min-width:96px}
+.slide.compact .karaoke-screen{min-height:170px;padding:12px 14px 10px}
+.slide.compact .karaoke-lyrics{max-height:min(30vh,190px)}
+@media (prefers-reduced-motion: reduce){
+  .karaoke-wheel{transition:none}
+  .karaoke-song,.karaoke-line{animation:none;opacity:1}
+  .karaoke-eq span,.karaoke-idle-ico{animation:none}
 }
 
 /* битва девочек и мальчиков */
@@ -1307,6 +1410,20 @@ const CEREMONY = [
       { t:'принял(а) почести, лёжа пьяненьким', a:'Саня', task:'Сядь в центр и принимай почести. Выбери троих из зала — пусть по очереди присвоят тебе титул и назовут одно твоё достижение. Ты величественно киваешь. В конце назначь преемника — зал криком его утверждает.' },
     ] },
 
+  { type:'break', kind:'drink',
+    title:'Выпить за расследование!',
+    text:'Все восемь дел раскрыты. Виновные — в зале. Самое время промочить горло после допроса.',
+    toasts:[
+      'За пенис Ивана Невского! Спасибо, что описал(а).',
+      'За «апгрейд притона»! Комиссия уже голосует.',
+      'За Безрукова! Он сегодня получил своё. Дважды.',
+      'За сестру Марики! Она ещё и гость года.',
+      'За Бетбум! Инвесторы, руки на стол.',
+      'За решётку Вадима! Народный целитель.',
+      'За всех, кто не угадал виновника. То есть за всех.',
+    ],
+    hint:'пьют все. кто не угадал виновника — пьёт двойную. то есть все.' },
+
   { type:'award', num:'15', title:'Кто главная орлиха компании',
     desc:'Та, что оберегает всех большим крылом, пережёвывает пищу и сблевывает в рот — чтобы было удобно кушать. Критерии: чистый рот, отсутствие болезней ЖКТ. Проверка всем залом: с фонариком и справкой.',
     nominees:[
@@ -1401,6 +1518,19 @@ const CEREMONY = [
     text:'Перед финалом — кричим все вместе. Чем громче, тем красивее был год.',
     shouts:['КРАСОТКИ!','67!','РИЖСКОЕ!','ЗАВОЗ ГОДА!','МЫ — СЕМЬЯ!','ВАДИМ, НЕ НАДО!'],
     hint:'кричим все. потом пьём. потом обнимаемся.' },
+
+  { type:'break', kind:'drink',
+    title:'Выпить перед главными конвертами!',
+    text:'Прокричались — теперь чокнемся. Впереди главные конверты года, а перед ними — святое.',
+    toasts:[
+      'За кричалку! «Рижское» сегодня звучало особенно гордо.',
+      'За тех, кто орал громче всех. Вы знаете, кто вы.',
+      'За клятву! Сейчас будем клясться — а после клятвы грех не выпить.',
+      'За мужиков красоток! Скоро они покажут себя во всей красе.',
+      'За главные конверты! Что внутри — увидим через пару слайдов. Даже я не знаю.',
+      'До дна! Ну или до половины — в этом вопросе мы демократия.',
+    ],
+    hint:'пьют все. у кого сок — тостует громче всех. компенсация.' },
 
   { type:'oath', title:'Клятва красоток',
     desc:'Перед главными конвертами — клятва друзей. Ведущий читает строку, зал орёт «КЛЯНУСЬ!». Хором. Без исключений.',
@@ -1693,6 +1823,42 @@ function slideHTML(s){
       <div class="break-bottom">
         ${s.hint ? `<div class="break-hint">${s.hint}</div>` : ''}
       </div>`;
+  }
+
+  if(s.type==='karaoke'){
+    const seg = 360/s.songs.length;
+    return `
+      <div class="kicker">караоке · <b>рулетка песен</b></div>
+      <h2 class="break-title gold-text">${s.title}</h2>
+      <div class="break-text">${s.text}</div>
+      <div class="karaoke-scene">
+        <div class="karaoke-wrap">
+          <div class="pose-ripple r1"></div>
+          <div class="pose-ripple r2"></div>
+          <div class="pose-pointer"></div>
+          <div class="karaoke-wheel" style="background:repeating-conic-gradient(from ${-seg/2}deg, #3d1424 0deg ${seg}deg, #260c18 ${seg}deg ${2*seg}deg)">
+            ${s.songs.map((sg,i)=>`<div class="karaoke-thumb" style="--a:${i*seg + seg/2}deg"><span>🎤</span></div>`).join('')}
+          </div>
+          <div class="karaoke-hub"><button class="btn-gold small karaoke-btn" type="button">Крутить песню 🎤</button></div>
+        </div>
+        <div class="karaoke-stage">
+          <div class="karaoke-screen">
+            <div class="karaoke-idle">
+              <div class="karaoke-idle-ico">🎤</div>
+              <div class="karaoke-idle-t1">песня ещё не выбрана</div>
+              <div class="karaoke-idle-t2">крути рулетку — и узнаешь, что поёшь</div>
+            </div>
+          </div>
+          <div class="karaoke-controls" hidden>
+            <button class="btn-gold small karaoke-music-btn" type="button">⏸ Пауза</button>
+            <span class="karaoke-status">♪ на паузе</span>
+          </div>
+        </div>
+      </div>
+      <div class="pose-names karaoke-names"></div>
+      <div class="pose-roster karaoke-roster"></div>
+      <audio class="karaoke-audio" preload="auto"></audio>
+      <div class="break-hint">${s.hint} <span class="reset-link">↺ сбросить счёт (для репетиции)</span></div>`;
   }
 
   if(s.type==='pose'){
@@ -2193,6 +2359,109 @@ CEREMONY.forEach((s,i)=>{
     };
     paint(null);
   }
+  if(s.type==='karaoke'){
+    const wheel = el.querySelector('.karaoke-wheel');
+    const screenEl = el.querySelector('.karaoke-screen');
+    const audio = el.querySelector('.karaoke-audio');
+    const controls = el.querySelector('.karaoke-controls');
+    const musicBtn = el.querySelector('.karaoke-music-btn');
+    const statusEl = el.querySelector('.karaoke-status');
+    const namesEl = el.querySelector('.karaoke-names');
+    const roster = el.querySelector('.karaoke-roster');
+    const btn = el.querySelector('.karaoke-btn');
+    const nextSong = bag(s.songs);
+    const seg = 360/s.songs.length;
+    const counts = {};
+    const idleHTML = screenEl.innerHTML;
+    let rot = 0, spinning = false, celebrated = false, current = null;
+    roster.innerHTML = s.who.map(w=>`<span class="pose-chip" data-w="${w}">${w}<sup class="pose-x"></sup></span>`).join('');
+    const paint = (on)=>{
+      roster.querySelectorAll('.pose-chip').forEach(c=>{
+        const w = c.dataset.w;
+        c.classList.toggle('on', !!on && on.indexOf(w)>=0);
+        c.querySelector('.pose-x').textContent = counts[w] ? '×'+counts[w] : '';
+      });
+    };
+    const pick = (k)=>{
+      const sh = s.who.slice().sort(()=>Math.random()-.5);
+      sh.sort((a,b)=>(counts[a]||0)-(counts[b]||0));
+      return sh.slice(0,k);
+    };
+    const setPlaying = (on)=>{
+      musicBtn.textContent = on ? '⏸ Пауза' : '▶ Продолжить';
+      statusEl.textContent = on ? '♪ играет' : '♪ на паузе';
+      const eq = screenEl.querySelector('.karaoke-eq');
+      if(eq) eq.classList.toggle('on', on);
+    };
+    const play = ()=>{
+      audio.play().then(()=>setPlaying(true)).catch(()=>{ setPlaying(false); statusEl.textContent = '♪ нажми «Продолжить»'; });
+    };
+    btn.onclick = ()=>{
+      if(spinning) return;
+      spinning = true;
+      const song = nextSong();
+      const a = s.songs.indexOf(song)*seg + seg/2;
+      const curMod = ((rot % 360)+360)%360;
+      const target = (360 - a) % 360;
+      rot += 360*4 + ((target - curMod + 360) % 360);
+      wheel.style.transform = `rotate(${rot}deg)`;
+      namesEl.innerHTML = '';
+      audio.pause();
+      statusEl.textContent = '♪ выбирается песня…';
+      drumroll(4.0);
+      setTimeout(()=>{
+        spinning = false;
+        current = song;
+        const n = Math.max(1, Math.min(8, song.n || 1));
+        screenEl.innerHTML = `
+          <div class="karaoke-song">
+            <div class="karaoke-top"><span class="karaoke-eq"><span></span><span></span><span></span><span></span></span><span class="karaoke-artist">${song.artist || 'караоке'}</span></div>
+            <div class="karaoke-song-title">${song.title}</div>
+            <div class="karaoke-rule"></div>
+            <div class="karaoke-lyrics">${(song.lines || []).map((l,i)=> l ? `<p class="karaoke-line" style="--d:${Math.min(i*55,700)}ms">${l}</p>` : '<p class="karaoke-gap"></p>').join('')}</div>
+          </div>`;
+        el.querySelectorAll('.pose-ripple').forEach(r=>{ r.classList.remove('go'); void r.offsetWidth; r.classList.add('go'); });
+        controls.hidden = false;
+        audio.src = song.audio;
+        audio.currentTime = 0;
+        play();
+        const chosen = pick(n);
+        chosen.forEach(w=>counts[w]=(counts[w]||0)+1);
+        namesEl.innerHTML = chosen.map((w,i)=>`<span class="pose-name" style="--i:${i}">${w}</span>`).join('');
+        paint(chosen);
+        btn.textContent = 'Ещё песню 🎤';
+        setTimeout(()=>{
+          clapSound();
+          if(!celebrated && s.who.every(w=>counts[w]>0)){
+            celebrated = true;
+            namesEl.innerHTML += '<span class="pose-name">все восемь спели!</span>';
+            sparkle(); confettiBurst(140);
+          }
+          fitSlide(el);
+        }, 420 + chosen.length*180);
+      }, 4300);
+    };
+    musicBtn.onclick = ()=>{
+      if(!current) return;
+      if(audio.paused) play();
+      else { audio.pause(); setPlaying(false); }
+    };
+    audio.onended = ()=>setPlaying(false);
+    el._karaokePause = ()=>{ audio.pause(); setPlaying(false); };
+    el.querySelector('.reset-link').onclick = ()=>{
+      for(const k in counts) delete counts[k];
+      celebrated = false; current = null;
+      audio.pause(); audio.removeAttribute('src'); audio.load();
+      namesEl.innerHTML = '';
+      screenEl.innerHTML = idleHTML;
+      controls.hidden = true;
+      setPlaying(false);
+      btn.textContent = 'Крутить песню 🎤';
+      paint(null);
+      fitSlide(el);
+    };
+    paint(null);
+  }
   if(s.type==='break' && s.kind==='cinema'){
     const actor = el.querySelector('.cinema-actor');
     const card = el.querySelector('.cinema-card');
@@ -2532,6 +2801,7 @@ function go(i){
   if(prevT==='battle') stopBattleMic();
   if(prevT==='slowdance'){ slides[cur].querySelector('.slow-audio').pause(); document.body.classList.remove('slow-mode'); slowPlaying=false; }
   if(prevT==='word'){ const wa = slides[cur].querySelector('.word-audio'); if(wa) wa.pause(); }
+  if(prevT==='karaoke' && slides[cur]._karaokePause) slides[cur]._karaokePause();
   if(prevT==='finale' && slides[cur]._finalePause) slides[cur]._finalePause();
   if(prevT==='break'){ slides[cur].querySelectorAll('.dance-audio,.toast-audio').forEach(a=>a.pause()); }
   if(prevT==='award'){ slides[cur].querySelectorAll('.nom-audio').forEach(a=>{ a.pause(); const c=a.closest('.nom-card'); c.classList.remove('playing'); const b=c.querySelector('.nom-badge'); if(b) b.textContent='🎵'; }); }
