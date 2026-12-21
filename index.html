@@ -698,6 +698,19 @@ button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;posi
 .karaoke-lyrics::-webkit-scrollbar-thumb{background:rgba(212,175,55,.45);border-radius:99px}
 .karaoke-intro{margin:0 0 4px;font-family:var(--serif);font-style:italic;font-size:.85em;color:rgba(246,226,122,.65);letter-spacing:.06em}
 .karaoke-intro[hidden]{display:none}
+.karaoke-lyrics[hidden]{display:none}
+.karaoke-prep{display:flex;flex-direction:column;align-items:center;gap:8px;margin:4px 0 2px;text-align:center}
+.karaoke-prep[hidden]{display:none}
+.karaoke-prep-cap{font-family:var(--sans);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:rgba(246,226,122,.72)}
+.karaoke-prep-names{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.karaoke-prep-name{font-family:var(--serif);font-size:clamp(16px,2.2vw,20px);letter-spacing:.05em;line-height:1.25;border-radius:99px;padding:3px 14px;color:#2a1008;background:linear-gradient(160deg,#f6e27a,#d4af37);box-shadow:0 4px 12px rgba(212,175,55,.28)}
+.karaoke-prep-name.kw-1{color:#2b0a14;background:linear-gradient(160deg,#ffa8bd,#f0658a);box-shadow:0 4px 12px rgba(240,101,138,.28)}
+.karaoke-prep-name.kw-2{color:#0c2620;background:linear-gradient(160deg,#9df0db,#4cc9ae);box-shadow:0 4px 12px rgba(76,201,174,.26)}
+.karaoke-prep-name.kw-3{color:#17103a;background:linear-gradient(160deg,#c5b8ff,#9282f2);box-shadow:0 4px 12px rgba(146,130,242,.28)}
+.karaoke-start-btn{margin-top:2px}
+.karaoke-start-btn:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
+.karaoke-prep-time{font-family:var(--sans);font-size:13px;font-style:italic;color:rgba(233,220,190,.72)}
+.karaoke-prep-time b{font-style:normal;font-weight:700;color:var(--gold-light);font-variant-numeric:tabular-nums}
 .karaoke-line{margin:0 0 2px;color:#f4e9d2;opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease,color .35s ease,text-shadow .35s ease}
 .karaoke-line.past{opacity:.3;transform:none}
 .karaoke-line.cur{opacity:1;transform:none;color:var(--gold-light);text-shadow:0 0 16px rgba(246,226,122,.45)}
@@ -2898,6 +2911,7 @@ CEREMONY.forEach((s,i)=>{
     };
 
     let ly = null, introEl = null, lineEls = [], lineT = [], lineRole = [], lineWho = [], curIdx = -2, rafId = 0;
+    let prepId = 0, prepEnd = 0, prepActive = false, prepEl = null, prepTimeEl = null;
     let nextEl = null, nextWhoEl = null, nextTEl = null, nextKey = '';
     const buildTimes = (song)=>{
       const lines = song.lines || [];
@@ -3017,8 +3031,29 @@ CEREMONY.forEach((s,i)=>{
     const play = ()=>{
       audio.play().then(()=>{ setPlaying(true); tick(); startLoop(); }).catch(()=>{ setPlaying(false); statusEl.textContent = '♪ нажми «Продолжить»'; });
     };
+    const PREP_MS = 30000;
+    const stopPrep = ()=>{
+      if(prepId){ clearInterval(prepId); prepId = 0; }
+      prepActive = false;
+      if(prepEl) prepEl.hidden = true;
+      if(ly) ly.hidden = false;
+      if(introEl) introEl.hidden = false;
+    };
+    const showPrep = ()=>{
+      if(!prepActive) return;
+      const left = Math.max(0, Math.ceil((prepEnd - Date.now())/1000));
+      if(prepTimeEl) prepTimeEl.textContent = left;
+      if(left <= 0) startSong();
+    };
+    const startSong = ()=>{
+      if(!prepActive || !current) return;
+      stopPrep();
+      showIdx(-1, false);
+      play();
+    };
     btn.onclick = ()=>{
       if(spinning) return;
+      stopPrep();
       spinning = true;
       const song = nextSong();
       const a = s.songs.indexOf(song)*seg + seg/2;
@@ -3091,6 +3126,12 @@ CEREMONY.forEach((s,i)=>{
             <div class="karaoke-top"><span class="karaoke-eq"><span></span><span></span><span></span><span></span></span><span class="karaoke-artist">${song.artist || 'караоке'}</span></div>
             <div class="karaoke-song-title">${song.title}</div>
             <div class="karaoke-rule"></div>
+            <div class="karaoke-prep">
+              <div class="karaoke-prep-cap">поют</div>
+              <div class="karaoke-prep-names">${chosen.map((w,i)=>`<span class="karaoke-prep-name kw-${i}">${w}</span>`).join('')}</div>
+              <button class="btn-gold small karaoke-start-btn" type="button">Готовы — поём! 🎤</button>
+              <div class="karaoke-prep-time">старт через <b>30</b> с</div>
+            </div>
             <div class="karaoke-next"><span class="karaoke-next-lbl">дальше</span><span class="karaoke-next-who"></span><span class="karaoke-next-t"></span></div>
             <div class="karaoke-lyrics"><p class="karaoke-intro">♪ вступление…</p>${lyricHTML}</div>
           </div>`;
@@ -3112,11 +3153,22 @@ CEREMONY.forEach((s,i)=>{
         curIdx = -2;
         if(ly) ly.scrollTop = 0;
         showIdx(-1, false);
+        if(introEl) introEl.hidden = true;
+        if(ly) ly.hidden = true;
         el.querySelectorAll('.pose-ripple').forEach(r=>{ r.classList.remove('go'); void r.offsetWidth; r.classList.add('go'); });
         controls.hidden = false;
         audio.src = song.audio;
         audio.currentTime = 0;
-        play();
+        setPlaying(false);
+        statusEl.textContent = '♪ подготовка…';
+        prepEl = screenEl.querySelector('.karaoke-prep');
+        prepTimeEl = screenEl.querySelector('.karaoke-prep-time b');
+        prepActive = true;
+        prepEnd = Date.now() + PREP_MS;
+        showPrep();
+        prepId = setInterval(showPrep, 200);
+        const startBtn = screenEl.querySelector('.karaoke-start-btn');
+        if(startBtn) startBtn.onclick = startSong;
         chosen.forEach(w=>counts[w]=(counts[w]||0)+1);
         namesEl.innerHTML = chosen.map((w,i)=>`<span class="pose-name kw-${i}" style="--i:${i}">${w}</span>`).join('');
         paint(chosen);
@@ -3134,14 +3186,17 @@ CEREMONY.forEach((s,i)=>{
     };
     musicBtn.onclick = ()=>{
       if(!current) return;
+      if(prepActive){ startSong(); return; }
       if(audio.paused) play();
       else { audio.pause(); setPlaying(false); }
     };
     audio.onended = ()=>{ tick(); setPlaying(false); };
-    el._karaokePause = ()=>{ audio.pause(); setPlaying(false); };
+    el._karaokePause = ()=>{ audio.pause(); setPlaying(false); if(prepActive){ stopPrep(); statusEl.textContent = '♪ на паузе'; } };
     el.querySelector('.reset-link').onclick = ()=>{
       for(const k in counts) delete counts[k];
       celebrated = false; current = null;
+      if(prepId){ clearInterval(prepId); prepId = 0; }
+      prepActive = false; prepEl = null; prepTimeEl = null;
       if(rafId){ cancelAnimationFrame(rafId); rafId = 0; }
       audio.pause(); audio.removeAttribute('src'); audio.load();
       ly = null; introEl = null; nextEl = null; lineEls = []; lineT = []; lineRole = []; lineWho = []; curIdx = -2;
