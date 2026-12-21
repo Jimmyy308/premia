@@ -689,17 +689,25 @@ button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;posi
 }
 .karaoke-lyrics::-webkit-scrollbar{width:6px}
 .karaoke-lyrics::-webkit-scrollbar-thumb{background:rgba(212,175,55,.45);border-radius:99px}
-.karaoke-line{margin:0 0 2px;opacity:0;animation:karaokeLine .5s ease forwards;animation-delay:var(--d,0ms)}
+.karaoke-intro{margin:0 0 4px;font-family:var(--serif);font-style:italic;font-size:.85em;color:rgba(246,226,122,.65);letter-spacing:.06em}
+.karaoke-intro[hidden]{display:none}
+.karaoke-line{margin:0 0 2px;color:#f4e9d2;opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease,color .35s ease,text-shadow .35s ease}
+.karaoke-line.past{opacity:.3;transform:none}
+.karaoke-line.cur{opacity:1;transform:none;color:var(--gold-light);text-shadow:0 0 16px rgba(246,226,122,.45)}
 .karaoke-gap{height:.7em;margin:0}
-@keyframes karaokeLine{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .karaoke-controls{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
 .karaoke-controls[hidden]{display:none}
+.karaoke-vol-wrap{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-style:italic;color:rgba(233,220,190,.78)}
+.karaoke-vol{width:110px;accent-color:var(--gold-light);cursor:pointer}
+.karaoke-vol:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
+.karaoke-vol-val{min-width:36px;text-align:right;font-variant-numeric:tabular-nums}
 .karaoke-status{font-size:14px;font-style:italic;color:rgba(233,220,190,.78);min-width:96px}
 .slide.compact .karaoke-screen{min-height:170px;padding:12px 14px 10px}
 .slide.compact .karaoke-lyrics{max-height:min(30vh,190px)}
 @media (prefers-reduced-motion: reduce){
   .karaoke-wheel{transition:none}
-  .karaoke-song,.karaoke-line{animation:none;opacity:1}
+  .karaoke-song{animation:none}
+  .karaoke-line{transition:none}
   .karaoke-eq span,.karaoke-idle-ico{animation:none}
 }
 
@@ -1594,6 +1602,7 @@ const CEREMONY = [
     text:'Рулетка выбирает песню — а жребий решает, кто поёт. От одного до восьми. Микрофон не спрашивает, умеешь ли ты.',
     songs:[
       { title:'Глаза не врут', artist:'Кореш', n:1, audio:'media/karaoke-glaza-ne-vrut.mp3',
+        times:[15.62,19.86,23.96,27.92,31.78,33.64,35.98,37.72,39.78,43.96,null,47.92,49.46,51.48,55.68,59.76,null,70.9,71.86,75.88,79.92,84,87.82,89.6,92.04,93.76,95.82,99.92],
         lines:[
           'Сколько бы не было слов, я знаю, что глаза не врут (Не врут)', 'Сколько бы не было слов, такую как ты уже не найду (Нет)',
           'Запертый в комнате, я так ищу, чем мне вдохнуть полную грудь', 'Запертый в комнате, я так хочу написать тебе, но я боюсь (Ха)', 'Надо подумать немного (Воу)',
@@ -1606,6 +1615,7 @@ const CEREMONY = [
           'Сука, снова твой голос (Бля)', 'Я бы хотел всё вернуть назад (Но), но уже поздно (Ха)', 'Я бы хотел посмотреть в глаза, стоп, ты серьёзно?',
         ] },
       { title:'Кондиции (Слэй Кинг)', artist:'Влад Раговский', n:1, audio:'media/karaoke-kondicii.mp3',
+        times:[0,3.46,5.45,7.44,null,15.1,18.9,26.7,30.92,34.36,38.8,43.38,null,47.1,51.22,53.36,null,54.86,57.04,59.46,61.04,null,62.88,65.88,67.9,71.6,73.56,75.58,77.54,null,79.6,83.54,86.37,89.2],
         lines:[
           'Сиськи, кондиции, сиськи Сидни Суини', 'Сиськи, кондиции, сиськи Сидни Суини', 'Сиськи, кондиции, сиськи Сидни Суини',
           'Сиськи, кондиции, сиськи Сидни Суини (Я slay king)', '', 'Она ходит на тусовки, она платит за себя', 'Она дружит с мужиками, она точно не моя',
@@ -1617,6 +1627,7 @@ const CEREMONY = [
           'Сиськи, кондиции, сиськи Сидни Суини',
         ] },
       { title:'Три белых коня', artist:'Лариса Долина', n:3, audio:'media/karaoke-tri-belyh-konya.mp3',
+        times:[20.6,23.42,25.66,28.66,31.42,null,35.36,38.56,41.4,43.98,null,57.66,61.1,63.4,65.94,68.72,null,72.68,75.94,78,81.38,null,95.2,98.38,100.78,103.34,105.92,null,110.4,113.6,116.18,118.82],
         lines:[
           'Застыли реки, и земля остыла,', 'И чуть нахохлились дома.', 'Это в городе тепло и сыро,', 'Это в городе тепло и сыро,', 'А за городом — зима, зима, зима!',
           '', 'И уносят меня, и уносят меня', 'В звенящую снежную даль', 'Три белых коня, три белых коня —', 'Декабрь, Январь и Февраль.', '',
@@ -1627,6 +1638,7 @@ const CEREMONY = [
           'Декабрь, Январь и Февраль.',
         ] },
       { title:'Девочка с каре', artist:'МУККА', n:1, audio:'media/karaoke-devochka-s-kare.mp3',
+        times:[12.84,16.32,19.6,22.84,null,26.06,29.28,32.5,35.84,38.84,41.34,45.16,47.72,null,51.66,54.84,57.44,61.3,64.52,67.7,70.62,74.1,null,89.5,93.16,96,99.54,102.66,107.6,109.08,113.94,null,115.68,118.86,122.18,125.28,128.42,131.64,134.88,138.06,141.3,144.44,147.5,150.5],
         lines:[
           'А у меня во дворе ходит девочка с каре', 'Она любит мефедрон, она любит мефедрон', 'А у меня во дворе ходит девочка с каре',
           'И я так в неё влюблён, и я так в неё влюблён', '', 'Я глаза уберу с потолка в голове', 'Я касаюсь твоих губ, языка — никогда',
@@ -1644,6 +1656,7 @@ const CEREMONY = [
           'А у меня во дворе ходит девочка с каре', 'И я так в неё влюблён, и я так в неё влюблён',
         ] },
       { title:'Я российский новый пират', artist:'Александр Пистолетов', n:1, audio:'media/karaoke-novyj-pirat.mp3',
+        times:[4.02,7.36,10.86,14.12,17.66,19.4,20.86,22.82,24.56,26.06,27.62,30,34,null,37.46,40.64,45.02,47.9,null,67.2,70.58,74.2,78.22,81.56,85.62,89.42,93.16,null,97.14,100.84,104.04,108.22,null,111.4,115.52,119.12,122.84,126.54,130.26,134,137.84,null,141.34,145.08,148.72,152.36,null,170.22,174.2,177.88,181.76,185.4,189.2,192.82,196.66,null,200.46,203.94,207.86,211.4],
         lines:[
           'Продолженье приключений между яхтовых сражений', 'Началось в день после бури, как я встретил свой фрегат.', 'Пусть узнают гости моря все владычество пирата:',
           'Мы владеем всем морем! Настоящий тот пират.', 'Громы пушек, свист картечи —', 'Начат бой внезапной встречи.', 'Звон металла, пули, сабли —',
@@ -1662,6 +1675,7 @@ const CEREMONY = [
           'А я российский новый пират!',
         ] },
       { title:'По-другому', artist:'Лолита feat. Коста Лакоста', n:2, audio:'media/karaoke-po-drugomu.mp3',
+        times:[16.54,19.32,23.5,27.78,null,34.56,38.64,42.14,46.14,null,49.42,54.8,58.64,62.76,66.7,71.7,75.36,79.6,null,85.06,89.76,94.08,98.1,102.32,106.78,112.14,115.28,null,120.2,123.5,127.52,131.92,136.78,140.78,144.23,148.62,null,169.16,174,177.58,181.72,185.78,190.6,194.5,198.7],
         lines:[
           'Стоп, игра, стоп, планета', 'И не бодрит февраль меня, не греет лето', 'Я тыщу раз клянусь, к тебе я не вернусь',
           'На тыщу первый раз нарушу все запреты (Ааа)', '', 'Я смеюсь, ты танцуешь снова одна (Одна)', 'Меня кружит, целует эта метель',
@@ -1677,6 +1691,7 @@ const CEREMONY = [
           'Не будет по любви, будет по-другому',
         ] },
       { title:'Шарик', artist:'Бутырка', n:1, audio:'media/karaoke-sharik.mp3',
+        times:[14.56,20.16,24.9,28.32,31.9,36.2,39.98,44.38,null,50.08,54.5,58.76,62.48,66.5,71.06,74.08,78.48,null,81.48,86.62,90.56,94.6,98.6,102.6,107.06,109.9,null,116.46,120.58,124.62,128.48,132.84,136.74,140.6,144.5,null,164.11,167.38,172.54,177.34,null,180.62,184.56,188.58,192.46,196.62,200.76,205.42,208.44],
         lines:[
           'Ну что ты, Шарик, лаешь на меня?', 'Что, не узнал? Я понимаю.', 'Старушка-мать, хозяюшка твоя', 'Давным-давно меня уж ожидает.',
           'Ну что ты, Шарик, горло своё рвёшь,', 'Как будто мы здесь жулики попались.', 'Ты был щенком, я в дом тебя принёс,', 'Когда метель с морозом напрягались.', '',
@@ -1691,6 +1706,7 @@ const CEREMONY = [
           'Эх, Шарик, я как и ты был на цепи,', 'Шарик, рубал хозяйские харчи,', 'Шарик, и по ночам я видел сны —', 'Всё как и ты, всё как и ты, всё как и ты.',
         ] },
       { title:'Тебе, моя последняя любовь', artist:'Ирина Круг &amp; Михаил Круг', n:2, audio:'media/karaoke-poslednyaya-lyubov.mp3',
+        times:[2.58,10.6,18.1,25.14,null,32.56,39.7,47.3,55.02,null,61,69.98,76.36,81.08,null,89.34,99.26,103.12,113.88,null,150.14,161.76,165.66,172.9],
         lines:[
           'Тебе, моя последняя любовь,', 'Вложу в конверт чуть пожелтевший снимок:', 'Наивный взгляд, приподнятая бровь,', 'И губ незацелованных изгибы.', '',
           'Храни его на письменном столе,', 'Где ноты неоконченных мелодий.', 'Скажи всегда ревнующей жене:', 'Её причёска вот уж год не в моде.', '',
@@ -1699,6 +1715,7 @@ const CEREMONY = [
           'Храни его на письменном столе,', 'Где ноты неоконченных мелодий.', 'Скажи всегда ревнующей жене:', 'Её причёска вот уж год не в моде.',
         ] },
       { title:'Прогулки по воде', artist:'Наутилус Помпилиус', n:1, audio:'media/karaoke-progulki-po-vode.mp3',
+        times:[48.8,52.26,54.7,57.6,60.52,63.5,66.08,69.16,null,72.1,77.6,83.66,87.94,91.76,null,120.28,124.02,126.78,129.5,132.38,135.36,138.1,140.98,null,166.36,171.5,177.08,182.26,186],
         lines:[
           'С причала рыбачил апостол Андрей,', 'А Спаситель ходил по воде.', 'И Андрей доставал из воды пескарей,', 'А Спаситель — погибших людей.',
           'И Андрей закричал: «Я покину причал,', 'Если ты мне откроешь секрет».', 'А Спаситель ответил: «Спокойно, Андрей,', 'Никакого секрета здесь нет.', '',
@@ -1709,6 +1726,7 @@ const CEREMONY = [
           'Под ним десяток солдат. Повиси-ка на нём.', 'А когда надоест, возвращайся назад,', 'Гулять по воде, гулять по воде,', 'Гулять по воде со мной».',
         ] },
       { title:'Розовое вино', artist:'Элджей &amp; Feduk', n:2, audio:'media/karaoke-rozovoe-vino.mp3',
+        times:[0,1.74,5.4,13.62,20.48,null,25.96,30.7,34.88,39.16,42.74,47.9,51.86,55.86,null,60.58,63.7,67.84,73.54,75.46,81.42,85.46,88.36,null,93.06,95.62,97.7,99.78,null,102.04,104.06,106.5,108.2,null,110.1,114.18,118.36,122.72,127.34,131.88,135.24,139.48,null,143.02,145.86,147.56,149.84,151.96,154.3,156.3,157.86,null,160.86,165.48,176.66,180.98,null,193.66,198.36,202.42,206.1],
         lines:[
           'Я похож на птицу! (На принца?)', 'На принца или на орла! (Эй!)', 'Я беру вторую бутылку розового вина…', '(Sayonara Boy, Feduk One Love)',
           '(One Love, Sayonara Boy)', '', 'Здесь так красиво, я перестаю дышать', 'Звуки на минимум, чтобы не мешать', 'Эти облака — фиолетовая вата',
@@ -1726,6 +1744,7 @@ const CEREMONY = [
           '', 'Здесь так красиво, я перестаю дышать', 'Звуки на минимум, чтобы не мешать', 'Эти облака — фиолетовая вата', 'Магия цветов со льдом в наших стаканах',
         ] },
       { title:'Магнитола', artist:'Мэвл', n:1, audio:'media/karaoke-magnitola.mp3',
+        times:[0,11.32,15.94,18.66,20.66,25.46,31.2,null,38.96,42.96,46.22,49.88,55.12,57.86,61.9,65.88,null,71.08,74.9,78.78,82.48,86.28,94.04,99.7,null,101.72,106.44,109.72,113.46,118.44,122.5,126.28,130.22],
         lines:[
           'Я кучу лет бежал, не замечая то, что должен', 'Бродил как лютый волк, не видя счастья в этот полдень', 'Шестнадцатое марта показало то, что должен',
           'Забрать тебя!', 'Забрать тебя!', 'Аааай, ошибался я, не замечал твоей любви', 'Аааай, потерялся я, и убегаю от тебя, прости', '',
@@ -2002,6 +2021,7 @@ function slideHTML(s){
           </div>
           <div class="karaoke-controls" hidden>
             <button class="btn-gold small karaoke-music-btn" type="button">⏸ Пауза</button>
+            <label class="karaoke-vol-wrap"><span>громкость</span><input type="range" class="karaoke-vol" min="0" max="100" step="1" value="55" aria-label="Громкость"><span class="karaoke-vol-val">55%</span></label>
             <span class="karaoke-status">♪ на паузе</span>
           </div>
         </div>
@@ -2517,6 +2537,8 @@ CEREMONY.forEach((s,i)=>{
     const controls = el.querySelector('.karaoke-controls');
     const musicBtn = el.querySelector('.karaoke-music-btn');
     const statusEl = el.querySelector('.karaoke-status');
+    const volSlider = el.querySelector('.karaoke-vol');
+    const volLabel = el.querySelector('.karaoke-vol-val');
     const namesEl = el.querySelector('.karaoke-names');
     const roster = el.querySelector('.karaoke-roster');
     const btn = el.querySelector('.karaoke-btn');
@@ -2524,7 +2546,99 @@ CEREMONY.forEach((s,i)=>{
     const seg = 360/s.songs.length;
     const counts = {};
     const idleHTML = screenEl.innerHTML;
+    const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     let rot = 0, spinning = false, celebrated = false, current = null;
+
+    const VOL_KEY = 'krasotki-karaoke-vol';
+    let volume = 0.55;
+    try{ const st = localStorage.getItem(VOL_KEY); if(st !== null){ const n = parseFloat(st); if(isFinite(n)) volume = Math.min(1, Math.max(0, n)); } }catch(e){}
+    const applyVol = ()=>{
+      audio.volume = volume;
+      const pct = Math.round(volume*100);
+      if(volSlider) volSlider.value = pct;
+      if(volLabel) volLabel.textContent = pct + '%';
+    };
+    applyVol();
+    if(volSlider) volSlider.oninput = ()=>{
+      const n = parseFloat(volSlider.value);
+      volume = Math.min(1, Math.max(0, (isFinite(n) ? n : 55)/100));
+      applyVol();
+      try{ localStorage.setItem(VOL_KEY, String(volume)); }catch(e){}
+    };
+
+    let ly = null, introEl = null, lineEls = [], lineT = [], curIdx = -2, rafId = 0;
+    const buildTimes = (song)=>{
+      const lines = song.lines || [];
+      const n = lines.length;
+      const out = new Array(n).fill(null);
+      if(Array.isArray(song.times) && song.times.length === n){
+        for(let i=0;i<n;i++){
+          if(!lines[i]) continue;
+          const t = song.times[i];
+          if(typeof t === 'number' && isFinite(t)) out[i] = Math.max(0, t);
+        }
+      }
+      if(out.every(v=>v===null)){
+        const dur = (isFinite(audio.duration) && audio.duration > 0) ? audio.duration : (song.dur || 180);
+        const w = lines.map(l=> l ? Math.max(3, l.length) : 0);
+        const total = w.reduce((a,b)=>a+b,0) || 1;
+        let acc = 0;
+        for(let i=0;i<n;i++){ if(!lines[i]) continue; out[i] = +(dur*0.06 + dur*0.86*(acc/total)).toFixed(2); acc += w[i]; }
+      } else {
+        const anchors = [];
+        for(let i=0;i<n;i++) if(out[i] !== null) anchors.push(i);
+        for(let mi=0;mi<n;mi++){
+          if(!lines[mi] || out[mi] !== null) continue;
+          let prev = -1, next = -1;
+          for(const a of anchors){ if(a < mi) prev = a; else { next = a; break; } }
+          if(prev >= 0 && next >= 0) out[mi] = +(out[prev] + (out[next]-out[prev])*(mi-prev)/(next-prev)).toFixed(2);
+          else if(prev >= 0) out[mi] = +(out[prev] + 2.5*(mi-prev)).toFixed(2);
+          else out[mi] = +Math.max(0, out[next] - 2.5*(next-mi)).toFixed(2);
+        }
+      }
+      let last = 0;
+      for(let i=0;i<n;i++){ if(out[i] === null) continue; if(out[i] < last) out[i] = last; last = out[i]; }
+      return out;
+    };
+    const scrollToLine = (i)=>{
+      if(!ly) return;
+      if(i < 0){ ly.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); return; }
+      const le = lineEls[i]; if(!le) return;
+      const r = le.getBoundingClientRect(), cr = ly.getBoundingClientRect();
+      const top = ly.scrollTop + (r.top - cr.top) - Math.min(ly.clientHeight*0.3, 110);
+      ly.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? 'auto' : 'smooth' });
+    };
+    const showIdx = (ci, scroll)=>{
+      curIdx = ci;
+      for(let i=0;i<lineEls.length;i++){
+        const le = lineEls[i]; if(!le) continue;
+        le.classList.toggle('cur', i === ci);
+        le.classList.toggle('past', i < ci && lineT[i] !== null);
+      }
+      if(introEl) introEl.hidden = ci >= 0;
+      if(scroll) scrollToLine(ci);
+    };
+    const tick = ()=>{
+      if(!ly || !current) return;
+      const t = audio.currentTime || 0;
+      let ci = -1;
+      for(let i=0;i<lineT.length;i++){
+        const ti = lineT[i];
+        if(ti === null) continue;
+        if(ti <= t + 0.35) ci = i; else break;
+      }
+      if(ci !== curIdx) showIdx(ci, true);
+    };
+    const loop = ()=>{
+      rafId = 0;
+      if(!current || audio.paused) return;
+      tick();
+      rafId = requestAnimationFrame(loop);
+    };
+    const startLoop = ()=>{ if(!rafId) rafId = requestAnimationFrame(loop); };
+    audio.addEventListener('timeupdate', tick);
+    audio.addEventListener('seeked', tick);
+
     roster.innerHTML = s.who.map(w=>`<span class="pose-chip" data-w="${w}">${w}<sup class="pose-x"></sup></span>`).join('');
     const paint = (on)=>{
       roster.querySelectorAll('.pose-chip').forEach(c=>{
@@ -2545,7 +2659,7 @@ CEREMONY.forEach((s,i)=>{
       if(eq) eq.classList.toggle('on', on);
     };
     const play = ()=>{
-      audio.play().then(()=>setPlaying(true)).catch(()=>{ setPlaying(false); statusEl.textContent = '♪ нажми «Продолжить»'; });
+      audio.play().then(()=>{ setPlaying(true); tick(); startLoop(); }).catch(()=>{ setPlaying(false); statusEl.textContent = '♪ нажми «Продолжить»'; });
     };
     btn.onclick = ()=>{
       if(spinning) return;
@@ -2569,8 +2683,20 @@ CEREMONY.forEach((s,i)=>{
             <div class="karaoke-top"><span class="karaoke-eq"><span></span><span></span><span></span><span></span></span><span class="karaoke-artist">${song.artist || 'караоке'}</span></div>
             <div class="karaoke-song-title">${song.title}</div>
             <div class="karaoke-rule"></div>
-            <div class="karaoke-lyrics">${(song.lines || []).map((l,i)=> l ? `<p class="karaoke-line" style="--d:${Math.min(i*55,700)}ms">${l}</p>` : '<p class="karaoke-gap"></p>').join('')}</div>
+            <div class="karaoke-lyrics"><p class="karaoke-intro">♪ вступление…</p>${(song.lines || []).map((l,i)=> l ? `<p class="karaoke-line" data-i="${i}">${l}</p>` : '<p class="karaoke-gap"></p>').join('')}</div>
           </div>`;
+        ly = screenEl.querySelector('.karaoke-lyrics');
+        introEl = screenEl.querySelector('.karaoke-intro');
+        lineEls = []; lineT = [];
+        const lines = song.lines || [];
+        const times = buildTimes(song);
+        for(let i=0;i<lines.length;i++){
+          lineEls.push(lines[i] ? ly.querySelector(`.karaoke-line[data-i="${i}"]`) : null);
+          lineT.push(lines[i] ? times[i] : null);
+        }
+        curIdx = -2;
+        if(ly) ly.scrollTop = 0;
+        showIdx(-1, false);
         el.querySelectorAll('.pose-ripple').forEach(r=>{ r.classList.remove('go'); void r.offsetWidth; r.classList.add('go'); });
         controls.hidden = false;
         audio.src = song.audio;
@@ -2597,12 +2723,14 @@ CEREMONY.forEach((s,i)=>{
       if(audio.paused) play();
       else { audio.pause(); setPlaying(false); }
     };
-    audio.onended = ()=>setPlaying(false);
+    audio.onended = ()=>{ tick(); setPlaying(false); };
     el._karaokePause = ()=>{ audio.pause(); setPlaying(false); };
     el.querySelector('.reset-link').onclick = ()=>{
       for(const k in counts) delete counts[k];
       celebrated = false; current = null;
+      if(rafId){ cancelAnimationFrame(rafId); rafId = 0; }
       audio.pause(); audio.removeAttribute('src'); audio.load();
+      ly = null; introEl = null; lineEls = []; lineT = []; curIdx = -2;
       namesEl.innerHTML = '';
       screenEl.innerHTML = idleHTML;
       controls.hidden = true;
