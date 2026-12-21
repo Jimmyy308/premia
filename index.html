@@ -3872,29 +3872,43 @@ CEREMONY.forEach((s,i)=>{
     const roster = el.querySelector('.karaoke-roster');
     const btn = el.querySelector('.karaoke-btn');
     const remindEl = el.querySelector('.k-remind');
+    let avoidSolo = null;
     const nextSong = (()=>{
-      let deck = [], lastSolo = false, lastSong = null;
+      let deck = [], lastSong = null;
+      const shuf = (arr)=>{
+        for(let i=arr.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); const t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
+        return arr;
+      };
       const refill = ()=>{
-        deck = s.songs.slice();
-        for(let i=deck.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); const t = deck[i]; deck[i] = deck[j]; deck[j] = t; }
-        if(lastSong && deck.length > 1 && deck[0] === lastSong){ const j = 1 + Math.floor(Math.random()*(deck.length-1)); const t = deck[0]; deck[0] = deck[j]; deck[j] = t; }
+        const sp = shuf(s.songs.filter(x=>!!x.solo));
+        const rg = shuf(s.songs.filter(x=>!x.solo));
+        deck = [];
+        if(sp.length){
+          const base = Math.floor(rg.length / sp.length);
+          const gaps = new Array(sp.length).fill(base);
+          const order = shuf(sp.map((_,i)=>i));
+          let extra = rg.length - base*sp.length;
+          for(let i=0;i<extra;i++) gaps[order[i]]++;
+          let p = 0;
+          for(let i=0;i<sp.length;i++){
+            const part = shuf(rg.slice(p, p + gaps[i])); p += gaps[i];
+            deck.push.apply(deck, part);
+            deck.push(sp[i]);
+          }
+          if(p < rg.length) deck.unshift.apply(deck, rg.slice(p));
+        } else {
+          deck = rg;
+        }
+        if(lastSong && deck.length > 1 && deck[0] === lastSong){
+          const j = 1 + Math.floor(Math.random()*(deck.length-1));
+          const t = deck[0]; deck[0] = deck[j]; deck[j] = t;
+        }
       };
       return ()=>{
         if(!deck.length) refill();
-        let idx = -1;
-        if(lastSolo){
-          const ms = [];
-          for(let i=0;i<deck.length;i++) if((deck[i].n||1) > 1) ms.push(i);
-          if(ms.length) idx = ms[Math.floor(Math.random()*ms.length)];
-        }
-        if(idx < 0) idx = Math.floor(Math.random()*deck.length);
-        if(idx >= 0 && deck[idx].solo && recent[0] && recent[0].indexOf(deck[idx].solo) >= 0){
-          const alt = deck.findIndex(x=>!(x.solo && recent[0] && recent[0].indexOf(x.solo) >= 0));
-          if(alt >= 0) idx = alt;
-        }
-        const sg = deck.splice(idx,1)[0];
-        lastSolo = !!sg.solo || (sg.n||1) <= 1;
+        const sg = deck.shift();
         lastSong = sg;
+        avoidSolo = (deck[0] && deck[0].solo) ? deck[0].solo : null;
         return sg;
       };
     })();
@@ -4029,11 +4043,11 @@ CEREMONY.forEach((s,i)=>{
       });
     };
     const recent = [];
-    const pick = (k)=>{
+    const pick = (k, avoid)=>{
       const last1 = recent[0] || [];
       const last2 = recent[1] || [];
       const tier = (w)=> last1.indexOf(w) >= 0 ? 2 : (last2.indexOf(w) >= 0 ? 1 : 0);
-      const sh = s.who.slice();
+      const sh = s.who.filter(w=> w !== avoid);
       for(let i=sh.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); const t = sh[i]; sh[i] = sh[j]; sh[j] = t; }
       sh.sort((a,b)=> (tier(a)-tier(b)) || ((counts[a]||0)-(counts[b]||0)));
       return sh.slice(0,k);
@@ -4347,7 +4361,7 @@ CEREMONY.forEach((s,i)=>{
         const forced = (song.solo && s.who.indexOf(song.solo) >= 0) ? [song.solo] : null;
         const base = Math.max(1, Math.min(8, song.n || 1));
         const k = forced ? 1 : (base > 1 ? base + Math.floor(Math.random() * Math.max(1, 5 - base)) : 1);
-        const chosen = forced || pick(k);
+        const chosen = forced || pick(k, avoidSolo);
         recent.unshift(chosen.slice());
         if(recent.length > 2) recent.pop();
         const lines = song.lines || [];
