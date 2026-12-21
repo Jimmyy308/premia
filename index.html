@@ -759,6 +759,133 @@ button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;posi
   .karaoke-eq span,.karaoke-idle-ico{animation:none}
 }
 
+/* ---- фоны песен караоке ---- */
+.slide[data-type="karaoke"] > :not(.karaoke-bg){position:relative;z-index:2}
+.karaoke-bg{
+  position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  opacity:0;transition:opacity .8s ease;
+  background:
+    radial-gradient(62% 52% at 16% 10%, var(--kb-c1, rgba(255,92,138,.3)), transparent 70%),
+    radial-gradient(56% 56% at 86% 18%, var(--kb-c2, rgba(140,80,200,.25)), transparent 72%),
+    radial-gradient(72% 62% at 50% 108%, var(--kb-c3, rgba(120,50,110,.35)), transparent 70%),
+    linear-gradient(170deg, var(--kb-s1, #160a16), var(--kb-s2, #241026) 55%, var(--kb-s3, #0c0610));
+}
+.karaoke-bg.on{opacity:1}
+.kb-blob{position:absolute;border-radius:50%;filter:blur(46px);opacity:.55;mix-blend-mode:screen;pointer-events:none}
+.kb-b1{width:48vmax;height:48vmax;left:-16vmax;top:-18vmax;background:radial-gradient(circle, var(--kb-c1, transparent), transparent 66%);animation:kbDrift1 15s ease-in-out infinite alternate}
+.kb-b2{width:42vmax;height:42vmax;right:-14vmax;top:6%;background:radial-gradient(circle, var(--kb-c2, transparent), transparent 66%);animation:kbDrift2 18s ease-in-out infinite alternate}
+.kb-b3{width:54vmax;height:54vmax;left:24%;bottom:-28vmax;background:radial-gradient(circle, var(--kb-c3, transparent), transparent 66%);animation:kbDrift3 21s ease-in-out infinite alternate}
+@keyframes kbDrift1{from{transform:translate(0,0) scale(1)}to{transform:translate(9vw,6vh) scale(1.16)}}
+@keyframes kbDrift2{from{transform:translate(0,0) scale(1.08)}to{transform:translate(-8vw,7vh) scale(.94)}}
+@keyframes kbDrift3{from{transform:translate(0,0) scale(.96)}to{transform:translate(6vw,-7vh) scale(1.14)}}
+.kb-fx{position:absolute;inset:0;pointer-events:none}
+.kb-deco{position:absolute;inset:0;pointer-events:none}
+.kb-dec{
+  position:absolute;bottom:-14%;display:block;line-height:1;opacity:0;
+  filter:drop-shadow(0 6px 14px rgba(0,0,0,.45));
+  animation:kbUp linear infinite;will-change:transform,opacity;
+}
+.slide.kb-down .kb-dec{top:-14%;bottom:auto;animation-name:kbDown}
+@keyframes kbUp{
+  0%{transform:translateY(0) rotate(-10deg) scale(.85);opacity:0}
+  10%{opacity:.9}
+  78%{opacity:.75}
+  100%{transform:translateY(-126vh) rotate(12deg) scale(1.08);opacity:0}
+}
+@keyframes kbDown{
+  0%{transform:translateY(0) rotate(0) scale(.9);opacity:0}
+  10%{opacity:.9}
+  80%{opacity:.7}
+  100%{transform:translateY(126vh) rotate(14deg) scale(1);opacity:0}
+}
+.slide.k-th-dynasty .kb-fx{
+  background:repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 2px, transparent 2px 6px);
+  animation:kbScan 7s linear infinite;
+}
+.slide.k-th-dynasty .kb-fx::before{
+  content:'';position:absolute;left:0;right:0;top:-26vh;height:24vh;
+  background:linear-gradient(180deg, transparent, rgba(190,110,255,.18) 45%, rgba(246,226,122,.14) 55%, transparent);
+  animation:kbSweep 7s linear infinite;
+}
+@keyframes kbScan{to{transform:translateY(18px)}}
+@keyframes kbSweep{to{transform:translateY(152vh)}}
+.slide.k-th-stage .kb-fx{
+  background:repeating-conic-gradient(from 0deg at 50% 40%, rgba(246,226,122,.10) 0 7deg, transparent 7deg 20deg);
+  -webkit-mask-image:radial-gradient(62% 78% at 50% 40%, #000 12%, transparent 80%);
+  mask-image:radial-gradient(62% 78% at 50% 40%, #000 12%, transparent 80%);
+  animation:spin 46s linear infinite;
+}
+.slide.k-th-race .kb-fx{
+  background:repeating-linear-gradient(90deg, transparent 0 120px, rgba(120,225,255,.16) 120px 123px, transparent 123px 280px);
+  animation:kbSpeed 4s linear infinite;
+}
+@keyframes kbSpeed{to{transform:translateX(-280px)}}
+.slide.k-th-news .kb-fx{
+  background:repeating-linear-gradient(115deg, rgba(255,60,70,.12) 0 22px, transparent 22px 64px);
+  animation:kbTicker 6s linear infinite;
+}
+@keyframes kbTicker{to{transform:translateX(-141px)}}
+.slide.k-th-waves .kb-fx,.slide.k-th-pirate .kb-fx{
+  background:repeating-linear-gradient(180deg, transparent 0 56px, rgba(120,215,255,.10) 56px 58px);
+  animation:kbBob 5s ease-in-out infinite alternate;
+}
+@keyframes kbBob{to{transform:translateY(12px)}}
+.slide.k-th-fog .kb-fx{
+  background:
+    radial-gradient(44% 30% at 26% 64%, rgba(215,220,226,.13), transparent 70%),
+    radial-gradient(48% 32% at 74% 38%, rgba(195,205,215,.11), transparent 70%);
+  animation:kbDrift2 15s ease-in-out infinite alternate;
+}
+.slide.k-th-steel .kb-fx{
+  background:radial-gradient(62% 36% at 50% 108%, rgba(255,125,35,.26), transparent 70%),radial-gradient(40% 28% at 12% 100%, rgba(230,60,50,.2), transparent 70%);
+  animation:kbPulse 4.2s ease-in-out infinite alternate;
+}
+@keyframes kbPulse{from{opacity:.55}to{opacity:1}}
+.slide.k-th-city .kb-fx{
+  background:
+    radial-gradient(circle at 12% 82%, rgba(255,210,120,.35) 0 2px, transparent 3px),
+    radial-gradient(circle at 22% 74%, rgba(255,210,120,.25) 0 2px, transparent 3px),
+    radial-gradient(circle at 78% 80%, rgba(140,190,255,.32) 0 2px, transparent 3px),
+    radial-gradient(circle at 88% 70%, rgba(255,140,180,.28) 0 2px, transparent 3px);
+  background-size:120px 90px,150px 110px,130px 100px,170px 120px;
+  animation:kbBob 6s ease-in-out infinite alternate;
+}
+/* палитры песен */
+.slide.k-th-love{--kb-s1:#240916;--kb-s2:#3a0f24;--kb-s3:#14060d;--kb-c1:rgba(255,92,138,.45);--kb-c2:rgba(255,140,170,.32);--kb-c3:rgba(190,40,100,.42)}
+.slide.k-th-swag{--kb-s1:#07131f;--kb-s2:#0c2740;--kb-s3:#050c16;--kb-c1:rgba(120,220,255,.36);--kb-c2:rgba(246,226,122,.22);--kb-c3:rgba(60,140,220,.34)}
+.slide.k-th-winter{--kb-s1:#0a1a33;--kb-s2:#123259;--kb-s3:#071224;--kb-c1:rgba(180,225,255,.4);--kb-c2:rgba(255,255,255,.22);--kb-c3:rgba(90,160,255,.32)}
+.slide.k-th-cute{--kb-s1:#2b0f1f;--kb-s2:#3d1428;--kb-s3:#1a0812;--kb-c1:rgba(255,150,190,.42);--kb-c2:rgba(255,205,225,.28);--kb-c3:rgba(255,110,160,.32)}
+.slide.k-th-pirate{--kb-s1:#04121c;--kb-s2:#082838;--kb-s3:#020a12;--kb-c1:rgba(60,200,190,.34);--kb-c2:rgba(255,200,90,.18);--kb-c3:rgba(20,110,150,.4)}
+.slide.k-th-pop{--kb-s1:#1c0a2e;--kb-s2:#32115a;--kb-s3:#0d0518;--kb-c1:rgba(220,90,255,.4);--kb-c2:rgba(255,92,138,.3);--kb-c3:rgba(120,60,255,.4)}
+.slide.k-th-yard{--kb-s1:#20140a;--kb-s2:#36220f;--kb-s3:#120b05;--kb-c1:rgba(255,180,80,.32);--kb-c2:rgba(255,120,60,.2);--kb-c3:rgba(150,90,30,.4)}
+.slide.k-th-roses{--kb-s1:#26060c;--kb-s2:#45101a;--kb-s3:#150407;--kb-c1:rgba(255,60,80,.42);--kb-c2:rgba(255,150,120,.22);--kb-c3:rgba(170,20,40,.44)}
+.slide.k-th-waves{--kb-s1:#041426;--kb-s2:#0a2c4a;--kb-s3:#03101e;--kb-c1:rgba(80,200,255,.36);--kb-c2:rgba(120,255,220,.2);--kb-c3:rgba(30,110,200,.42)}
+.slide.k-th-wine{--kb-s1:#26101c;--kb-s2:#472034;--kb-s3:#150810;--kb-c1:rgba(255,150,150,.36);--kb-c2:rgba(255,190,120,.26);--kb-c3:rgba(220,90,120,.36)}
+.slide.k-th-retro{--kb-s1:#150a33;--kb-s2:#2a1360;--kb-s3:#0b0520;--kb-c1:rgba(255,90,210,.36);--kb-c2:rgba(120,120,255,.32);--kb-c3:rgba(255,170,90,.22)}
+.slide.k-th-summer{--kb-s1:#06222c;--kb-s2:#0d4450;--kb-s3:#04151c;--kb-c1:rgba(255,200,90,.34);--kb-c2:rgba(80,230,210,.3);--kb-c3:rgba(255,120,90,.26)}
+.slide.k-th-rain{--kb-s1:#0b1119;--kb-s2:#18222f;--kb-s3:#070b11;--kb-c1:rgba(110,150,200,.28);--kb-c2:rgba(80,100,140,.22);--kb-c3:rgba(50,80,130,.3)}
+.slide.k-th-race{--kb-s1:#0a0a14;--kb-s2:#161029;--kb-s3:#05050c;--kb-c1:rgba(0,230,255,.36);--kb-c2:rgba(255,60,160,.32);--kb-c3:rgba(80,80,255,.3)}
+.slide.k-th-fog{--kb-s1:#16181b;--kb-s2:#262a2e;--kb-s3:#0c0d0f;--kb-c1:rgba(190,200,210,.24);--kb-c2:rgba(150,160,170,.2);--kb-c3:rgba(110,120,130,.26)}
+.slide.k-th-joker{--kb-s1:#251505;--kb-s2:#452908;--kb-s3:#150b02;--kb-c1:rgba(255,210,60,.4);--kb-c2:rgba(255,70,60,.3);--kb-c3:rgba(255,150,30,.32)}
+.slide.k-th-stage{--kb-s1:#171003;--kb-s2:#2e2208;--kb-s3:#0c0701;--kb-c1:rgba(246,226,122,.42);--kb-c2:rgba(255,190,90,.26);--kb-c3:rgba(180,130,30,.34)}
+.slide.k-th-ny{--kb-s1:#071126;--kb-s2:#0e2247;--kb-s3:#04091a;--kb-c1:rgba(255,80,90,.3);--kb-c2:rgba(255,215,100,.32);--kb-c3:rgba(80,160,255,.34)}
+.slide.k-th-steel{--kb-s1:#0a1420;--kb-s2:#16283a;--kb-s3:#050a12;--kb-c1:rgba(255,130,40,.34);--kb-c2:rgba(140,190,240,.26);--kb-c3:rgba(220,50,40,.3)}
+.slide.k-th-deep{--kb-s1:#0d0a2a;--kb-s2:#1c1350;--kb-s3:#070518;--kb-c1:rgba(140,110,255,.38);--kb-c2:rgba(90,230,220,.28);--kb-c3:rgba(220,90,255,.3)}
+.slide.k-th-news{--kb-s1:#1a0c0e;--kb-s2:#2e1518;--kb-s3:#0e0607;--kb-c1:rgba(255,60,70,.36);--kb-c2:rgba(240,240,255,.16);--kb-c3:rgba(60,110,220,.28)}
+.slide.k-th-noir{--kb-s1:#0d0f0e;--kb-s2:#1b211d;--kb-s3:#070908;--kb-c1:rgba(255,50,60,.28);--kb-c2:rgba(60,140,255,.22);--kb-c3:rgba(40,60,50,.4)}
+.slide.k-th-city{--kb-s1:#0a0f22;--kb-s2:#14204a;--kb-s3:#060814;--kb-c1:rgba(255,190,90,.26);--kb-c2:rgba(90,150,255,.3);--kb-c3:rgba(255,110,160,.22)}
+.slide.k-th-guitar{--kb-s1:#221408;--kb-s2:#3c2410;--kb-s3:#130b04;--kb-c1:rgba(255,170,90,.34);--kb-c2:rgba(255,220,160,.22);--kb-c3:rgba(150,80,30,.36)}
+.slide.k-th-chill{--kb-s1:#06201c;--kb-s2:#0c3a30;--kb-s3:#031210;--kb-c1:rgba(150,255,150,.26);--kb-c2:rgba(255,220,120,.26);--kb-c3:rgba(60,200,190,.3)}
+.slide.k-th-dynasty{--kb-s1:#160726;--kb-s2:#2b1048;--kb-s3:#0b0414;--kb-c1:rgba(190,110,255,.4);--kb-c2:rgba(246,226,122,.3);--kb-c3:rgba(120,40,200,.42)}
+.slide.k-th-nature{--kb-s1:#0a1f0e;--kb-s2:#14361a;--kb-s3:#051108;--kb-c1:rgba(130,230,110,.32);--kb-c2:rgba(255,230,120,.26);--kb-c3:rgba(50,160,80,.34)}
+.slide.k-th-hockey{--kb-s1:#0a2244;--kb-s2:#123e78;--kb-s3:#071730;--kb-c1:rgba(140,210,255,.44);--kb-c2:rgba(255,255,255,.26);--kb-c3:rgba(40,120,220,.4)}
+@media (prefers-reduced-motion: reduce){
+  .karaoke-bg{transition:none}
+  .kb-blob,.kb-dec,.kb-fx,.kb-fx::before{animation:none !important}
+  .kb-dec{opacity:.65;bottom:6%}
+  .slide.kb-down .kb-dec{top:6%}
+}
+
 /* ---- треки-сюрпризы ---- */
 .slide.k-hockey{
   background:
@@ -1935,7 +2062,7 @@ const CEREMONY = [
   { type:'karaoke', title:'Караоке красоток',
     text:'Рулетка выбирает песню — а жребий решает, кто поёт. От одного до восьми. Микрофон не спрашивает, умеешь ли ты.',
     songs:[
-      { title:'Глаза не врут', artist:'Кореш', n:1, audio:'media/karaoke-glaza-ne-vrut.mp3',
+      { title:'Глаза не врут', artist:'Кореш', n:1, th:'love', audio:'media/karaoke-glaza-ne-vrut.mp3',
         parts:'AAAAAAAAAA.AAAAA.***********',
         times:[15.62,19.86,23.96,27.92,31.78,33.64,35.98,37.72,39.78,43.96,null,47.92,49.46,51.48,55.68,59.76,null,70.9,71.86,75.88,79.92,84,87.82,89.6,92.04,93.76,95.82,99.92],
         lines:[
@@ -1949,7 +2076,7 @@ const CEREMONY = [
           'Запертый в комнате, я так хочу написать тебе, но я боюсь (Ха)', 'Надо подумать немного (Воу)', 'Боже, выбор жестокий (Ха)', 'Почему мало работал (Ха)',
           'Сука, снова твой голос (Бля)', 'Я бы хотел всё вернуть назад (Но), но уже поздно (Ха)', 'Я бы хотел посмотреть в глаза, стоп, ты серьёзно?',
         ] },
-      { title:'Кондиции (Слэй Кинг)', artist:'Влад Раговский', n:1, audio:'media/karaoke-kondicii.mp3',
+      { title:'Кондиции (Слэй Кинг)', artist:'Влад Раговский', n:1, th:'swag', audio:'media/karaoke-kondicii.mp3',
         parts:'AAAA.AAAAAAA.AAA.AAAA.AAAAAAA.****',
         times:[0,3.46,5.45,7.44,null,15.1,18.9,26.7,30.92,34.36,38.8,43.38,null,47.1,51.22,53.36,null,54.86,57.04,59.46,61.04,null,62.88,65.88,67.9,71.6,73.56,75.58,77.54,null,79.6,83.54,86.37,89.2],
         lines:[
@@ -1962,7 +2089,7 @@ const CEREMONY = [
           'Всё, я погнал, у меня стрим', '', 'Сиськи, кондиции, сиськи Сидни Суини', 'Сиськи, кондиции, сиськи Сидни Суини', 'Сиськи, кондиции, сиськи Сидни Суини',
           'Сиськи, кондиции, сиськи Сидни Суини',
         ] },
-      { title:'Три белых коня', artist:'Лариса Долина', n:3, audio:'media/karaoke-tri-belyh-konya.mp3',
+      { title:'Три белых коня', artist:'Лариса Долина', n:3, th:'winter', audio:'media/karaoke-tri-belyh-konya.mp3',
         parts:'AABBC.****.DDAAB.****.CCDDA.****',
         times:[20.6,23.42,25.66,28.66,31.42,null,35.36,38.56,41.4,43.98,null,57.66,61.1,63.4,65.94,68.72,null,72.68,75.94,78,81.38,null,95.2,98.38,100.78,103.34,105.92,null,110.4,113.6,116.18,118.82],
         lines:[
@@ -1974,7 +2101,7 @@ const CEREMONY = [
           'А за городом смеюсь, смеюсь, смеюсь.', '', 'И уносят меня, и уносят меня', 'В звенящую снежную даль', 'Три белых коня, три белых коня —',
           'Декабрь, Январь и Февраль.',
         ] },
-      { title:'Девочка с каре', artist:'МУККА', n:1, audio:'media/karaoke-devochka-s-kare.mp3',
+      { title:'Девочка с каре', artist:'МУККА', n:1, th:'cute', audio:'media/karaoke-devochka-s-kare.mp3',
         parts:'AAAA.AAAAAAAA.AAAAAAAA.AAAAAAAA.************',
         times:[12.84,16.32,19.6,22.84,null,26.06,29.28,32.5,35.84,38.84,41.34,45.16,47.72,null,51.66,54.84,57.44,61.3,64.52,67.7,70.62,74.1,null,89.5,93.16,96,99.54,102.66,107.6,109.08,113.94,null,115.68,118.86,122.18,125.28,128.42,131.64,134.88,138.06,141.3,144.44,147.5,150.5],
         lines:[
@@ -1993,7 +2120,7 @@ const CEREMONY = [
           'И я так в неё влюблён, и я так в неё влюблён', 'А у меня во дворе ходит девочка с каре', 'Она любит мефедрон, она любит мефедрон',
           'А у меня во дворе ходит девочка с каре', 'И я так в неё влюблён, и я так в неё влюблён',
         ] },
-      { title:'Я российский новый пират', artist:'Александр Пистолетов', n:1, solo:'Вадим', fx:'pirate', audio:'media/karaoke-novyj-pirat.mp3',
+      { title:'Я российский новый пират', artist:'Александр Пистолетов', n:1, solo:'Вадим', fx:'pirate', th:'pirate', audio:'media/karaoke-novyj-pirat.mp3',
         parts:'AAAAAAAAAAAAA.AAAA.AAAAAAAA.AAAA.********.AAAA.AAAAAAAA.****',
         times:[4.02,7.36,10.86,14.12,17.66,19.4,20.86,22.82,24.56,26.06,27.62,30,34,null,37.46,40.64,45.02,47.9,null,67.2,70.58,74.2,78.22,81.56,85.62,89.42,93.16,null,97.14,100.84,104.04,108.22,null,111.4,115.52,119.12,122.84,126.54,130.26,134,137.84,null,141.34,145.08,148.72,152.36,null,170.22,174.2,177.88,181.76,185.4,189.2,192.82,196.66,null,200.46,203.94,207.86,211.4],
         lines:[
@@ -2013,7 +2140,7 @@ const CEREMONY = [
           'Наказанию также никто будет и не рад!', '', 'Не сомалийский и не карибский,', 'А я российский новый пират!', 'И не бразильский, и не индийский,',
           'А я российский новый пират!',
         ] },
-      { title:'По-другому', artist:'Лолита feat. Коста Лакоста', n:2, audio:'media/karaoke-po-drugomu.mp3',
+      { title:'По-другому', artist:'Лолита feat. Коста Лакоста', n:2, th:'pop', audio:'media/karaoke-po-drugomu.mp3',
         parts:'AABB.CCDD.********.AABBCCDD.********.********',
         times:[16.54,19.32,23.5,27.78,null,34.56,38.64,42.14,46.14,null,49.42,54.8,58.64,62.76,66.7,71.7,75.36,79.6,null,85.06,89.76,94.08,98.1,102.32,106.78,112.14,115.28,null,120.2,123.5,127.52,131.92,136.78,140.78,144.23,148.62,null,169.16,174,177.58,181.72,185.78,190.6,194.5,198.7],
         lines:[
@@ -2030,7 +2157,7 @@ const CEREMONY = [
           'Не будет по любви, будет по-другому', 'Так неприятно тебя видеть такой', 'Пьяной и злой стоишь у моего дома', 'Никак не привыкнешь, что теперь я с другой',
           'Не будет по любви, будет по-другому',
         ] },
-      { title:'Шарик', artist:'Бутырка', n:1, audio:'media/karaoke-sharik.mp3',
+      { title:'Шарик', artist:'Бутырка', n:1, th:'yard', audio:'media/karaoke-sharik.mp3',
         parts:'AAAAAAAA.AAAAAAAA.AAAAAAAA.AAAAAAAA.AAAA.********',
         times:[14.56,20.16,24.9,28.32,31.9,36.2,39.98,44.38,null,50.08,54.5,58.76,62.48,66.5,71.06,74.08,78.48,null,81.48,86.62,90.56,94.6,98.6,102.6,107.06,109.9,null,116.46,120.58,124.62,128.48,132.84,136.74,140.6,144.5,null,164.11,167.38,172.54,177.34,null,180.62,184.56,188.58,192.46,196.62,200.76,205.42,208.44],
         lines:[
@@ -2046,7 +2173,7 @@ const CEREMONY = [
           'Эх, Шарик, я как и ты был на цепи,', 'Шарик, рубал хозяйские харчи,', 'Шарик, и по ночам я видел сны —', 'Всё как и ты, всё как и ты.',
           'Эх, Шарик, я как и ты был на цепи,', 'Шарик, рубал хозяйские харчи,', 'Шарик, и по ночам я видел сны —', 'Всё как и ты, всё как и ты, всё как и ты.',
         ] },
-      { title:'Тебе, моя последняя любовь', artist:'Ирина Круг &amp; Михаил Круг', n:2, audio:'media/karaoke-poslednyaya-lyubov.mp3',
+      { title:'Тебе, моя последняя любовь', artist:'Ирина Круг &amp; Михаил Круг', n:2, th:'roses', audio:'media/karaoke-poslednyaya-lyubov.mp3',
         parts:'ABCD.CDAB.ABCD.****.****',
         times:[2.58,10.6,18.1,25.14,null,32.56,39.7,47.3,55.02,null,61,69.98,76.36,81.08,null,89.34,99.26,103.12,113.88,null,150.14,161.76,165.66,172.9],
         lines:[
@@ -2056,7 +2183,7 @@ const CEREMONY = [
           'Храни его на письменном столе,', 'Где ноты неоконченных мелодий.', 'Скажи всегда ревнующей жене:', 'Её причёска вот уж год не в моде.', '',
           'Храни его на письменном столе,', 'Где ноты неоконченных мелодий.', 'Скажи всегда ревнующей жене:', 'Её причёска вот уж год не в моде.',
         ] },
-      { title:'Прогулки по воде', artist:'Наутилус Помпилиус', n:1, audio:'media/karaoke-progulki-po-vode.mp3',
+      { title:'Прогулки по воде', artist:'Наутилус Помпилиус', n:1, th:'waves', audio:'media/karaoke-progulki-po-vode.mp3',
         parts:'AAAAAAAA.AAAAA.AAAAAAAA.*****',
         times:[48.8,52.26,54.7,57.6,60.52,63.5,66.08,69.16,null,72.1,77.6,83.66,87.94,91.76,null,120.28,124.02,126.78,129.5,132.38,135.36,138.1,140.98,null,166.36,171.5,177.08,182.26,186],
         lines:[
@@ -2068,7 +2195,7 @@ const CEREMONY = [
           '«Ты и верно дурак!» И Андрей в слезах', 'Побрёл с пескарями домой.', '', 'Видишь там, на горе, возвышается крест?',
           'Под ним десяток солдат. Повиси-ка на нём.', 'А когда надоест, возвращайся назад,', 'Гулять по воде, гулять по воде,', 'Гулять по воде со мной».',
         ] },
-      { title:'Розовое вино', artist:'Элджей &amp; Feduk', n:2, audio:'media/karaoke-rozovoe-vino.mp3',
+      { title:'Розовое вино', artist:'Элджей &amp; Feduk', n:2, th:'wine', audio:'media/karaoke-rozovoe-vino.mp3',
         parts:'ABCDD.********.AABBCCDD.****.BBCC.********.DDAABBCC.****.****',
         times:[0,1.74,5.4,13.62,20.48,null,25.96,30.7,34.88,39.16,42.74,47.9,51.86,55.86,null,60.58,63.7,67.84,73.54,75.46,81.42,85.46,88.36,null,93.06,95.62,97.7,99.78,null,102.04,104.06,106.5,108.2,null,110.1,114.18,118.36,122.72,127.34,131.88,135.24,139.48,null,143.02,145.86,147.56,149.84,151.96,154.3,156.3,157.86,null,160.86,165.48,176.66,180.98,null,193.66,198.36,202.42,206.1],
         lines:[
@@ -2087,7 +2214,7 @@ const CEREMONY = [
           'Здесь так красиво, я перестаю дышать', 'И звуки на минимум, чтобы не мешать', 'Здесь так красиво, я перестаю дышать', 'И звуки на минимум, чтобы не мешать',
           '', 'Здесь так красиво, я перестаю дышать', 'Звуки на минимум, чтобы не мешать', 'Эти облака — фиолетовая вата', 'Магия цветов со льдом в наших стаканах',
         ] },
-      { title:'Магнитола', artist:'Мэвл', n:1, audio:'media/karaoke-magnitola.mp3',
+      { title:'Магнитола', artist:'Мэвл', n:1, th:'retro', audio:'media/karaoke-magnitola.mp3',
         parts:'AAAAAAA.AAAAAAAA.AAAAAAA.********',
         times:[0,11.32,15.94,18.66,20.66,25.46,31.2,null,38.96,42.96,46.22,49.88,55.12,57.86,61.9,65.88,null,71.08,74.9,78.78,82.48,86.28,94.04,99.7,null,101.72,106.44,109.72,113.46,118.44,122.5,126.28,130.22],
         lines:[
@@ -2100,7 +2227,7 @@ const CEREMONY = [
           'Я помню наши сиги в ментоле', 'Что скуривали ночи напролёт', 'Любили это время без забот', 'Теперь я просто трек в магнитоле', 'Я помню наши сиги в ментоле',
           'Что скуривали ночи напролёт', 'Любили это время без забот',
         ] },
-      { title:'Анапа', artist:'Lida &amp; DK', n:2, audio:'media/karaoke-lida-dk.mp3',
+      { title:'Анапа', artist:'Lida &amp; DK', n:2, th:'summer', audio:'media/karaoke-lida-dk.mp3',
         parts:'**********.BBBBBBBBBBBBBB.AAAAAAA.****.**********.AAAAAAAAAAAAA.BBBBBBBB.**********.**********',
         times:[22.98,26.4,28.4,32.3,34.7,35.9,37.4,40.3,41.7,43.1,null,45.96,49.2,52.54,53.46,55.48,56.76,57.96,59.62,60.78,62.4,63.86,65.58,66.42,68.36,null,69.14,70.9,72.32,74.4,75.32,76.62,78.04,null,80.3,84,87.16,90.06,null,92.44,96.2,97.74,102,104.28,105.64,107.9,108.72,111.46,113.4,null,115.46,117.14,118.78,121.88,124.46,128.2,129.5,131.14,132.3,133.92,135.34,136.84,138.26,null,139.78,142.8,145.14,147.9,151.6,154.4,157.1,159.82,null,161.6,166.04,167.5,171.88,173.6,175.4,176.92,179.86,181.2,182.72,null,197.2,201.6,203.2,207.1,209,210.5,212,214.8,216.4,217.6],
         lines:[
@@ -2129,7 +2256,7 @@ const CEREMONY = [
           'Я в Анапе, мне пиздато', 'Я в Анапе, мне пиздато', 'Хэй! - ооо-оо', 'Я в Анапе, мне пиздато',
           'Я в Анапе, мне пиздато', 'Хэй! - ооо-оо',
         ] },
-      { title:'Если ты меня не любишь', artist:'Егор Крид &amp; MOLLY', n:2, audio:'media/karaoke-egor-krid-esli-ty-menya-ne-lyubish.mp3',
+      { title:'Если ты меня не любишь', artist:'Егор Крид &amp; MOLLY', n:2, th:'rain', audio:'media/karaoke-egor-krid-esli-ty-menya-ne-lyubish.mp3',
         parts:'BABABBABAB.AA.BBABBBABBBBBBBB.AAAA.AAAAAAAAAAAAAAA.AAAA****.****',
         times:[0.2,1.2,2.3,3.2,4.3,5.9,9.4,10.5,11.6,12.3,null,12.54,18.32,null,23.32,27.48,33.48,35.14,36.1,38.5,42.48,43.3,46.32,48.68,50.72,51.64,53.76,56.32,59,null,63.58,68.66,73.32,78.32,null,84.38,86.5,89.28,91.6,93.88,94.88,98.14,100.86,103.66,105.7,107.84,111.28,113.8,116.54,118.7,null,122.92,128.36,133.32,138.32,143.4,148.34,153.34,158.32,null,183.34,188.7,193.66,198.76],
         lines:[
@@ -2150,7 +2277,7 @@ const CEREMONY = [
           'Если ты меня забудешь, то и я в ответ', 'Если ты меня не любишь, то я тоже нет', 'Если ты меня забудешь, то и я в ответ!', '',
           'Если ты меня не любишь, то я тоже нет', 'Если ты меня забудешь, то и я в ответ', 'Если ты меня не любишь, то я тоже нет', 'Если ты меня забудешь, то и я в ответ!',
         ] },
-      { title:'Asphalt 8', artist:'Macan', n:1, audio:'media/karaoke-macan-asphalt-8.mp3',
+      { title:'Asphalt 8', artist:'Macan', n:1, th:'race', audio:'media/karaoke-macan-asphalt-8.mp3',
         parts:'AAAAAAAA.AAAAAAAA.AAAAAAAA.AAAAAAAA.AAAAAAAA.********',
         times:[15.08,16.7,18.7,20.68,22.6,24.46,26.46,28.48,null,31.42,32.6,34.7,36.54,38.12,39.92,41.76,43.6,null,45.7,47.66,49.66,51.7,53.28,55.44,57.42,59.4,null,76.5,78.5,80.42,82.4,84.28,86.64,88.14,90.14,null,92.08,94.14,96.12,98.14,99.72,101.9,103.88,105.88,null,107.78,109.66,111.6,113.66,115.5,117.4,119.5,121.4],
         lines:[
@@ -2169,7 +2296,7 @@ const CEREMONY = [
           'Ice занижает градус в роксе', 'Да, подо мной M5, Asphalt 8', 'У неё Birkin цвета осень', 'Она закурит, но я бросил',
           'Ice занижает градус в роксе (А-я)',
         ] },
-      { title:'Туман', artist:'Сектор Газа', n:1, audio:'media/karaoke-sektor-gaza-tuman.mp3',
+      { title:'Туман', artist:'Сектор Газа', n:1, th:'fog', audio:'media/karaoke-sektor-gaza-tuman.mp3',
         parts:'AAAAAA.AAAAA.AAAAAA.AAAAA.AAAAAA.************',
         times:[18.78,21.32,25.3,31.06,34.12,37.36,null,41.68,48.58,52.88,57.68,60.66,null,66.86,70.46,73.42,78.66,82.4,85.56,null,90.64,96.48,100.74,105.48,108.32,null,138.3,142,145.48,151.1,153.84,156.86,null,161.78,168.46,174.5,177.74,180.64,184.72,192.5,198.14,201.64,204.64,208.82,216.1],
         lines:[
@@ -2186,7 +2313,7 @@ const CEREMONY = [
           'Пусть каждый пень нам как капкан!', 'Пусть хлещет кровь из наших ран!', 'Но мы пройдём с тобою путь через туман!', 'Но мы пройдём с тобою путь через туман!',
           'Но мы пройдём опасный путь через туман!',
         ] },
-      { title:'Юморист', artist:'Face', n:1, audio:'media/karaoke-face-jumorist.mp3',
+      { title:'Юморист', artist:'Face', n:1, th:'joker', audio:'media/karaoke-face-jumorist.mp3',
         parts:'AA.AAAA.AAAA.AAAA.AAAA.AAAA.AAAAAAAA.AAAA.AAAA.********.AA',
         times:[7.3,8.2,null,11.5,15.18,18.12,21.26,null,24.52,27.72,30.92,34.04,null,36.86,38.52,40.44,41.66,null,43.44,45,46.58,48.26,null,49.76,52.82,55.92,58.66,null,62.6,65.02,68.08,71.44,74.94,77.42,80.54,83.9,null,86.96,90.46,93.6,96.34,null,99.88,102.5,105.44,108.7,null,112.56,114.86,117.86,121.3,124.3,127.32,130.36,133.74,null,137.8,140.2],
         lines:[
@@ -2206,7 +2333,7 @@ const CEREMONY = [
           'Пошутил не так — и ты попал в blacklist.', 'Государева немилость, хоть я вроде бы и чистый.', 'Небо — самолётам, а цензура для артиста.', '',
           'It\'s payday, fellas.', 'I said, it\'s fucking payday, mothafuck.',
         ] },
-      { title:'Просто подари', artist:'Филипп Киркоров', n:2, audio:'media/karaoke-kirkorov-prosto-podari.mp3',
+      { title:'Просто подари', artist:'Филипп Киркоров', n:2, th:'stage', audio:'media/karaoke-kirkorov-prosto-podari.mp3',
         parts:'AABBCCDD********AABBCCDD******************',
         times:[18.74,21.76,26.52,33.4,38.52,43.12,47.88,52.78,55.02,60.36,65.16,69.9,75.02,79.44,84.26,89.74,95.48,100.26,105.12,108,114.34,120,124,128.72,132.6,137.24,142.4,146.94,151.48,156.12,160.86,165.96,170.86,181.3,184.86,189.74,194.9,199.46,204.34,213.18,219.4,228.8],
         lines:[
@@ -2222,7 +2349,7 @@ const CEREMONY = [
           'И я сразу сказочно стану богат', 'Богаче, чем все принцы и все короли', 'Просто подари мне, не только взгляд', 'И я сразу сказочно стану богат',
           'Богаче, чем все принцы и все короли', 'Просто подари',
         ] },
-      { title:'Новый год', artist:'Стекловата', n:3, audio:'media/karaoke-steklovata-novyj-god.mp3',
+      { title:'Новый год', artist:'Стекловата', n:3, th:'ny', audio:'media/karaoke-steklovata-novyj-god.mp3',
         parts:'ABCDAB*****BCDABC*******',
         times:[27.78,29.98,34.42,40.28,44.68,47.72,55.75,62.79,69.84,76.88,83.92,88.44,91.6,94.92,101.92,105.48,108.78,115.74,122.78,129.54,136.3,143.96,149.1,157.42],
         lines:[
@@ -2233,7 +2360,7 @@ const CEREMONY = [
           'Пусть дарит мне вьюга свой ветер.', 'Новый-новый-новый-новый год, все мечты исполнит,', 'Новый-новый-новый-новый год, мы на год запомним,', 'Новый-новый-новый-новый год, не жалейте свечи,',
           'Новый-новый-новый-новый год, в новогодний вечер,', 'Новый год, Новый год, Новый год!', 'Новый год, Новый год, Новый год!', 'Новый год, Новый год, Новый год!',
         ] },
-      { title:'Магнитка', artist:'Лев Лещенко', n:1, audio:'media/karaoke-leshchenko-magnitka.mp3',
+      { title:'Магнитка', artist:'Лев Лещенко', n:1, th:'steel', audio:'media/karaoke-leshchenko-magnitka.mp3',
         parts:'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA******',
         times:[13.6,20.32,24.7,28.74,37.48,42.2,50,56,61.68,67.34,71.28,76.08,79.32,85.18,91.6,96.56,102.7,108,113.58,117.68,122.96,125.18,131.74,139.06,143.08,149.18,154.4,160.32,165.74,168.62,172,178.06,183.34,189.16,194.74,200.56,205.68],
         lines:[
@@ -2248,7 +2375,7 @@ const CEREMONY = [
           'Искреннюю преданность вам,', 'Братья по судьбе, братья по огню,', 'Братья по горячим делам.', 'Братья по судьбе, братья по огню,',
           'Братья по горячим делам.',
         ] },
-      { title:'Медуза', artist:'Matrang', n:2, audio:'media/karaoke-matrang-meduza.mp3',
+      { title:'Медуза', artist:'Matrang', n:2, th:'deep', audio:'media/karaoke-matrang-meduza.mp3',
         parts:'AAAABBBBCCCCDDDD****AAAABBBBCCCCDDDD********',
         times:[13.46,17.34,19.3,21.22,23.26,25,27.24,29.52,31.16,33.66,35.24,37.6,39.24,41.5,43.2,45.54,49.1,53.24,57.24,61.24,63.48,65.48,67.36,69.48,71.28,73.26,75.24,77.12,79.28,81.6,83.54,85.62,87.6,89.6,91.58,93.24,128.9,135,137.25,141.84,145.14,149.5,153.5,157],
         lines:[
@@ -2264,7 +2391,7 @@ const CEREMONY = [
           'Медуза, медуза, медуза, мы друзья', 'Медуза, медуза', 'Медуза, медуза, медуза, мы друзья', 'Медуза, медуза',
           'Медуза, медуза, медуза, мы друзья', 'Медуза, медуза', 'Медуза, медуза, медуза, мы друзья', 'Медуза, медуза',
         ] },
-      { title:'Либералы', artist:'Icegergert', n:1, audio:'media/karaoke-icegergert-liberaly.mp3',
+      { title:'Либералы', artist:'Icegergert', n:1, th:'news', audio:'media/karaoke-icegergert-liberaly.mp3',
         parts:'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA******',
         times:[14.54,17.96,21.16,24.32,27.34,30.84,34.3,37.28,40.82,42.54,45,47.04,48.96,51,52.86,56.2,59.44,62.74,65.94,69.16,72.3,75.4,78.66,81.76,84.92,88.1,91.94,94.6,97.72,100.92,104.81,106.32,108.9,110.88,112.78,115.16],
         lines:[
@@ -2278,7 +2405,7 @@ const CEREMONY = [
           'Мне не слить моих кентов, я сливаю миллион', 'Только чистая семья, только чистое бельё (У-у-у)', 'Слышь, не выёбывайся', 'Мы тебя купим, купим, купим, купим',
           'Купим, купим, купим, купим, купим', 'Слышь, не выёбывайся', 'Мы тебя купим, купим, купим, купим', 'Купим, купим, купим, купим, купим',
         ] },
-      { title:'Люби меня', artist:'CMH &amp; Рома Желудь', n:2, audio:'media/karaoke-cmh-lyubi-menya.mp3',
+      { title:'Люби меня', artist:'CMH &amp; Рома Желудь', n:2, th:'love', audio:'media/karaoke-cmh-lyubi-menya.mp3',
         parts:'**ABABABABAAAABBBBAAAABBBBCCCCABABABABAAAABBBBCCCCDDDDAAAABBBB***********************',
         times:[0,1.96,4.42,5.4,7.32,9.04,10.86,13.5,14.6,16.5,18.28,20.48,22.1,23.46,25.94,27.82,29.2,30.94,32.28,34.1,35.82,37.78,39.52,41.3,43.22,44.96,47,50.46,54.06,58,61.58,63.7,66.18,67.9,69.96,71.8,72.94,74.74,76.54,78.12,80.04,81.8,83.6,85.5,87.26,89.22,91.24,92.76,94.72,96.76,98.04,100.18,101.96,103.76,105.62,107.46,109.44,111.3,112.86,114.6,116.42,118.56,120.86,122.8,124.6,125.48,127.52,129.2,131,133.2,134.6,136.8,138.18,140.02,141.76,144.1,145.46,147.24,149.6,151.9,154.2,156.5,158.8,161.1,163.4],
         lines:[
@@ -2305,7 +2432,7 @@ const CEREMONY = [
           'Oh yeah', 'Oh yeah', 'Oh yeah', 'Oh yeah',
           'Oh yeah!',
         ] },
-      { title:'Шантаж', artist:'Макс Корж', n:2, audio:'media/karaoke-korzh-shantazh.mp3',
+      { title:'Шантаж', artist:'Макс Корж', n:2, th:'noir', audio:'media/karaoke-korzh-shantazh.mp3',
         parts:'ABAB********CDCD********ABCD********',
         times:[14.26,17.92,21.4,25,29,32.06,36.46,39.14,43.56,46.18,50,52.94,56.22,60.12,64.42,67.3,71.96,74.62,79.3,81.8,85.92,88.66,92.98,95.78,100.2,103.9,107.6,111.2,114.5,117.4,121.94,124.58,128.9,131.7,135.8,138.78],
         lines:[
@@ -2319,7 +2446,7 @@ const CEREMONY = [
           'Тлеет на столе шантаж', 'Тлеет на столе шантаж (Селяви)', 'Всё, что захотим — отдашь', 'Всё, что захотим — отдашь (По любви)',
           'Тлеет на столе шантаж', 'Тлеет на столе шантаж (Селяви)', 'Всё, что захотим — отдашь', 'Всё, что захотим — отдашь',
         ] },
-      { title:'Седая ночь', artist:'Юрий Шатунов', n:1, audio:'media/karaoke-shatunov-sedaya-noch.mp3',
+      { title:'Седая ночь', artist:'Юрий Шатунов', n:1, th:'retro', audio:'media/karaoke-shatunov-sedaya-noch.mp3',
         parts:'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA******',
         times:[49.38,56.26,64.86,71.84,79.54,85.68,93.06,96.7,101.6,108.7,111.52,115.06,123.94,131.06,138.8,146.7,153.9,160.18,167.38,171.14,175.78,182.38,186.42,191.1,231.58,239,245.32,254.32,260.16,267.94,274.48,279.04,282.66,289,294.34,298.57],
         lines:[
@@ -2333,7 +2460,7 @@ const CEREMONY = [
           'Но с тобой не вместе, но с тобой не вместе', 'Будем мы и завтра, и сейчас', 'И снова седая ночь', 'И только ей доверяю я',
           'Знаешь, седая ночь, ты все мои тайны', 'Но даже и ты помочь', 'Не можешь, и темнота твоя', 'Мне одному совсем, совсем ни к чему',
         ] },
-      { title:'25 этаж', artist:'Корни', n:2, audio:'media/karaoke-korni-25-etazh.mp3',
+      { title:'25 этаж', artist:'Корни', n:2, th:'city', audio:'media/karaoke-korni-25-etazh.mp3',
         parts:'AAAABBBBCCCDDD****AAABBBCCCDDD****CDCDCDC**',
         times:[22.08,25.3,27.8,29.8,32.46,35.25,37.8,40.58,42.45,45.35,47.7,52.6,55.25,57.8,65.23,75.38,84.5,95,114.17,117.77,120.2,124.8,127.95,130.3,134.96,137.84,140.34,144.98,147.75,150.15,157.76,167.5,177.55,187,203.76,206.27,208.82,213.6,216.6,219.18,221.5,225.22,244.58],
         lines:[
@@ -2349,7 +2476,7 @@ const CEREMONY = [
           'Ты где-то в небе среди звёзд', 'Я буду вечно встречи ждать', 'Пока не научусь мечтать', 'Пока не научусь любить',
           'Пока не научусь летать', 'А моя любовь живёт на двадцать пятом этаже', 'А моя любовь живёт на двадцать пятом этаже',
         ] },
-      { title:'Генералы песчаных карьеров', artist:'Несчастный случай', n:2, audio:'media/karaoke-neschastnyj-sluchaj-generaly.mp3',
+      { title:'Генералы песчаных карьеров', artist:'Несчастный случай', n:2, th:'guitar', audio:'media/karaoke-neschastnyj-sluchaj-generaly.mp3',
         parts:'ABABABCDCDCDABABABCDCD**',
         times:[31.9,37.7,44.88,50.2,56.2,62.55,70.95,77.1,82.02,88.96,94.76,100.14,117.14,124.02,129.44,136.02,141.64,147.48,186,192.2,198,204.2,209.6,216],
         lines:[
@@ -2360,7 +2487,7 @@ const CEREMONY = [
           'Откройте двери, люди, я ваш брат —', 'Ведь я ни в чем, ни в чем не виноват.', 'Вы знали ласки матерей родных,', 'А я не знал, и лишь во сне',
           'В моих мечтаньях детских, золотых', 'Мать иногда являлась мне.', 'О, мама! Если бы найти тебя,', 'Была б не так горька моя судьба',
         ] },
-      { title:'Кайфоград', artist:'Слава КПСС', n:1, audio:'media/karaoke-kayfograd.mp3',
+      { title:'Кайфоград', artist:'Слава КПСС', n:1, th:'chill', audio:'media/karaoke-kayfograd.mp3',
         parts:'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA*************',
         times:[20,21.7,24.1,25.7,27.2,28.5,31.4,33.6,34.9,37.3,39.4,41,43.3,45.6,48.7,50.5,52.9,55.3,57.7,59.9,62.7,64.8,67.3,69.7,72.1,75.6,76.8,79.1,81.6,84.1,86.4,87.6,88.3,91.5,94.1,96,100.3,104.9,109.6,114.9,119.7,124.4,129.4,134.2,138.6,143.2,148.6,150.7],
         lines:[
@@ -2377,7 +2504,7 @@ const CEREMONY = [
           'И мы курим сигарету на двоих одну и знаем это', 'Лето в Кайфограде никогда нам не забыть', 'Лето в Кайфограде — это маленькая жизнь', 'Лето в Кайфограде, это лето в Кайфограде',
           'И мы курим сигарету на двоих одну и знаем это', 'Лето в Кайфограде никогда нам не забыть', 'Лето в Кайфограде', 'Лето в Кайфограде',
         ] },
-      { title:'Династия', artist:'VILLIAN, madk1d', n:1, solo:'Саня', fx:'collapse', audio:'media/karaoke-dinastiya.mp3',
+      { title:'Династия', artist:'VILLIAN, madk1d', n:1, solo:'Саня', fx:'collapse', th:'dynasty', audio:'media/karaoke-dinastiya.mp3',
         parts:'AAAAAAAAAAAAAAAAAAAA**********AAAAAAAAAAAA*********A',
         times:[4.1,6.7,10.2,13.8,17,22.4,24.5,27.5,30.3,33.6,37.1,38.8,41.3,43.3,45.4,47.1,48.9,50.5,52.3,56,60.1,60.7,61.8,64.9,68,71.1,74.2,77.3,80.3,83.2,86.6,89.7,92.7,95.7,99.2,101.2,104.3,107.4,110.6,113.8,116.1,119.9,122.6,123.7,127,130.1,133,136.2,139.3,142.3,145.1,148.3],
         lines:[
@@ -2395,7 +2522,7 @@ const CEREMONY = [
           'Вильчинский знает толк в этом, мы снимем на iPhone', 'Концерты из Уфы, мы пишем это на Samson', 'Я помню, мама говорила: «Выкинь нахуй микрофон»', 'Я первый чемпион, и мне стянуло кожу ртом',
           'Креатор знает толк в этом, мы снимем на iPhone', 'Концерты из Москвы, мы пишем это на Samson', 'Я помню, мама говорила: «Выкинь нахуй микрофон»', 'Dexey!',
         ] },
-      { title:'Гимн натуралов', artist:'Chervivi', n:1, audio:'media/karaoke-gimn-naturalov.mp3',
+      { title:'Гимн натуралов', artist:'Chervivi', n:1, th:'nature', audio:'media/karaoke-gimn-naturalov.mp3',
         parts:'AAAAAAAA*********************AAAAAAAAA',
         times:[1.6,3.4,5.4,7.3,9.2,11.1,12.8,14.9,16.6,19.6,23.9,28,32,34.4,38.5,42,46,49.5,53.4,57.1,68.8,80.5,83.5,87.1,91.1,95.5,99,102.7,105.8,109.9,112.3,114.4,116.1,117.9,119.8,121.7,123.7,126.3],
         lines:[
@@ -2410,7 +2537,7 @@ const CEREMONY = [
           'Вчера девчёнку потрепал', 'Я оригинал', 'Во мне большой потенциал', 'Чего ты тут понтуешься',
           'А я и не таких видал', 'Добро.',
         ] },
-      { title:'Чёрно-белый Танкоград', artist:'Jahmal TGK', n:1, solo:'Ваня', fx:'hockey', audio:'media/karaoke-tankograd.mp3',
+      { title:'Чёрно-белый Танкоград', artist:'Jahmal TGK', n:1, solo:'Ваня', fx:'hockey', th:'hockey', audio:'media/karaoke-tankograd.mp3',
         parts:'AAAA***AAAAAAAA****************AAAAAAAAA******************************',
         times:[14.1,18.1,21.5,25.1,30.2,36,39.8,43.9,47,50.5,53.8,57.7,61.4,65,68.7,72.2,74.3,76.1,77.9,79.5,81.2,82.9,84.9,87,89.2,91,92.8,94.5,96.2,98.4,100.2,101.1,104.9,108.1,111.9,115.3,118.9,122.6,126.4,128.1,129.9,131.8,133.7,135.4,137.2,139,140.8,142.6,144.5,148.1,153.4,156.8,161.2,166.9,169.3,171.2,173.9,175.3,176.9,178.6,179.9,181,184,186,187.4,188.6,190,191.2,192.8,194.8],
         lines:[
@@ -2683,6 +2810,7 @@ function slideHTML(s){
   if(s.type==='karaoke'){
     const seg = 360/s.songs.length;
     return `
+      <div class="karaoke-bg" aria-hidden="true"><div class="kb-blob kb-b1"></div><div class="kb-blob kb-b2"></div><div class="kb-blob kb-b3"></div><div class="kb-fx"></div><div class="kb-deco"></div></div>
       <div class="kicker">караоке · <b>рулетка песен</b></div>
       <h2 class="break-title gold-text">${s.title}</h2>
       <div class="break-text">${s.text}</div>
@@ -3561,6 +3689,68 @@ CEREMONY.forEach((s,i)=>{
       }
     };
     const setHockey = (on)=>{ el.classList.toggle('k-hockey', !!on); };
+    const KTHEMES = {
+      love:{dir:'up', deco:['💗','❤️','✨','💘']},
+      swag:{dir:'up', deco:['💎','❄️','✨','💎']},
+      winter:{dir:'down', deco:['❄️','🌨️','✨','❄️']},
+      cute:{dir:'up', deco:['🎀','💗','✨','🌸']},
+      pirate:{dir:'up', deco:['🏴‍☠️','⚓','🌊','☠️']},
+      pop:{dir:'up', deco:['💜','✨','🎤','💋']},
+      yard:{dir:'up', deco:['🎩','🎵','🍂','✨']},
+      roses:{dir:'up', deco:['🌹','❤️','✨','🌹']},
+      waves:{dir:'up', deco:['🌊','💧','✨','🐚']},
+      wine:{dir:'up', deco:['🍷','🍑','✨','💗']},
+      retro:{dir:'up', deco:['📻','🌙','✨','⭐']},
+      summer:{dir:'up', deco:['☀️','🌊','🍉','✨']},
+      rain:{dir:'down', deco:['🌧️','💔','💧','🌧️']},
+      race:{dir:'up', deco:['🏎️','✨','🌃','💨']},
+      fog:{dir:'down', deco:['🌫️','🌫️']},
+      joker:{dir:'up', deco:['🎭','😂','🤡','🎪']},
+      stage:{dir:'up', deco:['✨','🌹','💛','🎤']},
+      ny:{dir:'down', deco:['🎄','🎁','❄️','✨','🎆']},
+      steel:{dir:'up', deco:['🔥','⭐','🏭','✨']},
+      deep:{dir:'up', deco:['💜','💧','✨','🌊']},
+      news:{dir:'up', deco:['📰','⚠️','🎤','📰']},
+      noir:{dir:'up', deco:['🕶️','💸','✨','🌆']},
+      city:{dir:'up', deco:['🌃','✨','🌙','🔑']},
+      guitar:{dir:'up', deco:['🎸','🌙','✨','🎶']},
+      chill:{dir:'up', deco:['🌴','☁️','🍹','✨']},
+      dynasty:{dir:'up', deco:['👑','💎','✨','⚜️']},
+      nature:{dir:'up', deco:['🌿','🍃','🌻','✨']},
+      hockey:{dir:'down', deco:['🏒','⛸️','❄️','🥅']},
+    };
+    const KTHEME_KEYS = Object.keys(KTHEMES);
+    const setKTheme = (song)=>{
+      const bgEl = el.querySelector('.karaoke-bg');
+      const decoEl = bgEl && bgEl.querySelector('.kb-deco');
+      const th = song && KTHEMES[song.th] ? song.th : null;
+      KTHEME_KEYS.forEach(k=>el.classList.remove('k-th-' + k));
+      el.classList.remove('kb-up','kb-down');
+      if(!bgEl) return;
+      bgEl.style.transition = 'none';
+      bgEl.classList.remove('on');
+      if(decoEl) decoEl.innerHTML = '';
+      void bgEl.offsetWidth;
+      bgEl.style.transition = '';
+      if(!th) return;
+      const cfg = KTHEMES[th];
+      el.classList.add('k-th-' + th, 'kb-' + cfg.dir);
+      if(decoEl){
+        const n = cfg.dir === 'down' ? 10 : 12;
+        let html = '';
+        for(let i=0;i<n;i++){
+          const e = cfg.deco[i % cfg.deco.length];
+          const left = (i * 41 + 7) % 94;
+          const size = (0.72 + ((i * 29) % 62) / 100).toFixed(2);
+          const dur = (9 + ((i * 37) % 70) / 10).toFixed(1);
+          const delay = (-((i * 53) % 90) / 10).toFixed(1);
+          html += `<span class="kb-dec" style="left:${left}%;font-size:calc(clamp(22px,3.4vw,46px)*${size});animation-duration:${dur}s;animation-delay:${delay}s">${e}</span>`;
+        }
+        decoEl.innerHTML = html;
+      }
+      void bgEl.offsetWidth;
+      bgEl.classList.add('on');
+    };
     const stopPrep = ()=>{
       prepActive = false;
       hideSurprise();
@@ -3578,6 +3768,7 @@ CEREMONY.forEach((s,i)=>{
       if(spinning) return;
       hideSurprise();
       setHockey(false);
+      setKTheme(null);
       stopPrep();
       spinning = true;
       const song = nextSong();
@@ -3690,6 +3881,7 @@ CEREMONY.forEach((s,i)=>{
         prepActive = true;
         const startBtn = screenEl.querySelector('.karaoke-start-btn');
         if(startBtn) startBtn.onclick = startSong;
+        setKTheme(song);
         setHockey(song.fx === 'hockey');
         if(song.fx) showSurprise(song);
         chosen.forEach(w=>counts[w]=(counts[w]||0)+1);
@@ -3718,7 +3910,7 @@ CEREMONY.forEach((s,i)=>{
     el.querySelector('.reset-link').onclick = ()=>{
       for(const k in counts) delete counts[k];
       celebrated = false; current = null;
-      hideSurprise(); setHockey(false);
+      hideSurprise(); setHockey(false); setKTheme(null);
       prepActive = false; prepEl = null;
       if(rafId){ cancelAnimationFrame(rafId); rafId = 0; }
       audio.pause(); audio.removeAttribute('src'); audio.load();
