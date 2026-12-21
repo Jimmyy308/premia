@@ -825,7 +825,7 @@ button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;posi
   animation:kbTicker 6s linear infinite;
 }
 @keyframes kbTicker{to{transform:translateX(-141px)}}
-.slide.k-th-waves .kb-fx,.slide.k-th-pirate .kb-fx{
+.slide.k-th-waves .kb-fx{
   background:repeating-linear-gradient(180deg, transparent 0 56px, rgba(120,215,255,.10) 56px 58px);
   animation:kbBob 5s ease-in-out infinite alternate;
 }
@@ -850,6 +850,66 @@ button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;posi
   background-size:120px 90px,150px 110px,130px 100px,170px 120px;
   animation:kbBob 6s ease-in-out infinite alternate;
 }
+/* особые сцены треков-сюрпризов */
+.kb-fx > *{pointer-events:none}
+/* пират: ночное море, луна, корабль, волны */
+.slide.k-th-pirate .kb-fx{background:linear-gradient(180deg, rgba(6,24,42,.35) 0%, transparent 42%, rgba(3,14,26,.4) 100%)}
+.p-sky{position:absolute;inset:0;opacity:.5;background-image:radial-gradient(1.6px 1.6px at 24px 36px, rgba(255,255,255,.9), transparent),radial-gradient(1.3px 1.3px at 120px 84px, rgba(255,244,200,.8), transparent),radial-gradient(1.8px 1.8px at 196px 150px, rgba(255,255,255,.7), transparent),radial-gradient(1.2px 1.2px at 66px 198px, rgba(200,230,255,.8), transparent),radial-gradient(1.5px 1.5px at 250px 220px, rgba(255,255,255,.75), transparent);background-size:280px 240px;animation:pTwinkle 4.5s ease-in-out infinite alternate}
+@keyframes pTwinkle{from{opacity:.3}to{opacity:.8}}
+.p-moon{position:absolute;right:9%;top:7%;width:clamp(64px,10vw,124px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 34%, #fff7dd, #f3dc96 58%, #c9a453);box-shadow:0 0 46px 14px rgba(246,226,150,.3), 0 0 130px 46px rgba(246,226,150,.13);opacity:.9}
+.p-cloud{position:absolute;height:9vw;min-height:54px;border-radius:50%;background:rgba(5,18,32,.78);filter:blur(16px);opacity:.8}
+.p-c1{right:-12%;top:16%;width:44vw;animation:pCloud 38s ease-in-out infinite alternate}
+.p-c2{right:12%;top:26%;width:30vw;min-height:38px;opacity:.6;animation:pCloud 52s ease-in-out -14s infinite alternate-reverse}
+@keyframes pCloud{from{transform:translateX(-9vw)}to{transform:translateX(9vw)}}
+.p-ship{position:absolute;left:9%;bottom:20%;width:clamp(120px,15vw,200px);opacity:.92;transform-origin:50% 90%;animation:pShip 4.6s ease-in-out infinite alternate;filter:drop-shadow(0 8px 18px rgba(0,0,0,.5))}
+@keyframes pShip{from{transform:translateY(-5px) rotate(-2.6deg)}to{transform:translateY(6px) rotate(2.6deg)}}
+.p-wave{position:absolute;left:0;width:200%;bottom:-2px;height:clamp(84px,19vh,170px);animation:pWaveL 16s linear infinite}
+.p-w1{color:rgba(18,70,104,.85);animation-duration:17s}
+.p-w2{color:rgba(10,48,80,.9);height:clamp(64px,15vh,135px);animation:pWaveR 11s linear infinite}
+.p-w3{color:rgba(5,24,42,.96);height:clamp(46px,11vh,100px);bottom:-4px;animation-duration:7.5s}
+.p-wave path{fill:currentColor}
+@keyframes pWaveL{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes pWaveR{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.p-sp{position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle, #fff3c4, rgba(246,226,122,.5) 45%, transparent 72%);animation:pSpark 2.8s ease-in-out infinite}
+.p-s1{left:16%;top:24%}
+.p-s2{right:22%;top:38%;animation-delay:-.9s}
+.p-s3{left:34%;top:12%;animation-delay:-1.7s}
+.p-s4{right:10%;top:58%;animation-delay:-2.2s}
+@keyframes pSpark{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:.95;transform:scale(1.25)}}
+.p-helm{position:absolute;left:4%;top:12%;width:clamp(70px,9vw,128px);opacity:.11;animation:spin 44s linear infinite}
+/* династия: цифровой дождь и глитчи сбоя системы */
+.d-rain{position:absolute;inset:0;overflow:hidden;opacity:.55}
+.d-col{position:absolute;top:0;display:block;white-space:pre;font:700 13px/1.32 'Courier New',monospace;letter-spacing:1px;color:rgba(196,140,255,.42);text-shadow:0 0 8px rgba(150,70,255,.6);animation:dRain linear infinite}
+.d-col.d-gold{color:rgba(246,226,122,.4);text-shadow:0 0 8px rgba(246,226,122,.55)}
+@keyframes dRain{from{transform:translateY(-110%)}to{transform:translateY(108vh)}}
+.d-bar{position:absolute;left:-4%;width:108%;opacity:0;background:linear-gradient(90deg, transparent, rgba(0,229,255,.5) 22%, rgba(255,255,255,.65) 50%, rgba(255,47,63,.5) 78%, transparent);mix-blend-mode:screen}
+.d-g1{top:22%;height:4px;animation:dGlitchA 5.6s steps(1) infinite}
+.d-g2{top:48%;height:10px;animation:dGlitchB 7.3s steps(1) -2s infinite}
+.d-g3{top:70%;height:3px;animation:dGlitchC 9.1s steps(1) -4s infinite}
+@keyframes dGlitchA{0%,86%,100%{opacity:0;transform:translateY(0)}87%{opacity:.9;transform:translateY(6vh)}91%{opacity:.85;transform:translateY(7vh)}92%{opacity:0}95%{opacity:.7;transform:translateY(40vh)}96%{opacity:0}}
+@keyframes dGlitchB{0%,74%,100%{opacity:0;transform:translateY(0)}75%{opacity:.8;transform:translateY(-10vh)}78%{opacity:.9;transform:translateY(-9vh) scaleX(.94)}80%{opacity:0}88%{opacity:.6;transform:translateY(24vh)}89%{opacity:0}}
+@keyframes dGlitchC{0%,90%,100%{opacity:0;transform:translateY(0)}91%{opacity:.95;transform:translateY(-18vh)}93%{opacity:.7;transform:translateY(-17vh)}94%{opacity:0}}
+.d-fl{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg, rgba(190,110,255,.18), rgba(255,47,63,.12) 50%, rgba(0,229,255,.1));mix-blend-mode:screen;animation:dFlicker 6.4s steps(1) infinite}
+@keyframes dFlicker{0%,91%,100%{opacity:0}92%{opacity:.8}93%{opacity:.15}94%{opacity:.65}95%{opacity:0}97%{opacity:.45}98%{opacity:0}}
+/* танкоград: лёд, прожекторы, снег, следы коньков */
+.h-rink{position:absolute;inset:0;width:100%;height:100%}
+.h-spot{position:absolute;top:-12%;width:44%;height:130%;mix-blend-mode:screen;filter:blur(7px);transform-origin:50% 0}
+.h-sl{left:-6%;clip-path:polygon(38% 0, 62% 0, 100% 100%, 0 100%);background:linear-gradient(180deg, rgba(190,230,255,.34), rgba(190,230,255,.05) 70%, transparent);animation:hBeamL 7.5s ease-in-out infinite alternate}
+.h-sr{right:-6%;clip-path:polygon(38% 0, 62% 0, 100% 100%, 0 100%);background:linear-gradient(180deg, rgba(255,255,255,.3), rgba(190,230,255,.05) 70%, transparent);animation:hBeamR 9.5s ease-in-out infinite alternate}
+@keyframes hBeamL{from{transform:rotate(-7deg)}to{transform:rotate(6deg)}}
+@keyframes hBeamR{from{transform:rotate(6deg)}to{transform:rotate(-7deg)}}
+.h-snow{position:absolute;left:0;right:0;top:-40%;height:190%;background-image:radial-gradient(2px 2px at 24px 34px, rgba(255,255,255,.85), transparent),radial-gradient(1.6px 1.6px at 130px 96px, rgba(255,255,255,.7), transparent),radial-gradient(2.4px 2.4px at 70px 170px, rgba(255,255,255,.6), transparent),radial-gradient(1.4px 1.4px at 200px 60px, rgba(220,240,255,.8), transparent),radial-gradient(1.8px 1.8px at 240px 190px, rgba(255,255,255,.7), transparent);background-size:270px 230px;animation:hSnow 8s linear infinite}
+.h-s2{background-size:190px 230px;opacity:.6;animation-duration:12s;animation-delay:-4s}
+@keyframes hSnow{from{transform:translateY(0)}to{transform:translateY(230px)}}
+.h-sheen{position:absolute;top:-35%;left:-35%;width:46%;height:170%;transform:skewX(-18deg);background:linear-gradient(90deg, transparent, rgba(255,255,255,.16) 45%, rgba(255,255,255,.28) 50%, rgba(255,255,255,.16) 55%, transparent);animation:hSheen 6.5s ease-in-out 1s infinite}
+@keyframes hSheen{0%{transform:translateX(0) skewX(-18deg)}55%,100%{transform:translateX(230vw) skewX(-18deg)}}
+.h-trail{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.h-trail path{fill:none;stroke-linecap:round;stroke-dasharray:30 26;animation:hDash 2.8s linear infinite}
+.h-tr1{stroke:rgba(246,226,122,.75);stroke-width:6;filter:drop-shadow(0 0 10px rgba(246,226,122,.55))}
+.h-trail .h-tr2{stroke:rgba(200,235,255,.6);stroke-width:5;stroke-dasharray:28 24;animation-name:hDash2;animation-duration:3.6s;animation-direction:reverse;filter:drop-shadow(0 0 8px rgba(160,220,255,.5))}
+@keyframes hDash{to{stroke-dashoffset:-112}}
+@keyframes hDash2{to{stroke-dashoffset:-104}}
+
 /* палитры песен */
 .slide.k-th-love{--kb-s1:#240916;--kb-s2:#3a0f24;--kb-s3:#14060d;--kb-c1:rgba(255,92,138,.45);--kb-c2:rgba(255,140,170,.32);--kb-c3:rgba(190,40,100,.42)}
 .slide.k-th-swag{--kb-s1:#07131f;--kb-s2:#0c2740;--kb-s3:#050c16;--kb-c1:rgba(120,220,255,.36);--kb-c2:rgba(246,226,122,.22);--kb-c3:rgba(60,140,220,.34)}
@@ -881,7 +941,7 @@ button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;posi
 .slide.k-th-hockey{--kb-s1:#0a2244;--kb-s2:#123e78;--kb-s3:#071730;--kb-c1:rgba(140,210,255,.44);--kb-c2:rgba(255,255,255,.26);--kb-c3:rgba(40,120,220,.4)}
 @media (prefers-reduced-motion: reduce){
   .karaoke-bg{transition:none}
-  .kb-blob,.kb-dec,.kb-fx,.kb-fx::before{animation:none !important}
+  .kb-blob,.kb-dec,.kb-fx,.kb-fx::before,.kb-fx *{animation:none !important}
   .kb-dec{opacity:.65;bottom:6%}
   .slide.kb-down .kb-dec{top:6%}
 }
@@ -3669,7 +3729,7 @@ CEREMONY.forEach((s,i)=>{
         task:'Вадим <b>в трусиках</b> берёт на абордаж фрегат. Фрегат — это <b>Иван Невский</b>.',
         deco:[['☠️','d1'],['⚓','d2'],['🏴‍☠️','d3'],['⚓','d4'],['🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊','d5'],['🗡️','d6']] },
       collapse: { cls:'ks-collapse', kicker:'трек-сюрприз · сбой системы', head:'Полный коллапс!', who:'поёт только Саня',
-        task:'Эту песню поёт исключительно <b>Саня</b> — потому что он <b>Медкид (madk1d)</b>.',
+        task:'Саня должен продолжить свою династию, именно поэтому он должен <b>очень сильно поцеловать Марику</b>, но при этом продолжать петь!',
         deco:[['💥','d1'],['⚠️','d2'],['💥','d3'],['⚠️','d4'],['ERR // СБОЙ СИСТЕМЫ // КОЛЛАПС // ERR // КОЛЛАПС // СБОЙ // ERR','d5']] },
       hockey: { cls:'ks-hockey', kicker:'трек-сюрприз · хоккей', head:'Шайбу — в ворота!', who:'поёт только Иван Невский',
         task:'Иван Невский должен забросить шайбу в ворота <b>Вадиму Маннаеву</b>.',
@@ -3741,10 +3801,51 @@ CEREMONY.forEach((s,i)=>{
       nature:{dir:'up', deco:['🌿','🍃','🌻','✨']},
       hockey:{dir:'down', deco:['🏒','⛸️','❄️','🥅']},
     };
+    const SPFX = {
+      pirate: `
+        <div class="p-sky"></div>
+        <div class="p-moon"></div>
+        <div class="p-cloud p-c1"></div>
+        <div class="p-cloud p-c2"></div>
+        <svg class="p-helm" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#f6e27a" stroke-width="5" stroke-linecap="round"><circle cx="60" cy="60" r="34"/><circle cx="60" cy="60" r="10"/><path d="M60 8 V34 M60 86 V112 M8 60 H34 M86 60 H112 M23 23 L41 41 M79 79 L97 97 M97 23 L79 41 M41 79 L23 97"/></g></svg>
+        <svg class="p-ship" viewBox="0 0 240 200" aria-hidden="true"><g fill="#05121f"><path d="M18 150 Q 120 182 222 150 L 204 168 Q 120 190 36 168 Z"/><rect x="116" y="34" width="5" height="120"/><rect x="66" y="66" width="4" height="88"/><path d="M121 38 Q 176 54 196 96 Q 162 92 121 104 Z"/><path d="M116 42 Q 76 58 58 96 Q 88 92 116 102 Z" opacity=".92"/><path d="M121 112 Q 160 122 178 142 Q 148 138 121 146 Z" opacity=".85"/><path d="M121 12 L121 38 L152 26 Z"/></g><circle cx="152" cy="26" r="2.6" fill="#f6e27a"/><circle cx="182" cy="118" r="3" fill="#ffd76a"/></svg>
+        <svg class="p-wave p-w1" viewBox="0 0 2880 190" preserveAspectRatio="none" aria-hidden="true"><path d="M0 96 Q120 56 240 96 T480 96 T720 96 T960 96 T1200 96 T1440 96 T1680 96 T1920 96 T2160 96 T2400 96 T2640 96 T2880 96 V190 H0 Z"/></svg>
+        <svg class="p-wave p-w2" viewBox="0 0 2880 190" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 Q120 134 240 100 T480 100 T720 100 T960 100 T1200 100 T1440 100 T1680 100 T1920 100 T2160 100 T2400 100 T2640 100 T2880 100 V190 H0 Z"/></svg>
+        <svg class="p-wave p-w3" viewBox="0 0 2880 190" preserveAspectRatio="none" aria-hidden="true"><path d="M0 96 Q120 56 240 96 T480 96 T720 96 T960 96 T1200 96 T1440 96 T1680 96 T1920 96 T2160 96 T2400 96 T2640 96 T2880 96 V190 H0 Z"/></svg>
+        <span class="p-sp p-s1"></span><span class="p-sp p-s2"></span><span class="p-sp p-s3"></span><span class="p-sp p-s4"></span>`,
+      dynasty: `
+        <div class="d-rain"></div>
+        <i class="d-bar d-g1"></i><i class="d-bar d-g2"></i><i class="d-bar d-g3"></i>
+        <div class="d-fl"></div>`,
+      hockey: `
+        <svg class="h-rink" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g fill="none" stroke-width="4">
+            <rect x="60" y="50" width="1320" height="800" rx="150" stroke="rgba(255,255,255,.16)"/>
+            <path d="M720 50 V850" stroke="rgba(255,90,90,.22)"/>
+            <path d="M470 50 V850 M970 50 V850" stroke="rgba(120,200,255,.24)"/>
+            <circle cx="720" cy="450" r="120" stroke="rgba(255,255,255,.14)"/>
+            <circle cx="720" cy="450" r="10" fill="rgba(255,90,90,.28)" stroke="none"/>
+            <circle cx="270" cy="250" r="80" stroke="rgba(255,90,90,.2)"/>
+            <circle cx="270" cy="650" r="80" stroke="rgba(255,90,90,.2)"/>
+            <circle cx="1170" cy="250" r="80" stroke="rgba(255,90,90,.2)"/>
+            <circle cx="1170" cy="650" r="80" stroke="rgba(255,90,90,.2)"/>
+            <path d="M60 360 Q 190 450 60 540" stroke="rgba(255,90,90,.2)"/>
+            <path d="M1380 360 Q 1250 450 1380 540" stroke="rgba(255,90,90,.2)"/>
+          </g>
+        </svg>
+        <div class="h-spot h-sl"></div><div class="h-spot h-sr"></div>
+        <div class="h-snow h-s1"></div><div class="h-snow h-s2"></div>
+        <div class="h-sheen"></div>
+        <svg class="h-trail" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path class="h-tr1" d="M-60 620 C 260 520 420 760 760 660 S 1240 560 1500 680"/>
+          <path class="h-tr2" d="M-40 250 C 300 330 560 190 860 260 S 1280 360 1500 240"/>
+        </svg>`,
+    };
     const KTHEME_KEYS = Object.keys(KTHEMES);
     const setKTheme = (song)=>{
       const bgEl = el.querySelector('.karaoke-bg');
       const decoEl = bgEl && bgEl.querySelector('.kb-deco');
+      const fxEl = bgEl && bgEl.querySelector('.kb-fx');
       const th = song && KTHEMES[song.th] ? song.th : null;
       KTHEME_KEYS.forEach(k=>el.classList.remove('k-th-' + k));
       el.classList.remove('kb-up','kb-down');
@@ -3752,11 +3853,30 @@ CEREMONY.forEach((s,i)=>{
       bgEl.style.transition = 'none';
       bgEl.classList.remove('on');
       if(decoEl) decoEl.innerHTML = '';
+      if(fxEl) fxEl.innerHTML = '';
       void bgEl.offsetWidth;
       bgEl.style.transition = '';
       if(!th) return;
       const cfg = KTHEMES[th];
       el.classList.add('k-th-' + th, 'kb-' + cfg.dir);
+      if(fxEl){
+        fxEl.innerHTML = SPFX[th] || '';
+        if(th === 'dynasty'){
+          const rain = fxEl.querySelector('.d-rain');
+          if(rain){
+            const gl = 'ДИНАСТИЯ01#ERR/*<>Ж1234';
+            let h = '';
+            for(let c=0;c<16;c++){
+              const rows = [];
+              for(let r=0;r<46;r++) rows.push(gl[(c*7 + r*11 + c*r) % gl.length]);
+              const dur = (6.2 + ((c*13)%8)).toFixed(1);
+              const del = (-((c*17)%90)/10).toFixed(1);
+              h += '<span class="d-col' + (c%4===1?' d-gold':'') + '" style="left:' + (c*6.3+1.4).toFixed(1) + '%;animation-duration:' + dur + 's;animation-delay:' + del + 's">' + rows.join('\n') + '</span>';
+            }
+            rain.innerHTML = h;
+          }
+        }
+      }
       if(decoEl){
         const n = cfg.dir === 'down' ? 10 : 12;
         let html = '';
