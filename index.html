@@ -709,8 +709,6 @@ button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;posi
 .karaoke-prep-name.kw-3{color:#17103a;background:linear-gradient(160deg,#c5b8ff,#9282f2);box-shadow:0 4px 12px rgba(146,130,242,.28)}
 .karaoke-start-btn{margin-top:2px}
 .karaoke-start-btn:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
-.karaoke-prep-time{font-family:var(--sans);font-size:13px;font-style:italic;color:rgba(233,220,190,.72)}
-.karaoke-prep-time b{font-style:normal;font-weight:700;color:var(--gold-light);font-variant-numeric:tabular-nums}
 .karaoke-line{margin:0 0 2px;color:#f4e9d2;opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease,color .35s ease,text-shadow .35s ease}
 .karaoke-line.past{opacity:.3;transform:none}
 .karaoke-line.cur{opacity:1;transform:none;color:var(--gold-light);text-shadow:0 0 16px rgba(246,226,122,.45)}
@@ -2911,7 +2909,7 @@ CEREMONY.forEach((s,i)=>{
     };
 
     let ly = null, introEl = null, lineEls = [], lineT = [], lineRole = [], lineWho = [], curIdx = -2, rafId = 0;
-    let prepId = 0, prepEnd = 0, prepActive = false, prepEl = null, prepTimeEl = null;
+    let prepActive = false, prepEl = null;
     let nextEl = null, nextWhoEl = null, nextTEl = null, nextKey = '';
     const buildTimes = (song)=>{
       const lines = song.lines || [];
@@ -3031,19 +3029,11 @@ CEREMONY.forEach((s,i)=>{
     const play = ()=>{
       audio.play().then(()=>{ setPlaying(true); tick(); startLoop(); }).catch(()=>{ setPlaying(false); statusEl.textContent = '♪ нажми «Продолжить»'; });
     };
-    const PREP_MS = 30000;
     const stopPrep = ()=>{
-      if(prepId){ clearInterval(prepId); prepId = 0; }
       prepActive = false;
       if(prepEl) prepEl.hidden = true;
       if(ly) ly.hidden = false;
       if(introEl) introEl.hidden = false;
-    };
-    const showPrep = ()=>{
-      if(!prepActive) return;
-      const left = Math.max(0, Math.ceil((prepEnd - Date.now())/1000));
-      if(prepTimeEl) prepTimeEl.textContent = left;
-      if(left <= 0) startSong();
     };
     const startSong = ()=>{
       if(!prepActive || !current) return;
@@ -3130,7 +3120,6 @@ CEREMONY.forEach((s,i)=>{
               <div class="karaoke-prep-cap">поют</div>
               <div class="karaoke-prep-names">${chosen.map((w,i)=>`<span class="karaoke-prep-name kw-${i}">${w}</span>`).join('')}</div>
               <button class="btn-gold small karaoke-start-btn" type="button">Готовы — поём! 🎤</button>
-              <div class="karaoke-prep-time">старт через <b>30</b> с</div>
             </div>
             <div class="karaoke-next"><span class="karaoke-next-lbl">дальше</span><span class="karaoke-next-who"></span><span class="karaoke-next-t"></span></div>
             <div class="karaoke-lyrics"><p class="karaoke-intro">♪ вступление…</p>${lyricHTML}</div>
@@ -3160,13 +3149,9 @@ CEREMONY.forEach((s,i)=>{
         audio.src = song.audio;
         audio.currentTime = 0;
         setPlaying(false);
-        statusEl.textContent = '♪ подготовка…';
+        statusEl.textContent = '♪ ждём: готовы?';
         prepEl = screenEl.querySelector('.karaoke-prep');
-        prepTimeEl = screenEl.querySelector('.karaoke-prep-time b');
         prepActive = true;
-        prepEnd = Date.now() + PREP_MS;
-        showPrep();
-        prepId = setInterval(showPrep, 200);
         const startBtn = screenEl.querySelector('.karaoke-start-btn');
         if(startBtn) startBtn.onclick = startSong;
         chosen.forEach(w=>counts[w]=(counts[w]||0)+1);
@@ -3195,8 +3180,7 @@ CEREMONY.forEach((s,i)=>{
     el.querySelector('.reset-link').onclick = ()=>{
       for(const k in counts) delete counts[k];
       celebrated = false; current = null;
-      if(prepId){ clearInterval(prepId); prepId = 0; }
-      prepActive = false; prepEl = null; prepTimeEl = null;
+      prepActive = false; prepEl = null;
       if(rafId){ cancelAnimationFrame(rafId); rafId = 0; }
       audio.pause(); audio.removeAttribute('src'); audio.load();
       ly = null; introEl = null; nextEl = null; lineEls = []; lineT = []; lineRole = []; lineWho = []; curIdx = -2;
