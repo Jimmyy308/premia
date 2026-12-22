@@ -805,7 +805,32 @@ button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;posi
 }
 
 /* ---- фоны песен караоке ---- */
-.slide[data-type="karaoke"] > :not(.karaoke-bg):not(.k-remind){position:relative;z-index:2}
+.slide[data-type="karaoke"] > :not(.karaoke-bg):not(.k-remind):not(.k-pop){position:relative;z-index:2}
+.slide[data-type="karaoke"] > .k-pop{
+  position:absolute;left:50%;top:40%;z-index:7;pointer-events:none;
+  display:flex;align-items:center;gap:12px;max-width:min(88vw,640px);
+  padding:14px 26px 15px;border-radius:22px;
+  background:linear-gradient(160deg, rgba(64,20,38,.94), rgba(30,10,24,.94));
+  border:2px solid rgba(255,183,205,.75);
+  box-shadow:0 18px 50px rgba(0,0,0,.6), 0 0 38px rgba(255,120,160,.45), inset 0 0 24px rgba(255,160,190,.12);
+  color:#ffe9f0;font-family:var(--serif);font-size:clamp(18px,2.5vw,28px);line-height:1.3;
+  opacity:0;transform:translate(-50%,-50%) scale(.6);
+}
+.slide[data-type="karaoke"] > .k-pop.on{animation:kPopLife 4.6s cubic-bezier(.2,.9,.25,1) both}
+.k-pop-ico{font-size:.9em;line-height:1;flex:0 0 auto;filter:drop-shadow(0 0 10px rgba(255,140,180,.65))}
+.k-pop-tx{min-width:0}
+@keyframes kPopLife{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.55) rotate(-3deg)}
+  7%{opacity:1;transform:translate(-50%,-50%) scale(1.07) rotate(1deg)}
+  13%{transform:translate(-50%,-50%) scale(1) rotate(0)}
+  78%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-56%) scale(.92)}
+}
+@media (prefers-reduced-motion: reduce){
+  .slide[data-type="karaoke"] > .k-pop{transform:translate(-50%,-50%) scale(1)}
+  .slide[data-type="karaoke"] > .k-pop.on{animation:kPopFade 4.4s linear both}
+}
+@keyframes kPopFade{0%{opacity:0}6%{opacity:1}84%{opacity:1}100%{opacity:0}}
 .karaoke-bg{
   position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
   opacity:0;transition:opacity .8s ease;
@@ -2378,6 +2403,7 @@ const CEREMONY = [
     text:'Рулетка выбирает песню — а жребий решает, кто поёт. От одного до восьми. Микрофон не спрашивает, умеешь ли ты.',
     songs:[
       { title:'Глаза не врут', artist:'Кореш', n:2, th:'love', audio:'media/karaoke-glaza-ne-vrut.mp3',
+        pop:{ txt:'Посмотри соседу в глаза — они не врут', ico:'👀', at:18 },
         parts:'AAAAAAAAAA.AAAAA.***********',
         times:[15.62,19.86,23.96,27.92,31.78,33.64,35.98,37.72,39.78,43.96,null,47.92,49.46,51.48,55.68,59.76,null,70.9,71.86,75.88,79.92,84,87.82,89.6,92.04,93.76,95.82,99.92],
         lines:[
@@ -2392,6 +2418,7 @@ const CEREMONY = [
           'Сука, снова твой голос (Бля)', 'Я бы хотел всё вернуть назад (Но), но уже поздно (Ха)', 'Я бы хотел посмотреть в глаза, стоп, ты серьёзно?',
         ] },
       { title:'Кондиции (Слэй Кинг)', artist:'Влад Раговский', n:3, th:'swag', audio:'media/karaoke-kondicii.mp3',
+        pop:{ txt:'Похвастайся соседу своими кондициями', ico:'💎', at:30 },
         parts:'AAAA.AAAAAAA.AAA.AAAA.AAAAAAA.****',
         times:[0,3.46,5.45,7.44,null,15.1,18.9,26.7,30.92,34.36,38.8,43.38,null,47.1,51.22,53.36,null,54.86,57.04,59.46,61.04,null,62.88,65.88,67.9,71.6,73.56,75.58,77.54,null,79.6,83.54,86.37,89.2],
         lines:[
@@ -2511,6 +2538,7 @@ const CEREMONY = [
           'Под ним десяток солдат. Повиси-ка на нём.', 'А когда надоест, возвращайся назад,', 'Гулять по воде, гулять по воде,', 'Гулять по воде со мной».',
         ] },
       { title:'Розовое вино', artist:'Элджей &amp; Feduk', n:2, th:'wine', audio:'media/karaoke-rozovoe-vino.mp3',
+        pop:{ txt:'Чокнись с соседом — неважно, что в бокале', ico:'🍷', at:6 },
         parts:'ABCDD.********.AABBCCDD.****.BBCC.********.DDAABBCC.****.****',
         times:[0,1.74,5.4,13.62,20.48,null,25.96,30.7,34.88,39.16,42.74,47.9,51.86,55.86,null,60.58,63.7,67.84,73.54,75.46,81.42,85.46,88.36,null,93.06,95.62,97.7,99.78,null,102.04,104.06,106.5,108.2,null,110.1,114.18,118.36,122.72,127.34,131.88,135.24,139.48,null,143.02,145.86,147.56,149.84,151.96,154.3,156.3,157.86,null,160.86,165.48,176.66,180.98,null,193.66,198.36,202.42,206.1],
         lines:[
@@ -2572,6 +2600,7 @@ const CEREMONY = [
           'Я в Анапе, мне пиздато', 'Хэй! - ооо-оо',
         ] },
       { title:'Если ты меня не любишь', artist:'Егор Крид &amp; MOLLY', n:2, th:'rain', audio:'media/karaoke-egor-krid-esli-ty-menya-ne-lyubish.mp3',
+        pop:{ txt:'Скажи соседу: «А я тебя люблю»', ico:'💛', at:11 },
         parts:'BABABBABAB.AA.BBABBBABBBBBBBB.AAAA.AAAAAAAAAAAAAAA.AAAA****.****',
         times:[0.2,1.2,2.3,3.2,4.3,5.9,9.4,10.5,11.6,12.3,null,12.54,18.32,null,23.32,27.48,33.48,35.14,36.1,38.5,42.48,43.3,46.32,48.68,50.72,51.64,53.76,56.32,59,null,63.58,68.66,73.32,78.32,null,84.38,86.5,89.28,91.6,93.88,94.88,98.14,100.86,103.66,105.7,107.84,111.28,113.8,116.54,118.7,null,122.92,128.36,133.32,138.32,143.4,148.34,153.34,158.32,null,183.34,188.7,193.66,198.76],
         lines:[
@@ -2838,6 +2867,7 @@ const CEREMONY = [
           'Креатор знает толк в этом, мы снимем на iPhone', 'Концерты из Москвы, мы пишем это на Samson', 'Я помню, мама говорила: «Выкинь нахуй микрофон»', 'Dexey!',
         ] },
       { title:'Гимн натуралов', artist:'Chervivi', n:3, th:'nature', audio:'media/karaoke-gimn-naturalov.mp3',
+        pop:{ txt:'Покажи соседу бицепс — ты натурал', ico:'💪', at:8 },
         parts:'AAAAAAAA*********************AAAAAAAAA',
         times:[1.6,3.4,5.4,7.3,9.2,11.1,12.8,14.9,16.6,19.6,23.9,28,32,34.4,38.5,42,46,49.5,53.4,57.1,68.8,80.5,83.5,87.1,91.1,95.5,99,102.7,105.8,109.9,112.3,114.4,116.1,117.9,119.8,121.7,123.7,126.3],
         lines:[
@@ -3221,6 +3251,7 @@ function slideHTML(s){
           </div>
         </div>
       </div>
+      <div class="k-pop" aria-live="polite"></div>
       <aside class="k-remind" hidden aria-live="polite">
         <div class="k-remind-cap">задание</div>
         <div class="k-remind-song"></div>
@@ -3870,6 +3901,7 @@ CEREMONY.forEach((s,i)=>{
     const roster = el.querySelector('.karaoke-roster');
     const btn = el.querySelector('.karaoke-btn');
     const remindEl = el.querySelector('.k-remind');
+    const popEl = el.querySelector('.k-pop');
     let avoidSolo = null;
     const nextSong = (()=>{
       let deck = [], lastSong = null;
@@ -3935,6 +3967,7 @@ CEREMONY.forEach((s,i)=>{
 
     let ly = null, introEl = null, lineEls = [], lineT = [], lineRole = [], lineWho = [], curIdx = -2, rafId = 0;
     let prepActive = false, prepEl = null, surpriseEl = null, curSpPlan = null;
+    let popAtT = -1, popShown = false, popTimer = 0;
     let nextEl = null, nextWhoEl = null, nextTEl = null, nextKey = '';
     const buildTimes = (song)=>{
       const lines = song.lines || [];
@@ -4013,6 +4046,7 @@ CEREMONY.forEach((s,i)=>{
     const tick = ()=>{
       if(!ly || !current) return;
       const t = audio.currentTime || 0;
+      if(current.pop && !popShown && popAtT >= 0 && t >= popAtT - 0.1) showPop(current.pop);
       let ci = -1;
       for(let i=0;i<lineT.length;i++){
         const ti = lineT[i];
@@ -4152,6 +4186,22 @@ CEREMONY.forEach((s,i)=>{
         go.onclick = ()=>{ hideSurprise(); startSong(); };
         setTimeout(()=>{ try{ go.focus({ preventScroll:true }); }catch(e){} }, 80);
       }
+    };
+    const hidePop = ()=>{
+      if(popTimer){ clearTimeout(popTimer); popTimer = 0; }
+      popShown = false;
+      if(popEl){ popEl.classList.remove('on'); popEl.innerHTML = ''; }
+    };
+    const showPop = (pop)=>{
+      if(!popEl || !pop || !pop.txt) return;
+      popShown = true;
+      const ico = pop.ico || '✨';
+      popEl.innerHTML = `<span class="k-pop-ico" aria-hidden="true">${ico}</span><span class="k-pop-tx">${pop.txt}</span><span class="k-pop-ico" aria-hidden="true">${ico}</span>`;
+      popEl.classList.remove('on');
+      void popEl.offsetWidth;
+      popEl.classList.add('on');
+      if(popTimer) clearTimeout(popTimer);
+      popTimer = setTimeout(()=>{ popTimer = 0; popEl.classList.remove('on'); }, reduceMotion ? 4400 : 4600);
     };
     const setHockey = (on)=>{ el.classList.toggle('k-hockey', !!on); };
     const KTHEMES = {
@@ -4339,6 +4389,8 @@ CEREMONY.forEach((s,i)=>{
       if(spinning) return;
       hideSurprise();
       hideRemind();
+      hidePop();
+      popAtT = -1;
       setHockey(false);
       setKTheme(null);
       stopPrep();
@@ -4440,6 +4492,7 @@ CEREMONY.forEach((s,i)=>{
           lineRole.push(rr);
           lineWho.push(rr === null ? '' : (rr < 0 ? 'все вместе' : chosen[rr]));
         }
+        popAtT = (song.pop && typeof song.pop.at === 'number' && lineT[song.pop.at] !== null && lineT[song.pop.at] !== undefined) ? lineT[song.pop.at] : -1;
         curIdx = -2;
         if(ly) ly.scrollTop = 0;
         showIdx(-1, false);
@@ -4488,7 +4541,7 @@ CEREMONY.forEach((s,i)=>{
       for(const k in counts) delete counts[k];
       recent.length = 0;
       celebrated = false; current = null;
-      hideSurprise(); hideRemind(); curSpPlan = null; setHockey(false); setKTheme(null);
+      hideSurprise(); hideRemind(); hidePop(); popAtT = -1; curSpPlan = null; setHockey(false); setKTheme(null);
       prepActive = false; prepEl = null;
       if(rafId){ cancelAnimationFrame(rafId); rafId = 0; }
       audio.pause(); audio.removeAttribute('src'); audio.load();
