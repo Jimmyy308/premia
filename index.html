@@ -3229,7 +3229,8 @@ function slideHTML(s){
       </aside>
       <div class="pose-names karaoke-names"></div>
       <div class="pose-roster karaoke-roster"></div>
-      <audio class="karaoke-audio" preload="auto"></audio>`;
+      <audio class="karaoke-audio" preload="auto"></audio>
+      <div class="break-hint"><span class="reset-link">↺ сбросить счёт (для репетиции)</span></div>`;
   }
 
   if(s.type==='pose'){
@@ -4483,6 +4484,23 @@ CEREMONY.forEach((s,i)=>{
     };
     audio.onended = ()=>{ tick(); setPlaying(false); setHockey(false); };
     el._karaokePause = ()=>{ audio.pause(); setPlaying(false); setHockey(false); if(prepActive){ stopPrep(); statusEl.textContent = '♪ на паузе'; } };
+    el.querySelector('.reset-link').onclick = ()=>{
+      for(const k in counts) delete counts[k];
+      recent.length = 0;
+      celebrated = false; current = null;
+      hideSurprise(); hideRemind(); curSpPlan = null; setHockey(false); setKTheme(null);
+      prepActive = false; prepEl = null;
+      if(rafId){ cancelAnimationFrame(rafId); rafId = 0; }
+      audio.pause(); audio.removeAttribute('src'); audio.load();
+      ly = null; introEl = null; nextEl = null; lineEls = []; lineT = []; lineRole = []; lineWho = []; curIdx = -2;
+      namesEl.innerHTML = '';
+      screenEl.innerHTML = idleHTML;
+      controls.hidden = true;
+      setPlaying(false);
+      btn.textContent = 'Крутить песню 🎤';
+      paint(null);
+      fitSlide(el);
+    };
     paint(null);
   }
   if(s.type==='break' && s.kind==='cinema'){
