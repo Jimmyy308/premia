@@ -2952,7 +2952,7 @@ lines:[
         ] },
     ],
     who:['Саня','Марика','Антон','Яна','Ваня','Вадим','Настя','Вероника'],
-    hint:'жребий честный: за круг споют все восемь — рулетка следит, чтобы никто не отсиделся. песни не повторяются: пока не выпадут все 34, каждая — по одному разу. после соло следующей идёт многоголосая: в ней поёт от двух до четырёх, цветные метки показывают, кто ведёт строку, припев — все вместе. семь треков-сюрпризов выпадают только своему солисту — экран подскажет, кому и что делать, а справа будет висеть напоминалка о задании. спели — жми «Ещё песню». сбросить счёт — для репетиции.' },
+  },
 
   { type:'fortune', title:'Предсказания на 2027',
     text:'Ведущий прошёл курс астрологии за один вечер. Тяни предсказание — оно почти наверняка сбудется.',
@@ -3229,8 +3229,7 @@ function slideHTML(s){
       </aside>
       <div class="pose-names karaoke-names"></div>
       <div class="pose-roster karaoke-roster"></div>
-      <audio class="karaoke-audio" preload="auto"></audio>
-      <div class="break-hint">${s.hint} <span class="reset-link">↺ сбросить счёт (для репетиции)</span></div>`;
+      <audio class="karaoke-audio" preload="auto"></audio>`;
   }
 
   if(s.type==='pose'){
@@ -4484,23 +4483,6 @@ CEREMONY.forEach((s,i)=>{
     };
     audio.onended = ()=>{ tick(); setPlaying(false); setHockey(false); };
     el._karaokePause = ()=>{ audio.pause(); setPlaying(false); setHockey(false); if(prepActive){ stopPrep(); statusEl.textContent = '♪ на паузе'; } };
-    el.querySelector('.reset-link').onclick = ()=>{
-      for(const k in counts) delete counts[k];
-      recent.length = 0;
-      celebrated = false; current = null;
-      hideSurprise(); hideRemind(); curSpPlan = null; setHockey(false); setKTheme(null);
-      prepActive = false; prepEl = null;
-      if(rafId){ cancelAnimationFrame(rafId); rafId = 0; }
-      audio.pause(); audio.removeAttribute('src'); audio.load();
-      ly = null; introEl = null; nextEl = null; lineEls = []; lineT = []; lineRole = []; lineWho = []; curIdx = -2;
-      namesEl.innerHTML = '';
-      screenEl.innerHTML = idleHTML;
-      controls.hidden = true;
-      setPlaying(false);
-      btn.textContent = 'Крутить песню 🎤';
-      paint(null);
-      fitSlide(el);
-    };
     paint(null);
   }
   if(s.type==='break' && s.kind==='cinema'){
