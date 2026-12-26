@@ -1858,7 +1858,13 @@ body.idle .edge{opacity:0}
 .cw-tok{transition:transform .82s cubic-bezier(.22,.85,.25,1),opacity .45s ease}
 .cw-tok.cw-noanim{transition:none!important}
 .cw-tok-body{transform-box:fill-box;transform-origin:center}
-.cw-pagon{fill:var(--cw-col,#2b4c8c);stroke:#e8ca72;stroke-width:2.2;transition:fill .5s ease}
+.cw-pagon{fill:var(--cw-col,#a61e2d);stroke:#e8ca72;stroke-width:2.2;transition:fill .5s ease}
+.cw-tok.cw-white .cw-pagon{stroke:#2d2418;stroke-width:2.4}
+.cw-tok.cw-white .cw-pagon-in{stroke:rgba(45,36,24,.36)}
+.cw-tok.cw-white .cw-stripe{fill:rgba(45,36,24,.13)}
+.cw-tok.cw-white .cw-star-rank{fill:#2d2418;stroke:#f6efe0;stroke-width:.6}
+.cw-lyric-hl{transform-box:fill-box;transform-origin:center;animation:cwLyricPulse 1.5s ease-in-out infinite}
+@keyframes cwLyricPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
 .cw-pagon-in{fill:none;stroke:rgba(255,239,180,.62);stroke-width:.8}
 .cw-stripe{fill:rgba(255,236,170,.22)}
 .cw-star-rank{fill:#ffe27a;stroke:#5e430c;stroke-width:.5}
@@ -1909,7 +1915,16 @@ body.idle .edge{opacity:0}
 .cw-btn:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
 .cw-btn.next{background:linear-gradient(180deg,#f6e27a,#c99b2b);color:#1d1306;border-color:#f6e27a}
 .cw-btn.next:hover{filter:brightness(1.07)}
+.cw-lyric{flex-shrink:0;display:flex;align-items:center;gap:10px;text-align:left;padding:5px 10px;border-radius:9px;
+  background:linear-gradient(90deg,rgba(166,30,45,.34),rgba(24,17,8,.92) 34%,rgba(24,17,8,.94));border:1px solid rgba(212,175,55,.42);min-height:33px;overflow:hidden}
+.cw-music{flex-shrink:0;font-family:var(--sans);font-weight:800;font-size:11px;padding:3px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;background:linear-gradient(180deg,#f6e27a,#c99b2b);color:#1d1306;border:1px solid #f6e27a}
+.cw-music:focus-visible{outline:2px solid var(--gold-light);outline-offset:1px}
+.cw-lyric-song{flex-shrink:0;max-width:44%;font-family:var(--serif);font-weight:700;font-size:13.5px;color:#ffe27a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cw-lyric-ours{flex:1 1 0;min-width:0;font-family:var(--sans);font-weight:600;font-size:12px;color:#f3e5c3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:1px solid rgba(212,175,55,.35);padding-left:10px}
 @media (max-height:760px){
+  .cw-lyric{padding:3px 9px;min-height:29px}
+  .cw-lyric-song{font-size:12.5px}
+  .cw-lyric-ours{font-size:11.5px}
   .slide[data-type="civilwar"]{padding-top:34px;padding-bottom:14px}
   .cw-dispatch{min-height:66px;padding:7px 12px}
   .cw-d-title{font-size:14.5px}
@@ -2188,7 +2203,7 @@ const CEREMONY = [
     hint:'жми на карточку со значком 📷 — зал смотрит тот самый скрин из чата.' },
 
   { type:'civilwar', title:'Гражданская война Красоток',
-    desc:'Хроника настоящего конфликта на генеральной карте. 13 фаз — от разрыва до «Святослава».' },
+    desc:'Хроника настоящего конфликта: Красная Армия против Белых и Чёрного Барона под марш 1920 года. 13 фаз.' },
 
   { type:'battle', title:'Кто круче?',
     desc:'Два чемпиона — девочка и мальчик, они перекликаются друг с другом. У каждой команды один человек у кнопки, остальные не жмут ничего — они орут поддержку: кнопка считает клики, микрофон считает крик. Сначала раунд девочек, потом мальчиков. Перед каждым раундом отсчёт «3, 2, 1 — жми!»: жмём только после сигнала, шесть секунд.',
@@ -3616,8 +3631,8 @@ function slideHTML(s){
         </div>
         <div class="cw-head-right">
           <div class="cw-legend">
-            <span class="cw-lg"><i style="background:#2b4c8c"></i>Антон и Яна</span>
-            <span class="cw-lg"><i style="background:#a61e2d"></i>Вика</span>
+            <span class="cw-lg"><i style="background:#a61e2d"></i>Красные (мы)</span>
+            <span class="cw-lg"><i style="background:#f6efe0;box-shadow:0 0 0 1.5px #2d2418"></i>Белые · Барон</span>
             <span class="cw-lg"><i style="background:#7d786d"></i>Нейтралитет</span>
             <span class="cw-lg"><i style="background:#2e7d43"></i>Зелёные гости</span>
             <span class="cw-lg"><i style="background:#7b3294"></i>Фиолетовый ?</span>
@@ -3627,6 +3642,11 @@ function slideHTML(s){
       </div>
       <div class="cw-map-frame">${cwBaseSVG()}</div>
       <div class="cw-chips"></div>
+      <div class="cw-lyric">
+        <button type="button" class="cw-music" title="Марш «Белая армия, чёрный Барон» — включить / пауза">⏸ Песня</button>
+        <span class="cw-lyric-song"></span>
+        <span class="cw-lyric-ours"></span>
+      </div>
       <div class="cw-dispatch">
         <div>
           <div class="cw-d-top"><span class="cw-d-title"></span><span class="cw-d-date"></span></div>
@@ -3638,6 +3658,7 @@ function slideHTML(s){
           <button type="button" class="cw-btn next cw-next">Фаза дальше ➜</button>
         </div>
       </div>
+      <audio class="cw-audio" src="media/belaya-armiya.mp3" preload="auto" loop></audio>
     </div>`;
 
   if(s.type==='battle') return `
@@ -3737,7 +3758,7 @@ function slideHTML(s){
 }
 
 /* ================= Гражданская война Красоток ================= */
-const CW_BLUE = '#2b4c8c', CW_RED = '#a61e2d', CW_GREY = '#7d786d', CW_GREEN = '#2e7d43', CW_PURPLE = '#7b3294';
+const CW_RED = '#a61e2d', CW_WHITE = '#f6efe0', CW_DARK = '#2d2418', CW_GREY = '#7d786d', CW_GREEN = '#2e7d43', CW_PURPLE = '#7b3294';
 
 function cwStar(cx, cy, r, cls){
   const pts = [];
@@ -3780,10 +3801,10 @@ function cwCity(icon, x, y, label, ly, w, col){
   } else if(icon==='bastion'){
     g = '<path d="M'+x+','+(y-23)+' L'+(x+22)+','+(y-9)+' L'+(x+14)+','+(y+18)+' L'+(x-14)+','+(y+18)+' L'+(x-22)+','+(y-9)+' Z" fill="'+col+'" stroke="#3a2810" stroke-width="1.8"/>'
       + '<circle cx="'+x+'" cy="'+y+'" r="6" fill="#f6e27a"/>'
-      + '<path d="M'+x+','+(y-23)+' V'+(y-40)+' l14,4 l-14,5" fill="#a61e2d" stroke="#3a2810" stroke-width="1.2"/>';
+      + '<path d="M'+x+','+(y-23)+' V'+(y-40)+' l14,4 l-14,5" fill="#2d2418" stroke="#3a2810" stroke-width="1.2"/>';
   } else if(icon==='crown'){
-    g = '<path d="M'+(x-21)+','+(y+12)+' L'+(x-25)+','+(y-12)+' L'+(x-11)+','+(y-2)+' L'+x+','+(y-19)+' L'+(x+11)+','+(y-2)+' L'+(x+25)+','+(y-12)+' L'+(x+21)+','+(y+12)+' Z" fill="#d4af37" stroke="#5e0b1c" stroke-width="1.6"/>'
-      + '<circle cx="'+x+'" cy="'+y+'" r="4" fill="#a61e2d"/>';
+    g = '<path d="M'+(x-21)+','+(y+12)+' L'+(x-25)+','+(y-12)+' L'+(x-11)+','+(y-2)+' L'+x+','+(y-19)+' L'+(x+11)+','+(y-2)+' L'+(x+25)+','+(y-12)+' L'+(x+21)+','+(y+12)+' Z" fill="#d4af37" stroke="#2d2418" stroke-width="1.6"/>'
+      + '<circle cx="'+x+'" cy="'+y+'" r="4" fill="#2d2418"/>';
   } else if(icon==='manor'){
     g = '<rect x="'+(x-16)+'" y="'+(y-12)+'" width="32" height="30" fill="#d8c39a" stroke="#3a2810" stroke-width="1.5"/>'
       + '<path d="M'+(x-21)+','+(y-12)+' L'+x+','+(y-28)+' L'+(x+21)+','+(y-12)+' Z" fill="#7d2a35" stroke="#3a2810" stroke-width="1.5"/>'
@@ -3800,7 +3821,7 @@ function cwBaseSVG(){
   for(let y=-300;y<=900;y+=60) gridLines.push('M-600,'+y+' H1800');
   const compass = '<g transform="translate(1152,584)" opacity=".62">'
     + '<circle r="28" fill="#f7ecd0" stroke="#6d5326" stroke-width="1.4"/><circle r="22" fill="none" stroke="#6d5326" stroke-width=".7"/>'
-    + '<path d="M0,-26 L6,0 L0,26 L-6,0 Z" fill="#2b4c8c"/><path d="M-26,0 L0,-6 L26,0 L0,6 Z" fill="#a61e2d"/>'
+    + '<path d="M0,-26 L6,0 L0,26 L-6,0 Z" fill="#a61e2d"/><path d="M-26,0 L0,-6 L26,0 L0,6 Z" fill="#2d2418"/>'
     + '<circle r="3" fill="#d4af37" stroke="#3a2810" stroke-width=".8"/>'
     + '<text y="-31" font-family="Playfair Display,serif" font-weight="900" font-size="10" text-anchor="middle" fill="#5e4318">N</text></g>';
   return `<svg viewBox="0 0 1200 630" preserveAspectRatio="xMidYMid meet" aria-label="Карта Гражданской войны Красоток">
@@ -3812,30 +3833,31 @@ function cwBaseSVG(){
       <marker id="cwAHgr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#2e7d43"/></marker>
       <marker id="cwAHp" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#7b3294"/></marker>
       <radialGradient id="cwFire" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff3a8"/><stop offset="45%" stop-color="#ff9d2e"/><stop offset="100%" stop-color="#c22b1c" stop-opacity="0"/></radialGradient>
-      <radialGradient id="cwBlueGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#4a78d6" stop-opacity=".45"/><stop offset="100%" stop-color="#4a78d6" stop-opacity="0"/></radialGradient>
+      <radialGradient id="cwRedGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#d92b2b" stop-opacity=".48"/><stop offset="100%" stop-color="#d92b2b" stop-opacity="0"/></radialGradient>
     </defs>
     <g stroke="#9c7f4d" stroke-width=".55" opacity=".22">${gridLines.map(d=>'<path d="'+d+'"/>').join('')}</g>
-    <path d="M20,250 C90,190 220,150 380,210 C470,250 480,410 390,480 C260,545 110,520 35,450 Z" fill="#2b4c8c" opacity=".075"/>
-    <path d="M790,120 C880,55 1110,45 1180,150 C1210,290 1180,480 1050,505 C930,500 820,420 790,300 Z" fill="#a61e2d" opacity=".085"/>
+    <path d="M20,250 C90,190 220,150 380,210 C470,250 480,410 390,480 C260,545 110,520 35,450 Z" fill="#a61e2d" opacity=".085"/>
+    <path d="M790,120 C880,55 1110,45 1180,150 C1210,290 1180,480 1050,505 C930,500 820,420 790,300 Z" fill="#fffdf6" opacity=".62" stroke="#2d2418" stroke-opacity=".18" stroke-width="1.6"/>
     <path d="M430,175 Q600,205 745,175" fill="none" stroke="#6e5530" stroke-width="1.5" stroke-dasharray="5 6" opacity=".38"/>
-    <text class="cw-region-lbl" x="205" y="56" fill="#1f3c78">ОБЛАСТЬ КРАСОТОК</text>
-    <text class="cw-region-lbl" x="948" y="52" fill="#8c1624">ИМПЕРИЯ ЭМПАТИИ</text>
+    <text class="cw-region-lbl" x="205" y="56" fill="#a61e2d">ОБЛАСТЬ КРАСОТОК</text>
+    <text class="cw-region-lbl" x="948" y="52" fill="#2d2418">ИМПЕРИЯ ЭМПАТИИ</text>
     <text class="cw-top-banner" x="600" y="37">✦ ТЕАТР ВОЕННЫХ ДЕЙСТВИЙ · КАРТА ГЕНЕРАЛЬНОГО ШТАБА ✦</text>
     <ellipse cx="308" cy="552" rx="132" ry="52" fill="#2e7d43" opacity=".10" stroke="#2e7d43" stroke-width="1.5" stroke-dasharray="5 5"/>
     <ellipse cx="650" cy="552" rx="152" ry="44" fill="#8b867c" opacity=".16" stroke="#6e6a61" stroke-width="1.8" stroke-dasharray="7 5"/>
     ${compass}
-    ${cwCity('house', 78, 74, 'Дом Антона', 114, 104, '#2b4c8c')}
-    ${cwCity('star', 172, 262, 'Рижские красотки', 312, 132, '#2b4c8c')}
+    ${cwCity('house', 78, 74, 'Дом Антона', 114, 104, '#a61e2d')}
+    ${cwCity('star', 172, 262, 'Рижские красотки', 312, 132, '#a61e2d')}
     ${cwCity('inst', 575, 92, 'Институт', 134, 88, '#8a6d1f')}
     ${cwCity('inn', 105, 420, 'Притон Вадима', 462, 132, '#8a4b22')}
     ${cwCity('banya', 580, 316, 'Баня · ДР Яны', 362, 116, '#8a4b22')}
-    ${cwCity('bastion', 1082, 88, 'Форт «Эмпатия»', 130, 122, '#a61e2d')}
+    ${cwCity('bastion', 1082, 88, 'Форт «Эмпатия»', 130, 122, '#3b3328')}
     ${cwCity('crown', 1115, 312, 'Штаб Вики', 354, 90, '#a61e2d')}
     ${cwCity('manor', 965, 490, 'Дом Хабировой', 534, 122, '#a61e2d')}
     <rect class="cw-loc-pill" x="552" y="479" width="196" height="21" rx="6"/>
     <text class="cw-loc-txt" x="650" y="494">Серая зона нейтралитета</text>
     <g class="cw-fx"></g>
     <g class="cw-tokens"></g>
+    <g class="cw-lyric-fx" pointer-events="none"></g>
   </svg>`;
 }
 
@@ -3848,7 +3870,7 @@ const CW_TOKENS = [
   { id:'nastya', name:'Настя',        role:'Спецкорпус',  stars:2, camp:'grey' },
   { id:'vanya',  name:'Ваня',         role:'нейтралитет', stars:1, camp:'grey' },
   { id:'vmel',   name:'Вероничка',    role:'нейтралитет', stars:1, camp:'grey' },
-  { id:'vika',   name:'Вика',         role:'Императрица', stars:3, camp:'grey' },
+  { id:'vika',   name:'Вика',         role:'Чёрный Барон', stars:3, camp:'grey' },
   { id:'kamila', name:'Камила',       role:'наблюдатель', stars:3, camp:'grey' },
   { id:'khab',   name:'Хабирова',     role:'бывший член', stars:2, camp:'grey' },
   { id:'nika',   name:'Ника Трусова', role:'союзница',    stars:2, camp:'grey' },
@@ -3868,9 +3890,9 @@ const CW_PHASES = [
     greyRole:'красотки', pos:{anton:[495,195],yana:[365,195],vadim:[375,445],sanya:[300,330],marika:[445,335],nastya:[743,296],vanya:[585,552],vmel:[730,552],vika:[674,193],kamila:[815,195],khab:[755,420],nika:[885,382],fedos:[245,552],masha:[372,552],dima:[1075,200]}, camps:{}, roles:{dima:'фиолетовый'}, badges:{vika:'💔'}, fx:['breakup']
   },
 {
-    short:'Раскол', title:'Фаза II · Раскол: я с Яной против Вики', date:'День 0 · после разрыва', sound:'break',
-    text:'Раскалываемся мы с Викой: я — с Яной против неё, остальные «Красотки» пока смотрят. Федос и Маша приезжают один раз: не «Красотки», а просто зелёные гости — за меня. Федос: «всегда знал, что ты любишь Яну», а про Вику сказать ничего не может. Дима (фиолетовый) тоже вроде бы за меня — но про Вику молчит.',
-    pos:{anton:[300,225],yana:[435,225],vadim:[290,425],sanya:[700,190],marika:[705,345],nastya:[450,425],vanya:[585,552],vmel:[730,552],vika:[1004,305],kamila:[973,185],khab:[849,175],nika:[895,403],fedos:[245,552],masha:[372,552],dima:[172,168]}, camps:{anton:'blue', yana:'blue', vika:'red'}, roles:{anton:'Фельдмаршал', yana:'Начштаба', vika:'Императрица', dima:'якобы за меня'}, badges:{anton:'!', yana:'♥'}, fx:['split']
+    short:'Раскол', title:'Фаза II · Раскол: Красные против Белых', date:'День 0 · после разрыва', sound:'break',
+    text:'Мы с Яной — Красная Армия, Вика — Белые, а сама она — Чёрный Барон: «снова готовят нам царский трон». Федос и Маша приезжают один раз: не «Красотки», а зелёные гости — за меня. Федос: «всегда знал, что ты любишь Яну», про Вику сказать не может. Дима (фиолетовый) якобы за меня — но про Вику молчит.',
+    pos:{anton:[300,225],yana:[435,225],vadim:[290,425],sanya:[700,190],marika:[705,345],nastya:[450,425],vanya:[585,552],vmel:[730,552],vika:[1004,305],kamila:[973,185],khab:[849,175],nika:[895,403],fedos:[245,552],masha:[372,552],dima:[172,168]}, camps:{anton:'red', yana:'red', vika:'white'}, roles:{anton:'Фельдмаршал', yana:'Начштаба', vika:'Чёрный Барон', dima:'якобы за меня'}, badges:{anton:'!', yana:'♥', vika:'♛'}, fx:['split']
   },
 {
     short:'Прикрытие', title:'Фаза III · Операция «Прикрытие»', date:'День 0 · дом Антона', sound:'diplomat',
@@ -3879,28 +3901,28 @@ const CW_PHASES = [
   },
 {
     short:'Удар', title:'Фаза IV · Удар в спину', date:'День 0 · за спиной Яны', sound:'boom',
-    text:'Пока Яна у Камилы, та за спиной: «Антон — лох ебанный» — понимает Вику, встаёт с красными и объявляет бойкот за спиной Антона. Саня, Марика и Вадим ещё не выбрали. Дима (фиолетовый) якобы за меня: называет Камилу «странной мужеподобной девушкой», не понимает Хабирову — но про Вику молчит.',
-    pos:{anton:[200,181],yana:[745,235],vadim:[80,181],sanya:[335,189],marika:[300,398],nastya:[330,293],vanya:[585,552],vmel:[730,552],vika:[1010,301],kamila:[995,197],khab:[865,165],nika:[915,405],fedos:[245,552],masha:[372,552],dima:[455,365]}, camps:{kamila:'red'}, roles:{kamila:'Главком Эмпатии', dima:'осуждает Камилу'}, badges:{kamila:'⚔', yana:'!'}, fx:['backstab']
+    text:'Пока Яна у Камилы, та за спиной: «Антон — лох ебанный» — понимает Вику, встаёт к белым и объявляет бойкот за спиной Антона. Саня, Марика и Вадим ещё не выбрали. Дима (фиолетовый) якобы за меня: называет Камилу «странной мужеподобной девушкой», не понимает Хабирову — но про Вику молчит.',
+    pos:{anton:[200,181],yana:[745,235],vadim:[80,181],sanya:[335,189],marika:[300,398],nastya:[330,293],vanya:[585,552],vmel:[730,552],vika:[1010,301],kamila:[995,197],khab:[865,165],nika:[915,405],fedos:[245,552],masha:[372,552],dima:[455,365]}, camps:{kamila:'white'}, roles:{kamila:'Главком Эмпатии', dima:'осуждает Камилу'}, badges:{kamila:'⚔', yana:'!'}, fx:['backstab']
   },
 {
     short:'Вадим', title:'Фаза V · Первый звонок: Вадим сразу на моей стороне', date:'День 1 · обзвон друзей', sound:'phone',
     text:'Когда стало совсем худо и потянуло обратно к Вике, я начал звонить друзьям. Первым — Вадиму. Вадим слушает и СРАЗУ встаёт на мою сторону: «я с тобой». Саня и Марика пока остаются вне лагерей.',
-    pos:{anton:[300,215],yana:[430,225],vadim:[294,360],sanya:[650,215],marika:[715,345],nastya:[475,430],vanya:[585,552],vmel:[730,552],vika:[1006,309],kamila:[995,185],khab:[870,170],nika:[894,403],fedos:[245,552],masha:[372,552],dima:[679,119]}, camps:{vadim:'blue'}, roles:{kamila:'Главком Эмпатии', vadim:'Прикрытие', dima:'фиолетовый'}, badges:{vadim:'★'}, fx:['vadim']
+    pos:{anton:[300,215],yana:[430,225],vadim:[294,360],sanya:[650,215],marika:[715,345],nastya:[475,430],vanya:[585,552],vmel:[730,552],vika:[1006,309],kamila:[995,185],khab:[870,170],nika:[894,403],fedos:[245,552],masha:[372,552],dima:[679,119]}, camps:{vadim:'red'}, roles:{kamila:'Главком Эмпатии', vadim:'Прикрытие', dima:'фиолетовый'}, badges:{vadim:'★'}, fx:['vadim']
   },
 {
     short:'Притон', title:'Фаза VI · Сбор в «Притоне»: Саня и Марика — за меня', date:'День 1 · вечер · Ленина, 148', sound:'phone',
     text:'Сбор в нашем штабе — «Притоне Вадима» (Ленина, 148): на меня встают Саня и Марика — теперь нас пятеро с Яной, Вадимом и Саней, и вечером в «Притоне» мы крепко обсуждаем Вику и Камилу. Вероничка всё знает и выбирает нейтралитет. Ваня поддерживает словами, но тоже нейтралитет — ссориться с Камилой не хочет. Настя пока не выбирала сторону.',
-    pos:{anton:[255,365],yana:[395,365],vadim:[255,475],sanya:[395,475],marika:[535,422],nastya:[305,245],vanya:[585,552],vmel:[730,552],vika:[1005,291],kamila:[1015,186],khab:[875,175],nika:[915,405],fedos:[143,552],masha:[417,269],dima:[842,545]}, camps:{sanya:'blue', marika:'blue'}, roles:{kamila:'Главком Эмпатии', marika:'В коалиции', sanya:'В коалиции', dima:'фиолетовый'}, badges:{sanya:'★', marika:'★', vanya:'?', vmel:'○'}, fx:['priton']
+    pos:{anton:[255,365],yana:[395,365],vadim:[255,475],sanya:[395,475],marika:[535,422],nastya:[305,245],vanya:[585,552],vmel:[730,552],vika:[1005,291],kamila:[1015,186],khab:[875,175],nika:[915,405],fedos:[143,552],masha:[417,269],dima:[842,545]}, camps:{sanya:'red', marika:'red'}, roles:{kamila:'Главком Эмпатии', marika:'В коалиции', sanya:'В коалиции', dima:'фиолетовый'}, badges:{sanya:'★', marika:'★', vanya:'?', vmel:'○'}, fx:['priton']
   },
 {
     short:'Институт', title:'Фаза VII · Ледяной Институт', date:'День 2 · институт', sound:'cold',
-    text:'Камила полностью игнорирует Антона — и бывший член Вероника Хабирова начинает игнорировать тоже (становится врагом — красным). Никто не спрашивает, почему он ушёл от Вики. Вадим: «ебал всех их в рот» — и обещает ходить в институт, чтобы Антон не был один. Саня — так же.',
-    pos:{anton:[575,215],yana:[445,325],vadim:[455,215],sanya:[335,215],marika:[305,335],nastya:[175,175],vanya:[585,552],vmel:[730,552],vika:[1005,280],kamila:[745,215],khab:[885,130],nika:[915,405],fedos:[262,552],masha:[374,552],dima:[150,555]}, camps:{khab:'red'}, roles:{kamila:'Главком Эмпатии', khab:'враг', vadim:'Щит Института', dima:'про Вику молчит'}, badges:{anton:'!?', vadim:'🛡', sanya:'!', kamila:'✕', khab:'✕'}, fx:['inst']
+    text:'Камила полностью игнорирует Антона — и бывший член Вероника Хабирова начинает игнорировать тоже (встаёт к белым — теперь враг). Никто не спрашивает, почему он ушёл от Вики. Вадим: «ебал всех их в рот» — и обещает ходить в институт, чтобы Антон не был один. Саня — так же.',
+    pos:{anton:[575,215],yana:[445,325],vadim:[455,215],sanya:[335,215],marika:[305,335],nastya:[175,175],vanya:[585,552],vmel:[730,552],vika:[1005,280],kamila:[745,215],khab:[885,130],nika:[915,405],fedos:[262,552],masha:[374,552],dima:[150,555]}, camps:{khab:'white'}, roles:{kamila:'Главком Эмпатии', khab:'враг', vadim:'Щит Института', dima:'про Вику молчит'}, badges:{anton:'!?', vadim:'🛡', sanya:'!', kamila:'✕', khab:'✕'}, fx:['inst']
   },
 {
     short:'Шабаш', title:'Фаза VIII · Письмо про «эмпатию» и ночной шабаш', date:'Месяц спустя · ночь', sound:'shabash',
     text:'Камила пишет Яне: все её старые друзья перестали с ней общаться, они плохие, а у всех красоток нет эмоционального интеллекта («мне похуй на красоток»). В ту же ночь Камила, Вероника Хабирова и Ника Трусова собираются дома у Хабировой — обсуждают, какие плохие старые красотки.',
-    pos:{anton:[468,386],yana:[232,365],vadim:[180,180],sanya:[335,238],marika:[346,338],nastya:[305,475],vanya:[585,552],vmel:[730,552],vika:[1085,215],kamila:[840,405],khab:[970,405],nika:[1100,407],fedos:[193,552],masha:[417,552],dima:[68,170]}, camps:{nika:'red'}, roles:{kamila:'Главком Эмпатии', khab:'враг', dima:'про Вику молчит'}, badges:{nika:'🔥', yana:'✉'}, fx:['shabash']
+    pos:{anton:[468,386],yana:[232,365],vadim:[180,180],sanya:[335,238],marika:[346,338],nastya:[305,475],vanya:[585,552],vmel:[730,552],vika:[1085,215],kamila:[840,405],khab:[970,405],nika:[1100,407],fedos:[193,552],masha:[417,552],dima:[68,170]}, camps:{nika:'white'}, roles:{kamila:'Главком Эмпатии', khab:'враг', dima:'про Вику молчит'}, badges:{nika:'🔥', yana:'✉'}, fx:['shabash']
   },
 {
     short:'Разнос', title:'Фаза IX · Отказ, три «друга» и поиск шпиона', date:'Перед ДР Яны', sound:'rage',
@@ -3915,7 +3937,7 @@ const CW_PHASES = [
 {
     short:'Баня', title:'Фаза XI · Банный ДР Яны: вердикт по шпиону', date:'День банного ДР и неделя после', sound:'banya',
     text:'Вадим успокаивает: «никто не расскажет». Насте рассказывают всё — и Настя только ЗДЕСЬ встаёт на сторону Антона и Яны: «люблю вас и только вас». Шпиона нет! Пьяный Ваня клянётся «всегда быть на стороне Антона» (сомнения остаются). Хабирову объявляют «нерукопожатной» — через неделю Антон ей не здоровается.',
-    pos:{anton:[475,210],yana:[610,210],vadim:[335,244],sanya:[335,453],marika:[300,348],nastya:[545,422],vanya:[585,552],vmel:[745,552],vika:[925,225],kamila:[1045,195],khab:[1010,398],nika:[865,398],fedos:[245,552],masha:[372,552],dima:[753,422]}, camps:{nastya:'blue'}, roles:{kamila:'Главком Эмпатии', khab:'враг', yana:'Именинница', nastya:'своя навсегда', vanya:'за Антона?', dima:'под вопросом'}, badges:{nastya:'♥', yana:'♥', vanya:'?', khab:'✕', dima:'?'}, fx:['banya']
+    pos:{anton:[475,210],yana:[610,210],vadim:[335,244],sanya:[335,453],marika:[300,348],nastya:[545,422],vanya:[585,552],vmel:[745,552],vika:[925,225],kamila:[1045,195],khab:[1010,398],nika:[865,398],fedos:[245,552],masha:[372,552],dima:[753,422]}, camps:{nastya:'red'}, roles:{kamila:'Главком Эмпатии', khab:'враг', yana:'Именинница', nastya:'своя навсегда', vanya:'за Антона?', dima:'под вопросом'}, badges:{nastya:'♥', yana:'♥', vanya:'?', khab:'✕', dima:'?'}, fx:['banya']
   },
 {
     short:'Игнор', title:'Фаза XII · «НЕ ПРОЩЕНО» и холодная война', date:'Ночь на притоне → месяцы после', sound:'ignore',
@@ -3925,7 +3947,7 @@ const CW_PHASES = [
 {
     short:'Святослав', title:'Фаза XIII · 25 декабря 2025 · «Святослав»', date:'25.12.2025 · эпилог года', sound:'schism',
     text:'Война затихает и вспыхивает: за спиной — друг друга, в лицо — улыбки. Антон замечает: Вика стала ещё сумасшедшее, а Камила превращается в «Святослава» — говорит только о себе и орёт на Веронику Хабирову и Нику Трусову. Раскол начинается уже СРЕДИ НИХ.',
-    pos:{anton:[175,181],yana:[315,225],vadim:[175,524],sanya:[255,365],marika:[395,355],nastya:[300,470],vanya:[585,552],vmel:[730,552],vika:[875,405],kamila:[945,265],khab:[1105,215],nika:[1105,407],fedos:[412,456],masha:[412,552],dima:[450,115]}, camps:{}, roles:{kamila:'СВЯТОСЛАВ', vika:'ещё безумнее', khab:'под огнём', nika:'под огнём', dima:'под вопросом'}, badges:{kamila:'👑', vika:'🌀', khab:'💥', nika:'!', dima:'?'}, fx:['svyatoslav']
+    pos:{anton:[175,181],yana:[315,225],vadim:[175,524],sanya:[255,365],marika:[395,355],nastya:[300,470],vanya:[585,552],vmel:[730,552],vika:[875,405],kamila:[945,265],khab:[1105,215],nika:[1105,407],fedos:[412,456],masha:[412,552],dima:[450,115]}, camps:{}, roles:{kamila:'СВЯТОСЛАВ', vika:'Чёрный Барон', khab:'под огнём', nika:'под огнём', dima:'под вопросом'}, badges:{kamila:'👑', vika:'🌀', khab:'💥', nika:'!', dima:'?'}, fx:['svyatoslav']
   }
 ];
 
@@ -3936,6 +3958,37 @@ const CW_CAMP_AT = (()=>{
     if(ph.camps) Object.keys(ph.camps).forEach(k=>{ base[k] = ph.camps[k]; });
     return Object.assign({}, base);
   });
+})();
+
+
+const CW_LYRIC_CUES = (()=>{
+  const chorus = (t, g) => [
+    {t:t, song:'«Так пусть же Красная сжимает властно»', ours:'У нас: Красная Армия держит строй и сжимает властно — никаких отступлений', hl:'anton'},
+    {t:t+g[0], song:'«Свой штык мозолистой рукой»', ours:'У нас: штык — это наши обзвоны, бани и предъявы; руки уже мозолистые'},
+    {t:t+g[1], song:'«И все должны мы неудержимо»', ours:'У нас: идём неудержимо — от Притона через Институт и Шабаш'},
+    {t:t+g[2], song:'«Идти в последний смертный бой!»', ours:'У нас: идём до конца — хоть до самого «Святослава»'}
+  ];
+  return [
+    {t:0, song:'♪ «Белая армия, чёрный Барон» · марш 1920', ours:'У нас: Красная Армия (я и Яна) против Белых и Чёрного Барона — Вики'},
+    {t:2.74, song:'«Белая армия, чёрный Барон»', ours:'У нас: Белые — войско Вики, а Чёрный Барон — сама Вика', hl:'vika'},
+    {t:7.68, song:'«Снова готовят нам царский трон»', ours:'У нас: Белые снова хотят посадить Вику на царский трон'},
+    {t:12.36, song:'«Но от тайги до британских морей»', ours:'У нас: от Рижских красоток и Притона на Ленина, 148 до самых морей'},
+    {t:16.38, song:'«Красная Армия всех сильней»', ours:'У нас: моя Красная Армия — я, Яна и все наши — всех сильней', hl:'anton'},
+    ...chorus(20.50, [4.38, 8.64, 12.58]),
+    ...chorus(37.50, [4.28, 8.32, 12.38]),
+    {t:55.18, song:'«Красная Армия, марш вперёд!»', ours:'У нас: звонок Вадиму и сбор в «Притоне» — наш марш вперёд!', hl:'anton'},
+    {t:59.70, song:'«Реввоенсовет нас в бой зовёт»', ours:'У нас: наш Реввоенсовет — штаб Антона и Яны — зовёт в бой'},
+    {t:64.42, song:'«Ведь от тайги до британских морей»', ours:'У нас: хоть от бани Яны до Штаба Вики — вся карта наша'},
+    {t:68.58, song:'«Красная Армия всех сильней»', ours:'У нас: даже серые нейтралы видят — красные сильней', hl:'anton'},
+    ...chorus(72.16, [4.28, 8.52, 12.50]),
+    ...chorus(89.10, [4.30, 8.08, 12.22]),
+    {t:106.56, song:'«Белая армия, чёрный Барон»', ours:'У нас: Барон всё ещё хочет трон, но Красные уже окрепли', hl:'vika'},
+    {t:111.26, song:'«Снова готовят нам царский трон»', ours:'У нас: Диме бы молчать про Вику — но царский трон им не светит'},
+    {t:115.52, song:'«Но от тайги до британских морей»', ours:'У нас: и от тайги, и от морей — от Ленина, 148 до Риги'},
+    {t:119.98, song:'«Красная Армия всех сильней»', ours:'У нас: моя Красная Армия всех сильней — и точка', hl:'anton'},
+    ...chorus(123.60, [4.60, 8.56, 12.72]),
+    ...chorus(140.30, [4.38, 8.46, 13.68])
+  ];
 })();
 
 function cwMount(el, s){
@@ -3949,6 +4002,12 @@ function cwMount(el, s){
   const btnPrev = el.querySelector('.cw-prev');
   const btnNext = el.querySelector('.cw-next');
   const btnReset = el.querySelector('.cw-reset');
+  const audio = el.querySelector('.cw-audio');
+  const musicBtn = el.querySelector('.cw-music');
+  const songEl = el.querySelector('.cw-lyric-song');
+  const oursEl = el.querySelector('.cw-lyric-ours');
+  const lyrFx = el.querySelector('.cw-lyric-fx');
+  let curPos = CW_HOME, lastCueIdx = -2, lyricTimer = null;
   const tokEls = {};
 
   CW_TOKENS.forEach(t=>{
@@ -3959,7 +4018,7 @@ function cwMount(el, s){
     const sy = t.stars===1 ? [-8] : (t.stars===2 ? [-12,-4] : [-16,-8,0]);
     sy.forEach(y=>{ stars += cwStar(0, y, 5.6); });
     const isGrey = t.camp==='grey';
-    const col = t.camp==='blue' ? CW_BLUE : (t.camp==='red' ? CW_RED : (t.camp==='green' ? CW_GREEN : (t.camp==='purple' ? CW_PURPLE : CW_GREY)));
+    const col = t.camp==='red' ? CW_RED : (t.camp==='white' ? CW_WHITE : (t.camp==='green' ? CW_GREEN : (t.camp==='purple' ? CW_PURPLE : CW_GREY)));
     g.style.setProperty('--cw-col', col);
     g.innerHTML = `<g class="cw-tok-body">
       <rect class="cw-tok-hit" x="-56" y="-43" width="112" height="96" fill="transparent"/>
@@ -3993,7 +4052,7 @@ function cwMount(el, s){
     const st = 'style="animation-delay:'+(delay||0)+'s"';
     const stroke = 'stroke="'+col+'" stroke-width="4" ' + (dashed?'stroke-dasharray="8 6"':'') + ' marker-end="url(#'+marker+')"';
     let out = '<path d="'+d+'" class="'+(dashed?'cw-arr-d':'cw-arr')+'" '+(dashed?'':'pathLength="1" ')+stroke+' '+st+'/>';
-    if(lbl) out += tag(lx, ly, lbl, col==='#a61e2d'?'#8c1624':'#1f3c78', delay||0);
+    if(lbl) out += tag(lx, ly, lbl, col==='#a61e2d'?'#8c1624':'#2d2418', delay||0);
     return { svg: out, d };
   }
   function tag(x, y, txt, col, delay){
@@ -4068,12 +4127,12 @@ function cwMount(el, s){
       } else if(k==='split'){
         ['anton','yana'].forEach((id, i)=>{
           const q = P[id];
-          out += '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="48" fill="url(#cwBlueGlow)" class="cw-fade" style="animation-delay:'+(i*.1)+'s"/>';
+          out += '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="48" fill="url(#cwRedGlow)" class="cw-fade" style="animation-delay:'+(i*.1)+'s"/>';
         });
-        out += conn('anton','yana', -14, CW_BLUE, 'cwAHb', false, .08).svg;
+        out += conn('anton','yana', -14, CW_RED, 'cwAHr', false, .08).svg;
         const lm = mid('anton','yana', 0, -62);
         out += tag(lm[0], lm[1], 'он любит Яну', '#8c2450', .3);
-        out += conn('vika','anton', -48, CW_RED, 'cwAHr', true, .25).svg;
+        out += conn('vika','anton', -48, CW_DARK, 'cwAHk', true, .25).svg;
         out += tag(705, 448, 'ещё не выбрали', '#5e5548', .4);
         out += conn('fedos','anton', -110, CW_GREEN, 'cwAHgr', true, .2).svg;
         out += tag(380, 492, '«всё знал, что любишь Яну»', '#1f5c30', .45);
@@ -4083,68 +4142,68 @@ function cwMount(el, s){
       } else if(k==='vadim'){
         ['anton','yana','vadim'].forEach((id, i)=>{
           const q = P[id];
-          out += '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="48" fill="url(#cwBlueGlow)" class="cw-fade" style="animation-delay:'+(i*.1)+'s"/>';
+          out += '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="48" fill="url(#cwRedGlow)" class="cw-fade" style="animation-delay:'+(i*.1)+'s"/>';
         });
-        out += conn('vadim','anton', -20, CW_BLUE, 'cwAHb', false, .12).svg;
-        out += '<circle cx="'+P.vadim[0]+'" cy="'+P.vadim[1]+'" r="56" fill="none" stroke="#2b4c8c" stroke-width="2.5" stroke-dasharray="5 4" class="cw-fade"/>';
-        out += tag(360, 128, 'Вадим сразу на моей стороне', '#1f3c78', .25);
+        out += conn('vadim','anton', -20, CW_RED, 'cwAHr', false, .12).svg;
+        out += '<circle cx="'+P.vadim[0]+'" cy="'+P.vadim[1]+'" r="56" fill="none" stroke="#a61e2d" stroke-width="2.5" stroke-dasharray="5 4" class="cw-fade"/>';
+        out += tag(360, 128, 'Вадим сразу на моей стороне', '#a61e2d', .25);
         out += tag(690, 446, 'ещё не выбрали', '#5e5548', .4);
       } else if(k==='cover'){
-        const c = conn('anton','kamila', -75, CW_BLUE, 'cwAHb', true, .05);
+        const c = conn('anton','kamila', -75, CW_RED, 'cwAHr', true, .05);
         out += c.svg;
-        out += '<rect width="18" height="13" rx="2" fill="#fbf2da" stroke="#1f3c78" stroke-width="2"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.06;0.82;1" dur="1.5s" fill="freeze"/><animateMotion dur="1.5s" fill="freeze" path="'+c.d+'"/></rect>';
+        out += '<rect width="18" height="13" rx="2" fill="#fbf2da" stroke="#a61e2d" stroke-width="2"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.06;0.82;1" dur="1.5s" fill="freeze"/><animateMotion dur="1.5s" fill="freeze" path="'+c.d+'"/></rect>';
         const t = P.yana;
-        out += tag(t[0], t[1]-58, '«Они расстались… ничего нет»', '#1f3c78', .2);
+        out += tag(t[0], t[1]-58, '«Они расстались… ничего нет»', '#a61e2d', .2);
       } else if(k==='backstab'){
-        out += conn('yana','anton', 48, CW_BLUE, 'cwAHb', false, .1).svg;
+        out += conn('yana','anton', 48, CW_RED, 'cwAHr', false, .1).svg;
         const km = P.kamila;
         const targets = [[445,158],[420,218],[470,272]];
         targets.forEach((tg, i)=>{
           const sx = km[0]-34, sy = km[1]+(i-1)*12;
           const cx = (sx+tg[0])/2, cy = Math.min(sy, tg[1]) - 55;
-          const a = arrowSvg(sx, sy, cx, cy, tg[0], tg[1], CW_RED, 'cwAHr', false, i*.16);
+          const a = arrowSvg(sx, sy, cx, cy, tg[0], tg[1], CW_DARK, 'cwAHk', false, i*.16);
           out += a.svg;
           out += boom(a.d, tg[0], tg[1], .25+i*.35, '#a61e2d');
         });
-        out += '<g class="cw-fade" transform="translate(712,222)"><circle r="15" fill="#a61e2d" stroke="#fff2cf" stroke-width="2.5"/>'
+        out += '<g class="cw-fade" transform="translate(712,222)"><circle r="15" fill="#2d2418" stroke="#fff2cf" stroke-width="2.5"/>'
           + '<text y="5" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Manrope,sans-serif">✕</text></g>';
-        out += stamp(km[0]-112, km[1]+118, 176, 'БОЙКОТ', 'за спиной Антона', '#a61e2d', -13);
+        out += stamp(km[0]-112, km[1]+118, 176, 'БОЙКОТ', 'за спиной Антона', '#2d2418', -13);
       } else if(k==='priton'){
         ['anton','yana','vadim','sanya','marika'].forEach((id, i)=>{
           const q = P[id];
-          out += '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="48" fill="url(#cwBlueGlow)" class="cw-fade" style="animation-delay:'+(i*.1)+'s"/>';
+          out += '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="48" fill="url(#cwRedGlow)" class="cw-fade" style="animation-delay:'+(i*.1)+'s"/>';
         });
-        out += conn('sanya','anton', 30, CW_BLUE, 'cwAHb', true, .15).svg;
+        out += conn('sanya','anton', 30, CW_RED, 'cwAHr', true, .15).svg;
         const v = P.vadim;
         out += tag(v[0]+10, v[1]+74, '«и как дальше жить?!»', '#3b2a16', .3);
       } else if(k==='inst'){
-        out += conn('vadim','anton', -14, CW_BLUE, 'cwAHb', false, .05).svg;
+        out += conn('vadim','anton', -14, CW_RED, 'cwAHr', false, .05).svg;
         const sA = P.sanya, tA = P.anton;
         const dArch = 'M'+(sA[0]+30)+','+(sA[1]-18)+' Q'+((sA[0]+tA[0])/2)+','+(sA[1]-92)+' '+(tA[0]-38)+','+(tA[1]-26);
-        out += arrPath(dArch, CW_BLUE, 'cwAHb', false, .18);
-        out += tag(420, 152, '«я с тобой в институт»', '#1f3c78', .25);
+        out += arrPath(dArch, CW_RED, 'cwAHr', false, .18);
+        out += tag(420, 152, '«я с тобой в институт»', '#a61e2d', .25);
         const wx = Math.round((P.anton[0]+P.kamila[0])/2);
         out += '<g class="cw-fade" transform="translate('+wx+',216)"><rect x="-7" y="-42" width="14" height="84" rx="3" fill="#1d1712" stroke="#a61e2d" stroke-width="2.5"/>'
           + '<path d="M-14,-28 H14 M-14,0 H14 M-14,28 H14" stroke="#a61e2d" stroke-width="2"/></g>';
-        out += conn('kamila','anton', -32, CW_RED, 'cwAHr', true, .28).svg;
-        out += tag(P.kamila[0]-6, P.kamila[1]-58, 'игнор', '#8c1624', .35);
-        out += conn('khab','anton', -22, CW_RED, 'cwAHr', true, .4).svg;
+        out += conn('kamila','anton', -32, CW_DARK, 'cwAHk', true, .28).svg;
+        out += tag(P.kamila[0]-6, P.kamila[1]-58, 'игнор', '#2d2418', .35);
+        out += conn('khab','anton', -22, CW_DARK, 'cwAHk', true, .4).svg;
       } else if(k==='shabash'){
         const cx = P.khab[0], cy = P.khab[1];
         out += '<ellipse cx="'+cx+'" cy="'+cy+'" rx="162" ry="50" fill="#7a2d6b" opacity=".14"/>';
         out += '<ellipse cx="'+cx+'" cy="'+cy+'" rx="156" ry="47" fill="none" stroke="#7a2d6b" stroke-width="2" stroke-dasharray="6 5" class="cw-fade"/>';
-        const a = conn('kamila','yana', -38, '#8c1624', 'cwAHr', true, .2);
+        const a = conn('kamila','yana', -38, CW_DARK, 'cwAHk', true, .2);
         out += a.svg;
-        out += '<rect width="18" height="13" rx="2" fill="#fbf2da" stroke="#a61e2d" stroke-width="2"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.06;0.82;1" dur="1.4s" begin=".2s" fill="freeze"/><animateMotion dur="1.4s" begin=".2s" fill="freeze" path="'+a.d+'"/></rect>';
-        out += tag(552, 246, '«мне похуй на красоток»', '#8c1624', .4);
+        out += '<rect width="18" height="13" rx="2" fill="#fbf2da" stroke="#2d2418" stroke-width="2"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.06;0.82;1" dur="1.4s" begin=".2s" fill="freeze"/><animateMotion dur="1.4s" begin=".2s" fill="freeze" path="'+a.d+'"/></rect>';
+        out += tag(552, 246, '«мне похуй на красоток»', '#2d2418', .4);
         out += stamp(cx, cy-64, 122, 'ШАБАШ', '', '#6e1f5c', -8);
       } else if(k==='raznos'){
         const m = mid('vika','anton', 0, 0);
-        out += conn('vika','anton', -16, CW_RED, 'cwAHr', true, .1).svg;
-        out += '<g class="cw-fade" transform="translate('+m[0]+','+(m[1]-8)+')"><circle r="14" fill="#a61e2d" stroke="#fff2cf" stroke-width="2"/><text y="5" text-anchor="middle" font-size="15" font-weight="900" fill="#fff" font-family="Manrope,sans-serif">✕</text></g>';
-        out += tag(m[0], m[1]-62, '«секс по дружбе?» — нет', '#7a1420', .2);
-        out += conn('vanya','anton', -28, CW_BLUE, 'cwAHb', true, .25).svg;
-        out += conn('vanya','kamila', -42, CW_RED, 'cwAHr', true, .35).svg;
+        out += conn('vika','anton', -16, CW_DARK, 'cwAHk', true, .1).svg;
+        out += '<g class="cw-fade" transform="translate('+m[0]+','+(m[1]-8)+')"><circle r="14" fill="#2d2418" stroke="#fff2cf" stroke-width="2"/><text y="5" text-anchor="middle" font-size="15" font-weight="900" fill="#fff" font-family="Manrope,sans-serif">✕</text></g>';
+        out += tag(m[0], m[1]-62, '«секс по дружбе?» — нет', '#2d2418', .2);
+        out += conn('vanya','anton', -28, CW_RED, 'cwAHr', true, .25).svg;
+        out += conn('vanya','kamila', -42, CW_DARK, 'cwAHk', true, .35).svg;
         const n = P.nastya;
         out += '<circle cx="'+n[0]+'" cy="'+n[1]+'" r="45" fill="none" stroke="#d4af37" stroke-width="3" stroke-dasharray="5 4" class="cw-fade"/>';
         out += tag(310, 324, 'расскажет ли Настя?', '#6d5326', .35);
@@ -4154,54 +4213,54 @@ function cwMount(el, s){
       } else if(k==='banya'){
         const n = P.nastya;
         out += heartBurst(n[0], n[1]);
-        out += '<circle cx="'+n[0]+'" cy="'+n[1]+'" r="46" fill="none" stroke="#2b4c8c" stroke-width="3.5" class="cw-fade"/>';
-        out += conn('yana','anton', -18, CW_BLUE, 'cwAHb', false, .1).svg;
-        out += conn('vadim','nastya', 24, CW_BLUE, 'cwAHb', true, .2).svg;
+        out += '<circle cx="'+n[0]+'" cy="'+n[1]+'" r="46" fill="none" stroke="#a61e2d" stroke-width="3.5" class="cw-fade"/>';
+        out += conn('yana','anton', -18, CW_RED, 'cwAHr', false, .1).svg;
+        out += conn('vadim','nastya', 24, CW_RED, 'cwAHr', true, .2).svg;
         const dLine = 'M'+(P.khab[0]-36)+','+(P.khab[1]-14)+' Q770,185 '+(P.anton[0]+40)+','+(P.anton[1]-6);
-        out += arrPath(dLine, CW_RED, 'cwAHr', true, .35);
-        out += '<g class="cw-fade" style="animation-delay:.6s" transform="translate(757,236)"><circle r="15" fill="#a61e2d" stroke="#fff" stroke-width="2"/><text y="5" text-anchor="middle" font-size="15" font-weight="900" fill="#fff" font-family="Manrope,sans-serif">✕</text></g>';
-        out += tag(757, 196, 'не здоровается', '#8c1624', .7);
-        out += stamp(424, 118, 172, 'ШПИОНА НЕТ!', '«люблю вас и только вас»', '#1f4e8c', -7);
-        out += stamp(P.khab[0]-96, P.khab[1]-58, 236, 'НЕРУКОПОЖАТНА', 'через неделю — не здоровается', '#a61e2d', -12);
+        out += arrPath(dLine, CW_DARK, 'cwAHk', true, .35);
+        out += '<g class="cw-fade" style="animation-delay:.6s" transform="translate(757,236)"><circle r="15" fill="#2d2418" stroke="#fff" stroke-width="2"/><text y="5" text-anchor="middle" font-size="15" font-weight="900" fill="#fff" font-family="Manrope,sans-serif">✕</text></g>';
+        out += tag(757, 196, 'не здоровается', '#2d2418', .7);
+        out += stamp(424, 118, 172, 'ШПИОНА НЕТ!', '«люблю вас и только вас»', '#a61e2d', -7);
+        out += stamp(P.khab[0]-96, P.khab[1]-58, 236, 'НЕРУКОПОЖАТНА', 'через неделю — не здоровается', '#2d2418', -12);
       } else if(k==='dima'){
         const dm = P.dima;
         out += '<ellipse cx="'+dm[0]+'" cy="'+dm[1]+'" rx="82" ry="68" fill="#7b3294" opacity=".08"/>';
         out += '<ellipse cx="'+dm[0]+'" cy="'+dm[1]+'" rx="78" ry="64" fill="none" stroke="#7b3294" stroke-width="2.5" stroke-dasharray="6 5" class="cw-fade"/>';
-        out += conn('anton','dima', -24, CW_BLUE, 'cwAHb', false, .1).svg;
+        out += conn('anton','dima', -24, CW_RED, 'cwAHr', false, .1).svg;
         out += conn('dima','vika', -24, CW_PURPLE, 'cwAHp', true, .3).svg;
         out += '<circle cx="'+dm[0]+'" cy="'+dm[1]+'" r="46" fill="none" stroke="#7b3294" stroke-width="2" stroke-dasharray="3 4" class="cw-fade"/>';
         out += tag(430, 288, '«клянусь, ничего нет»', '#5b2373', .35);
         out += tag(735, 318, 'в каком он лагере?', '#5b2373', .5);
         out += stamp(430, 545, 226, 'КЛЯНЁТСЯ — НО ?', 'лагерь Димы под вопросом', '#5b2373', -5);
       } else if(k==='ignor'){
-        const a = conn('kamila','anton', -52, '#8c1624', 'cwAHr', true, .1);
+        const a = conn('kamila','anton', -52, CW_DARK, 'cwAHk', true, .1);
         out += a.svg;
-        out += '<rect width="18" height="13" rx="2" fill="#fbf2da" stroke="#a61e2d" stroke-width="2"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.06;0.82;1" dur="1.4s" fill="freeze"/><animateMotion dur="1.4s" fill="freeze" path="'+a.d+'"/></rect>';
+        out += '<rect width="18" height="13" rx="2" fill="#fbf2da" stroke="#2d2418" stroke-width="2"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.06;0.82;1" dur="1.4s" fill="freeze"/><animateMotion dur="1.4s" fill="freeze" path="'+a.d+'"/></rect>';
         out += tag(700, 102, '«извини, не хотела…»', '#6d5326', .35);
-        out += conn('anton','kamila', 62, CW_BLUE, 'cwAHb', false, .35).svg;
-        out += tag(822, 428, 'за спиной — срут', '#8c1624', .55);
+        out += conn('anton','kamila', 62, CW_RED, 'cwAHr', false, .35).svg;
+        out += tag(822, 428, 'за спиной — срут', '#2d2418', .55);
         out += tag(938, 78, '🙂  в лицо — улыбки', '#3b2a16', .65);
-        out += stamp(585, 222, 196, 'НЕ ПРОЩЕНО', 'полный игнор Камилы', '#1f3c78', -9);
+        out += stamp(585, 222, 196, 'НЕ ПРОЩЕНО', 'полный игнор Камилы', '#a61e2d', -9);
       } else if(k==='svyatoslav'){
-        out += '<ellipse cx="245" cy="348" rx="192" ry="192" fill="none" stroke="#2b4c8c" stroke-width="3" stroke-dasharray="10 6" opacity=".45" class="cw-fade"/>';
-        out += tag(222, 116, 'коалиция устояла', '#1f3c78', .3);
+        out += '<ellipse cx="245" cy="348" rx="192" ry="192" fill="none" stroke="#a61e2d" stroke-width="3" stroke-dasharray="10 6" opacity=".45" class="cw-fade"/>';
+        out += tag(222, 116, 'коалиция устояла', '#a61e2d', .3);
         const km = P.kamila;
         out += '<path d="M'+(km[0]+34)+',162 L'+(km[0]-8)+',222 L'+(km[0]+42)+',268 L'+(km[0]-24)+',342 L'+(km[0]+16)+',396 L'+(km[0]-32)+',486" fill="none" stroke="#5e0b1c" stroke-width="5" stroke-linejoin="round" class="cw-arr" pathLength="1"/>';
-        const c1 = conn('kamila','khab', -20, CW_RED, 'cwAHr', false, .1);
-        const c2 = conn('kamila','nika', 24, CW_RED, 'cwAHr', false, .35);
+        const c1 = conn('kamila','khab', -20, CW_DARK, 'cwAHk', false, .1);
+        const c2 = conn('kamila','nika', 24, CW_DARK, 'cwAHk', false, .35);
         out += c1.svg + c2.svg;
         out += boom(c1.d, c1.ex, c1.ey, .25, '#a61e2d');
         out += boom(c2.d, c2.ex, c2.ey, .55, '#a61e2d');
         out += '<g class="cw-fade" style="animation-delay:.6s"><circle cx="'+km[0]+'" cy="'+km[1]+'" r="47" fill="none" stroke="#d4af37" stroke-width="3" stroke-dasharray="4 4"/></g>';
-        out += tag(km[0], km[1]-58, 'эго размером с фронт', '#8c1624', .5);
-        out += stamp(980, 576, 214, 'РАСКОЛ В ИМПЕРИИ', 'у них — раскол, у нас — баня', '#8c1624', -5);
+        out += tag(km[0], km[1]-58, 'эго размером с фронт', '#2d2418', .5);
+        out += stamp(980, 576, 214, 'РАСКОЛ В ИМПЕРИИ', 'у них — раскол, у нас — баня', '#2d2418', -5);
       }
     });
     return out;
   }
 
   function cwSound(kind){
-    if(muted) return;
+    if(muted || (audio && !audio.paused)) return;
     try{
       const c = ac(), t = c.currentTime + .02;
       if(kind==='break'){
@@ -4243,6 +4302,61 @@ function cwMount(el, s){
     }catch(e){}
   }
 
+  function cueIdxAt(t){
+    let idx = 0;
+    for(let i=0;i<CW_LYRIC_CUES.length;i++){ if(t >= CW_LYRIC_CUES[i].t - 0.05) idx = i; else break; }
+    return idx;
+  }
+  function paintLyric(){
+    if(!audio) return;
+    const idx = cueIdxAt(audio.currentTime || 0);
+    if(idx !== lastCueIdx){
+      lastCueIdx = idx;
+      const c = CW_LYRIC_CUES[idx];
+      songEl.textContent = c.song;
+      oursEl.textContent = c.ours;
+      if(lyrFx){
+        if(c.hl && curPos[c.hl]){
+          const p = curPos[c.hl];
+          const dark = c.hl==='vika';
+          lyrFx.innerHTML = '<circle class="cw-lyric-hl" cx="'+p[0]+'" cy="'+p[1]+'" r="63" fill="'+(dark?'rgba(255,255,255,.25)':'rgba(166,30,45,.14)')+'" stroke="'+(dark?'#2d2418':'#a61e2d')+'" stroke-width="4" stroke-dasharray="10 6"/>';
+        } else lyrFx.innerHTML = '';
+      }
+    }
+    musicBtn.textContent = audio.paused ? '▶ Песня' : '⏸ Песня';
+  }
+  function startLyrTimer(){
+    if(!lyricTimer) lyricTimer = setInterval(paintLyric, 150);
+    paintLyric();
+  }
+  function stopLyrTimer(){
+    if(lyricTimer){ clearInterval(lyricTimer); lyricTimer = null; }
+  }
+  if(audio){
+    audio.loop = true;
+    audio.volume = 0.6;
+    audio.muted = false;
+    audio.addEventListener('play', startLyrTimer);
+    audio.addEventListener('pause', ()=>{ stopLyrTimer(); paintLyric(); });
+    audio.addEventListener('seeked', paintLyric);
+    musicBtn.onclick = (e)=>{
+      e.stopPropagation();
+      if(audio.paused){
+        if(muted && typeof toggleSound==='function') toggleSound();
+        audio.muted = muted;
+        if(!muted) audio.play().catch(()=>{ paintLyric(); });
+      } else audio.pause();
+      paintLyric();
+    };
+  }
+  function playMusic(fromStart){
+    if(!audio || muted){ if(audio) audio.pause(); paintLyric(); return; }
+    audio.muted = muted;
+    if(fromStart){ try{ audio.currentTime = 0; }catch(e){} }
+    audio.play().catch(()=>{ paintLyric(); });
+    startLyrTimer();
+  }
+
   let curP = 1;
   function renderPhase(p, withSound){
     curP = Math.max(1, Math.min(CW_PHASES.length, p));
@@ -4254,7 +4368,8 @@ function cwMount(el, s){
       const xy = positions[t.id] || CW_HOME[t.id];
       te.g.style.transform = 'translate(' + xy[0] + 'px,' + xy[1] + 'px)';
       te.g.style.opacity = (ph.dim && ph.dim[t.id] != null) ? ph.dim[t.id] : 1;
-      te.g.style.setProperty('--cw-col', camp==='blue' ? CW_BLUE : (camp==='red' ? CW_RED : (camp==='green' ? CW_GREEN : (camp==='purple' ? CW_PURPLE : CW_GREY))));
+      te.g.style.setProperty('--cw-col', camp==='red' ? CW_RED : (camp==='white' ? CW_WHITE : (camp==='green' ? CW_GREEN : (camp==='purple' ? CW_PURPLE : CW_GREY))));
+      te.g.classList.toggle('cw-white', camp==='white');
       te.pagon.setAttribute('stroke-dasharray', (t.id==='vanya' || camp==='green' || camp==='purple') ? '4 2' : 'none');
       const fx0 = (ph.fx && ph.fx[0]) || '';
       te.g.classList.toggle('cw-shake', (fx0==='raznos' && (t.id==='vika' || t.id==='nastya')) || (fx0==='svyatoslav' && (t.id==='khab' || t.id==='nika' || t.id==='vika')));
@@ -4270,7 +4385,7 @@ function cwMount(el, s){
         } else role = t.role;
       }
       te.role.textContent = role;
-      te.role.style.fill = role==='СВЯТОСЛАВ' ? '#a61e2d' : (camp==='red' ? '#7a1420' : (camp==='blue' ? '#1f3c78' : (camp==='green' ? '#1f5c30' : (camp==='purple' ? '#5b2373' : '#3b2a16'))));
+      te.role.style.fill = role==='СВЯТОСЛАВ' ? '#a61e2d' : (camp==='red' ? '#7a1420' : (camp==='white' ? '#2d2418' : (camp==='green' ? '#1f5c30' : (camp==='purple' ? '#5b2373' : '#3b2a16'))));
       const b = ph.badges ? ph.badges[t.id] : null;
       if(b){
         te.badge.setAttribute('opacity','1');
@@ -4279,7 +4394,8 @@ function cwMount(el, s){
         let bfill = '#a61e2d';
         if(isEmoji) bfill = '#fbf2da';
         else if(b==='♥') bfill = '#d62b5b';
-        else if(b==='★') bfill = '#1f3c78';
+        else if(camp==='white') bfill = '#2d2418';
+        else if(b==='★') bfill = '#a61e2d';
         else if(b==='?' || b==='○') bfill = (b==='?' && camp==='purple') ? '#7b3294' : '#6e6252';
         else if(camp==='grey') bfill = '#6e6252';
         else if(camp==='purple') bfill = '#7b3294';
@@ -4306,6 +4422,9 @@ function cwMount(el, s){
     btnPrev.disabled = curP===1;
     btnNext.textContent = curP===CW_PHASES.length ? 'К «Битве» ➜' : 'Фаза дальше ➜';
     el.dataset.phase = curP;
+    curPos = positions;
+    lastCueIdx = -2;
+    paintLyric();
     if(withSound) cwSound(ph.sound);
   }
 
@@ -4321,7 +4440,9 @@ function cwMount(el, s){
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
       tokLayer.querySelectorAll('.cw-tok').forEach(g=>g.classList.remove('cw-noanim'));
     }));
+    playMusic(true);
   };
+  el._cwPause = ()=>{ if(audio) audio.pause(); stopLyrTimer(); paintLyric(); };
   el._cwGo = p=>renderPhase(p, true);
 
   btnPrev.onclick = ()=>{ if(!el._cwStep(-1)) return; };
@@ -5730,6 +5851,7 @@ function go(i){
   if(prevT==='word'){ const wa = slides[cur].querySelector('.word-audio'); if(wa) wa.pause(); }
   if(prevT==='karaoke' && slides[cur]._karaokePause) slides[cur]._karaokePause();
   if(prevT==='finale' && slides[cur]._finalePause) slides[cur]._finalePause();
+  if(prevT==='civilwar' && slides[cur]._cwPause) slides[cur]._cwPause();
   if(prevT==='break'){ slides[cur].querySelectorAll('.dance-audio,.toast-audio').forEach(a=>a.pause()); }
   if(prevT==='award'){ slides[cur].querySelectorAll('.nom-audio').forEach(a=>{ a.pause(); const c=a.closest('.nom-card'); c.classList.remove('playing'); const b=c.querySelector('.nom-badge'); if(b) b.textContent='🎵'; }); }
   slides[cur].classList.remove('active','play');
@@ -6016,6 +6138,11 @@ function toggleSound(){
   muted = !muted;
   document.getElementById('soundBtn').textContent = muted?'🔇':'🔊';
   if(master) master.gain.value = muted?0:1;
+  document.querySelectorAll('.cw-audio').forEach(a=>{
+    a.muted = muted;
+    if(muted) a.pause();
+    else if(a.closest('.slide')===slides[cur] && slides[cur].dataset.type==='civilwar') a.play().catch(()=>{});
+  });
 }
 document.getElementById('soundBtn').onclick = toggleSound;
 
