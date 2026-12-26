@@ -1956,7 +1956,7 @@ body.idle .edge{opacity:0}
   background:linear-gradient(180deg,#fff5bd 0%,#f0c84b 48%,#b98620 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
   text-shadow:0 4px 24px rgba(255,190,60,.18)}
 .cw-os-sub{font-family:var(--sans);font-size:clamp(12px,1.15vw,16px);color:#f4e6c8;line-height:1.35;max-width:1050px;margin:0 auto}
-.cw-os-grid{flex:1 1 0;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:12px}
+.cw-os-grid{flex:1 1 0;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:12px}
 .cw-orden-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:0;overflow:hidden;
   padding:10px 14px 11px;border-radius:14px;border:1.5px solid rgba(226,184,76,.55);
   background:radial-gradient(ellipse 80% 65% at 50% 38%, rgba(130,22,34,.42), rgba(22,10,12,.92) 78%);
@@ -1984,6 +1984,8 @@ body.idle .edge{opacity:0}
   .cw-orden-card{padding:6px 10px 7px}
   .cw-os-why{margin-top:2px}
   .cw-os-grid{gap:8px}
+  .cw-os-badge{font-size:9px;padding:2px 6px;top:5px;right:6px}
+  .cw-orden-card.neutral{padding-top:22px}
 }
 </style>
 </head>
@@ -3723,11 +3725,13 @@ function slideHTML(s){
           </div>
           <div class="cw-os-grid">
           <div class="cw-orden-card "><div class="cw-os-img-wrap"><img class="cw-os-img" src="media/orden-yana.jpg" alt="Орден «Красной Звезды»"></div><div class="cw-os-order">★ Орден «Красной Звезды»</div><div class="cw-os-who">Яна</div><div class="cw-os-why">За любовь и активную поддержку — не молча стояла за Антона в каждом бою.</div></div>
+          <div class="cw-orden-card "><div class="cw-os-img-wrap"><img class="cw-os-img" src="media/orden-veronichka.jpg" alt="Орден «За преданность»"></div><div class="cw-os-order">★ Орден «За преданность»</div><div class="cw-os-who">Вероничка</div><div class="cw-os-why">Вика выпытывала про Банное — она ничего не сказала и поклялась, что «мы с Яной ничего не делали». А потом пришла к нам.</div></div>
           <div class="cw-orden-card "><div class="cw-os-img-wrap"><img class="cw-os-img" src="media/orden-vadim.jpg" alt="Орден «Разведчик»"></div><div class="cw-os-order">★ Орден «Разведчик»</div><div class="cw-os-who">Вадим</div><div class="cw-os-why">За первый звонок, «Притон» и долгую шпионскую службу в ТГ-канале врага.</div></div>
           <div class="cw-orden-card "><div class="cw-os-img-wrap"><img class="cw-os-img" src="media/orden-defenders.jpg" alt="Орден Защитника"></div><div class="cw-os-order">★ Орден Защитника</div><div class="cw-os-who">Саня и Марика</div><div class="cw-os-why">За «Притон» и надёжный тыл: встали на сторону Антона, когда было совсем худо.</div></div>
           <div class="cw-orden-card "><div class="cw-os-img-wrap"><img class="cw-os-img" src="media/orden-nastya.jpg" alt="Орден «Своя навсегда»"></div><div class="cw-os-order">★ Орден «Своя навсегда»</div><div class="cw-os-who">Настя</div><div class="cw-os-why">За верность после «Банного»: «люблю вас и только вас» — и ни разу не предала.</div></div>
           <div class="cw-orden-card "><div class="cw-os-img-wrap"><img class="cw-os-img" src="media/orden-friends.jpg" alt="Медаль дружбы"></div><div class="cw-os-order">★ Медаль дружбы</div><div class="cw-os-who">Федос и Маша</div><div class="cw-os-why">За тёплые слова друзей и «всегда знал, что ты любишь Яну» — про Вику сказать не мог.</div></div>
           <div class="cw-orden-card neutral"><span class="cw-os-badge">статус: НЕЙТРАЛИТЕТ</span><div class="cw-os-img-wrap"><img class="cw-os-img" src="media/orden-vanya.jpg" alt="Орден «Серый снаружи — красный внутри»"></div><div class="cw-os-order">★ Орден «Серый снаружи — красный внутри»</div><div class="cw-os-who">Ваня</div><div class="cw-os-why">Формально «нейтралитет» и «меж двух огней», а по факту — свой: всех утешал и остался рядом. Серый погон снаружи — красное сердце внутри.</div></div>
+          <div class="cw-orden-card"><div class="cw-os-img-wrap"><img class="cw-os-img" src="media/orden-anton.jpg" alt="Орден «Фельдмаршала»"></div><div class="cw-os-order">★ Орден «Фельдмаршала»</div><div class="cw-os-who">Антон (сам себе)</div><div class="cw-os-why">За то, что выстоял всю эту войну и не сдался. Кто воюет — тот и орден сам себе вручает!</div></div>
           </div>
           <div class="cw-os-foot">
             <div class="cw-os-sign">Подписали: Антон · Яна &nbsp;|&nbsp; Вручение в «Притоне» и на всех остальных точках, до 2027-го и навсегда</div>
@@ -4055,29 +4059,34 @@ short:'Банное', title:'Фаза XVI · ДР Яны в Банном: вер
     pos:{anton:[475,210],yana:[610,210],vadim:[335,244],sanya:[335,453],marika:[300,348],nastya:[545,422],vanya:[585,552],vmel:[745,552],vika:[925,225],kamila:[1045,195],khab:[1010,398],nika:[865,398],fedos:[245,552],masha:[372,552],dima:[753,422]}, camps:{nastya:'red'}, roles:{kamila:'Главком Эмпатии', khab:'враг', yana:'Именинница', nastya:'своя навсегда', vanya:'за Антоном?', dima:'под вопросом'}, badges:{nastya:'♥', yana:'♥', vanya:'?', khab:'✕', dima:'?'}, fx:['banya']
   },
 {
-short:'Игнор', title:'Фаза XVII · «НЕ ПРОЩЕНО», обсёр в ТГ-канале и шпион Вадим', date:'Ночь на притоне → месяцы после', sound:'ignore',
+short:'Вероничка', title:'Фаза XVII · Вероничка: клятва Вике — и на нашу сторону', date:'После Банного · вопросы Вики', sound:'phone',
+    text:'Вика подходит к Вероничке и спрашивает, что там было на Банном. Вероничка не говорит ей НИЧЕГО — наоборот, клянётся Вике, что «мы с Яной ничего не делали». А потом приходит уже к Антону и Яне и встаёт на их сторону: проверка на преданность пройдена.',
+    pos:{anton:[300,205],yana:[435,205],vadim:[300,330],sanya:[300,445],marika:[435,445],nastya:[435,330],vanya:[585,552],vmel:[700,210],vika:[925,225],kamila:[1045,195],khab:[1010,398],nika:[865,398],fedos:[115,552],masha:[430,552],dima:[450,108]}, camps:{vmel:'red'}, roles:{vmel:'на стороне Антона', vanya:'нейтралитет', khab:'враг', kamila:'Главком Эмпатии', yana:'за Антона · активно', dima:'про Вику молчит'}, badges:{vmel:'♥', vika:'?'}, fx:['veronichka']
+  },
+{
+short:'Игнор', title:'Фаза XVIII · «НЕ ПРОЩЕНО», обсёр в ТГ-канале и шпион Вадим', date:'Ночь на притоне → месяцы после', sound:'ignore',
     text:'Пьяный Антон пишет Камиле с притона: «почему ты меня игноришь?». Она оправдывается: «не специально игнорила», «не хотела влезать» — но это всё враньё. Антон вспоминает ещё и другое: в своём Телеграм-канале она полностью его обсирала. Антон написал ей про это — и она кикнула его из канала. А Вадим остался в её ТГ-канале шпионом Антона: сидит там и всё рассказывает Антону.',
-    pos:{anton:[238,364],yana:[356,366],vadim:[255,475],sanya:[395,475],marika:[165,175],nastya:[320,235],vanya:[585,552],vmel:[730,552],vika:[1005,365],kamila:[1010,250],khab:[855,160],nika:[1105,480],fedos:[143,552],masha:[507,422],dima:[844,545]}, camps:{}, roles:{kamila:'обсирает в ТГ · кикнула', vadim:'Шпион в ТГ Камилы', khab:'враг', yana:'за Антона', dima:'под вопросом'}, badges:{anton:'🥃', kamila:'✈', vadim:'🕵', dima:'?'}, fx:['ignor']
+    pos:{anton:[238,364],yana:[356,366],vadim:[255,475],sanya:[395,475],marika:[165,175],nastya:[320,235],vanya:[585,552],vmel:[466,328],vika:[1005,365],kamila:[1010,250],khab:[855,160],nika:[1105,480],fedos:[143,552],masha:[507,422],dima:[844,545]}, camps:{}, roles:{kamila:'обсирает в ТГ · кикнула', vadim:'Шпион в ТГ Камилы', khab:'враг', yana:'за Антона', dima:'под вопросом', vmel:'своя · за Антона'}, badges:{anton:'🥃', kamila:'✈', vadim:'🕵', dima:'?'}, fx:['ignor']
   },
 {
-short:'Белый раскол', title:'Фаза XVIII · Белый раскол: экзамен, «послала» и разговоры за спиной', date:'Война белых · в лицо не ссорятся', sound:'rage',
+short:'Белый раскол', title:'Фаза XIX · Белый раскол: экзамен, «послала» и разговоры за спиной', date:'Война белых · в лицо не ссорятся', sound:'rage',
     text:'Камила уговаривала Нику пойти на экзамен — Ника стесняется и послала её. Камила начала орать на Нику и тоже посылать. В лицо Вика и Камила не ссорились, но всегда обсуждали друг друга за спиной: пока Антон был в отношениях с Викой — Вика говорила плохое про Камилу; когда Камила была с Яной — Камила про Вику.',
-    pos:{anton:[238,364],yana:[356,366],vadim:[255,475],sanya:[395,475],marika:[165,175],nastya:[320,235],vanya:[585,552],vmel:[729,552],vika:[835,395],kamila:[925,255],khab:[795,145],nika:[1085,210],fedos:[140,552],masha:[510,422],dima:[844,545]}, camps:{}, roles:{kamila:'посылает Нику', nika:'послала Камилу', khab:'враг', dima:'про Вику молчит'}, badges:{kamila:'💢', nika:'💢'}, fx:['white_crack']
+    pos:{anton:[238,364],yana:[356,366],vadim:[255,475],sanya:[395,475],marika:[165,175],nastya:[320,235],vanya:[585,552],vmel:[466,328],vika:[835,395],kamila:[925,255],khab:[795,145],nika:[1085,210],fedos:[140,552],masha:[510,422],dima:[844,545]}, camps:{}, roles:{kamila:'посылает Нику', nika:'послала Камилу', khab:'враг', dima:'про Вику молчит', vmel:'своя · за Антона'}, badges:{kamila:'💢', nika:'💢'}, fx:['white_crack']
   },
 {
-short:'Святослав', title:'Фаза XIX · 25 декабря 2025 · «Святослав»', date:'25.12.2025 · эпилог года', sound:'schism',
+short:'Святослав', title:'Фаза XX · 25 декабря 2025 · «Святослав»', date:'25.12.2025 · эпилог года', sound:'schism',
     text:'Война затихает и вспыхивает: за спиной — друг друга, в лицо — улыбки. Антон замечает: Вика стала ещё сумасшедшее, а Камила превращается в «Святослава» — говорит только о себе и орёт на Веронику Хабирову и Нику Трусову. Раскол начинается уже СРЕДИ НИХ.',
-    pos:{anton:[175,181],yana:[315,225],vadim:[175,524],sanya:[255,365],marika:[395,355],nastya:[300,470],vanya:[585,552],vmel:[730,552],vika:[875,405],kamila:[945,265],khab:[1105,215],nika:[1105,407],fedos:[412,456],masha:[412,552],dima:[450,115]}, camps:{}, roles:{kamila:'СВЯТОСЛАВ', vika:'Чёрный Барон', khab:'под огнём', nika:'под огнём', dima:'под вопросом'}, badges:{kamila:'👑', vika:'🌀', khab:'💥', nika:'!', dima:'?'}, fx:['svyatoslav']
+    pos:{anton:[175,181],yana:[315,225],vadim:[175,524],sanya:[255,365],marika:[395,355],nastya:[300,470],vanya:[585,552],vmel:[476,224],vika:[875,405],kamila:[945,265],khab:[1105,215],nika:[1105,407],fedos:[412,456],masha:[412,552],dima:[450,115]}, camps:{}, roles:{kamila:'СВЯТОСЛАВ', vika:'Чёрный Барон', khab:'под огнём', nika:'под огнём', dima:'под вопросом', vmel:'своя · за Антона'}, badges:{kamila:'👑', vika:'🌀', khab:'💥', nika:'!', dima:'?'}, fx:['svyatoslav']
   },
 {
-short:'Итог', title:'Фаза XX · Итог: кто с кем остался', date:'После всех бурь · расклад сейчас', sound:'schism',
+short:'Итог', title:'Фаза XXI · Итог: кто с кем остался', date:'После всех бурь · расклад сейчас', sound:'schism',
     text:'Со своим белым лагерем — с Викой и остальными — Камила по-прежнему общается. А из наших красоток — только с Ваней (и очень хорошо), иногда с Вадимом и Вероничкой. Хабирова не общается ни с кем: только улыбается и делает вид, что всё нормально.',
-    pos:{anton:[175,181],yana:[315,225],vadim:[175,524],sanya:[255,365],marika:[395,355],nastya:[300,470],vanya:[690,545],vmel:[830,545],vika:[875,405],kamila:[555,545],khab:[1030,195],nika:[1105,410],fedos:[415,456],masha:[415,555],dima:[450,115]}, camps:{}, roles:{kamila:'из наших — с Ваней', vanya:'с Камилой хорошо', vadim:'иногда с Камилой', vmel:'иногда с Камилой', khab:'ни с кем не общается', dima:'под вопросом'}, badges:{kamila:'♥', khab:'🙂'}, fx:['aftermath']
+    pos:{anton:[175,181],yana:[315,225],vadim:[175,524],sanya:[255,365],marika:[395,355],nastya:[300,470],vanya:[690,545],vmel:[476,224],vika:[875,405],kamila:[555,545],khab:[1030,195],nika:[1105,410],fedos:[415,456],masha:[415,555],dima:[450,115]}, camps:{}, roles:{kamila:'из наших — с Ваней', vanya:'с Камилой хорошо', vadim:'иногда с Камилой', khab:'ни с кем не общается', dima:'под вопросом', vmel:'своя · за Антона'}, badges:{kamila:'♥', khab:'🙂'}, fx:['aftermath']
   },
 {
-short:'Орден', title:'Фаза XXI · Боевой ордер: благодарность всем, кто был с нами', date:'Приказ Реввоенсовета № 1 · финал', sound:'schism',
+short:'Орден', title:'Фаза XXII · Боевой ордер: благодарность всем, кто был с нами', date:'Приказ Реввоенсовета № 1 · финал', sound:'schism',
     text:'ПОБЕДА КРАСНОЙ АРМИИ! Антон и Яна подписывают боевой ордер — БЛАГОДАРНОСТЬ всем, кто поддержал их и не предал. От Антона и Яны — огромное спасибо каждому из вас:',
-    pos:{anton:[175,181],yana:[315,225],vadim:[175,524],sanya:[255,365],marika:[395,355],nastya:[300,470],vanya:[690,545],vmel:[830,545],vika:[875,405],kamila:[555,545],khab:[1030,195],nika:[1105,410],fedos:[415,456],masha:[415,555],dima:[450,115]}, camps:{}, roles:{anton:'Фельдмаршал · спасибо', yana:'Орден Красной Звезды', vadim:'Орден Разведчика', sanya:'Орден Защитника', marika:'Орден Защитника', nastya:'Орден «Своя навсегда»', fedos:'Медаль дружбы', masha:'Медаль дружбы', vanya:'нейтралитет · но свой'}, badges:{yana:'★', vadim:'★', sanya:'★', marika:'★', nastya:'★', fedos:'★', masha:'★', vanya:'★'}, fx:['orden']
+    pos:{anton:[175,181],yana:[315,225],vadim:[175,524],sanya:[255,365],marika:[395,355],nastya:[300,470],vanya:[690,545],vmel:[476,224],vika:[875,405],kamila:[555,545],khab:[1030,195],nika:[1105,410],fedos:[415,456],masha:[415,555],dima:[450,115]}, camps:{}, roles:{anton:'Фельдмаршал · спасибо', yana:'Орден Красной Звезды', vadim:'Орден Разведчика', sanya:'Орден Защитника', marika:'Орден Защитника', nastya:'Орден «Своя навсегда»', fedos:'Медаль дружбы', masha:'Медаль дружбы', vanya:'нейтралитет · но свой', vmel:'Орден «За преданность»'}, badges:{yana:'★', vadim:'★', sanya:'★', marika:'★', nastya:'★', fedos:'★', masha:'★', vanya:'★', vmel:'★'}, fx:['orden']
   }
 ];
 
@@ -4514,8 +4523,17 @@ function cwMount(el, s){
         out += '<circle cx="'+vm[0]+'" cy="'+vm[1]+'" r="45" fill="none" stroke="#d4af37" stroke-width="3" stroke-dasharray="5 4" class="cw-fade"/>';
         out += tag(vm[0]+135, vm[1]+14, 'а Вероничка расскажет?', '#6d5326', .5);
         out += stamp(705, 430, 276, 'САМА ПРЕДЛОЖИЛА — ОТКАЗ', 'Вика против, Яна за Антона', '#a61e2d', -5);
+      } else if(k==='veronichka'){
+        const v = P.vmel;
+        out += '<circle cx="'+v[0]+'" cy="'+v[1]+'" r="56" fill="url(#cwRedGlow)" class="cw-fade"/>';
+        out += '<circle cx="'+v[0]+'" cy="'+v[1]+'" r="52" fill="none" stroke="#a61e2d" stroke-width="3" stroke-dasharray="8 5" class="cw-fade"/>';
+        out += conn('vika','vmel', -20, CW_DARK, 'cwAHk', true, .1).svg;
+        out += tag(808, 160, 'Вика: «что там на Банном?»', '#2d2418', .2);
+        out += stamp(820, 78, 320, 'НИЧЕГО НЕ СКАЗАЛА', 'поклялась Вике: «мы с Яной ничего не делали»', '#a61e2d', -2);
+        out += conn('vmel','yana', -14, CW_RED, 'cwAHr', false, .4).svg;
+        out += tag(568, 166, 'переходит к нам!', '#a61e2d', .55);
       } else if(k==='orden'){
-        ['anton','yana','vadim','sanya','marika','nastya','fedos','masha'].forEach(id=>{
+        ['anton','yana','vadim','sanya','marika','nastya','vmel','fedos','masha'].forEach(id=>{
           const q = P[id];
           out += '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="53" fill="url(#cwRedGlow)" class="cw-fade"/>';
           out += '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="50" fill="none" stroke="#d4af37" stroke-width="3" stroke-dasharray="7 4" class="cw-fade"/>';
