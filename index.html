@@ -2188,7 +2188,7 @@ const CEREMONY = [
     hint:'жми на карточку со значком 📷 — зал смотрит тот самый скрин из чата.' },
 
   { type:'civilwar', title:'Гражданская война Красоток',
-    desc:'Хроника настоящего конфликта на генеральной карте. 10 фаз — от разрыва до «Святослава».' },
+    desc:'Хроника настоящего конфликта на генеральной карте. 12 фаз — от разрыва до «Святослава».' },
 
   { type:'battle', title:'Кто круче?',
     desc:'Два чемпиона — девочка и мальчик, они перекликаются друг с другом. У каждой команды один человек у кнопки, остальные не жмут ничего — они орут поддержку: кнопка считает клики, микрофон считает крик. Сначала раунд девочек, потом мальчиков. Перед каждым раундом отсчёт «3, 2, 1 — жми!»: жмём только после сигнала, шесть секунд.',
@@ -3620,7 +3620,7 @@ function slideHTML(s){
             <span class="cw-lg"><i style="background:#c92f3f"></i>Империя Эмпатии</span>
             <span class="cw-lg"><i style="background:#8f8a80"></i>Нейтралитет</span>
           </div>
-          <div class="cw-counter">Фаза 1 / 10</div>
+          <div class="cw-counter">Фаза 1 / 12</div>
         </div>
       </div>
       <div class="cw-map-frame">${cwBaseSVG()}</div>
@@ -3835,95 +3835,95 @@ function cwBaseSVG(){
 }
 
 const CW_TOKENS = [
-  { id:'anton',  name:'Антон',        role:'Фельдмаршал',    stars:3, camp:'blue' },
-  { id:'yana',   name:'Яна',          role:'Начштаба',       stars:3, camp:'blue' },
-  { id:'vadim',  name:'Вадим',        role:'Прикрытие',      stars:2, camp:'blue' },
-  { id:'sanya',  name:'Саня',         role:'Штурмкорпус',    stars:2, camp:'blue' },
-  { id:'marika', name:'Марика',       role:'Гарнизон',       stars:2, camp:'blue' },
-  { id:'nastya', name:'Настя',        role:'Спецкорпус',     stars:2, camp:'blue' },
-  { id:'vanya',  name:'Ваня',         role:'нейтралитет',    stars:1, camp:'grey' },
-  { id:'vmel',   name:'Вероничка',    role:'нейтралитет',    stars:1, camp:'grey' },
-  { id:'vika',   name:'Вика',         role:'Императрица',    stars:3, camp:'red' },
-  { id:'kamila', name:'Камила',       role:'наблюдатель',    stars:3, camp:'grey' },
-  { id:'khab',   name:'Хабирова',     role:'бывший член',    stars:2, camp:'grey' },
-  { id:'nika',   name:'Ника Трусова', role:'союзница',       stars:2, camp:'grey' },
+  { id:'anton',  name:'Антон',        role:'Фельдмаршал', stars:3, camp:'grey' },
+  { id:'yana',   name:'Яна',          role:'Начштаба',    stars:3, camp:'grey' },
+  { id:'vadim',  name:'Вадим',        role:'Прикрытие',   stars:2, camp:'grey' },
+  { id:'sanya',  name:'Саня',         role:'Штурмкорпус', stars:2, camp:'grey' },
+  { id:'marika', name:'Марика',       role:'Гарнизон',    stars:2, camp:'grey' },
+  { id:'nastya', name:'Настя',        role:'Спецкорпус',  stars:2, camp:'grey' },
+  { id:'vanya',  name:'Ваня',         role:'нейтралитет', stars:1, camp:'grey' },
+  { id:'vmel',   name:'Вероничка',    role:'нейтралитет', stars:1, camp:'grey' },
+  { id:'vika',   name:'Вика',         role:'Императрица', stars:3, camp:'grey' },
+  { id:'kamila', name:'Камила',       role:'наблюдатель', stars:3, camp:'grey' },
+  { id:'khab',   name:'Хабирова',     role:'бывший член', stars:2, camp:'grey' },
+  { id:'nika',   name:'Ника Трусова', role:'союзница',    stars:2, camp:'grey' },
 ];
 
-const CW_HOME = {anton:[735,255],yana:[230,181],vadim:[95,181],sanya:[350,182],marika:[300,391],nastya:[330,287],vanya:[585,554],vmel:[730,554],vika:[1000,292],kamila:[1035,188],khab:[875,175],nika:[915,405]};
+const CW_HOME = {anton:[495,195],yana:[365,195],vadim:[375,445],sanya:[300,330],marika:[445,335],nastya:[743,296],vanya:[585,552],vmel:[730,552],vika:[674,193],kamila:[815,195],khab:[755,420],nika:[885,382]};
+
 
 
 const CW_PHASES = [
   {
-    short:'Разрыв', title:'Фаза I · Разрыв', date:'День 0 · утро', sound:'break',
-    text:'Антон ссорится с Викой и расстаётся с ней: любви больше нет — он любит Яну. Столица и Империя перерезают пути сообщения, на линии фронта натягивается струна.',
-    pos:{anton:[735,255],yana:[230,181],vadim:[95,181],sanya:[350,182],marika:[300,391],nastya:[330,287],vanya:[585,552],vmel:[730,552],vika:[1000,292],kamila:[1035,188],khab:[875,175],nika:[915,405]}, camps:{}, roles:{}, badges:{anton:'!'}, dim:{nika:.5}, fx:['p1'], tags:[[805,200,'разрыв отношений','#7a1420']]
+    short:'Разрыв', title:'Фаза I · Разрыв — но мы ещё «Красотки»', date:'День 0 · утро', sound:'break',
+    text:'Первый кадр: я ссорюсь с Викой и расстаюсь с ней — она узнаёт, что я её больше не люблю, а люблю Яну. Но пока мы все ещё одна компания — «Красотки»: никто не делится на лагеря.',
+    greyRole:'красотки', pos:{anton:[495,195],yana:[365,195],vadim:[375,445],sanya:[300,330],marika:[445,335],nastya:[743,296],vanya:[585,552],vmel:[730,552],vika:[674,193],kamila:[815,195],khab:[755,420],nika:[885,382]}, camps:{}, roles:{}, badges:{vika:'💔'}, fx:['breakup']
   },
   {
-    short:'Прикрытие', title:'Фаза II · Операция «Прикрытие»', date:'День 0 · дом Антона', sound:'diplomat',
+    short:'Раскол', title:'Фаза II · Раскол: я с Яной против Вики', date:'День 0 · после разрыва', sound:'break',
+    text:'Друзья не выбирают сторону сразу. Раскалываемся мы с Викой: я становлюсь на сторону Яны — я с Яной против Вики. Остальные «Красотки» стоят между нами и смотрят.',
+    pos:{anton:[300,225],yana:[435,225],vadim:[290,425],sanya:[700,190],marika:[705,345],nastya:[450,425],vanya:[585,552],vmel:[730,552],vika:[1004,305],kamila:[973,185],khab:[849,175],nika:[895,403]}, camps:{anton:'blue', yana:'blue', vika:'red'}, roles:{anton:'Фельдмаршал', yana:'Начштаба', vika:'Императрица'}, badges:{anton:'!', yana:'♥'}, fx:['split']
+  },
+  {
+    short:'Прикрытие', title:'Фаза III · Операция «Прикрытие»', date:'День 0 · дом Антона', sound:'diplomat',
     text:'Чтобы Камила не начала творить хуйню, дома у Антона согласовывают легенду: Яна едет к Камиле и говорит — «они расстались, Антон просто ей признавался в любви, но ничего нет». Яна уезжает.',
-    pos:{anton:[200,181],yana:[775,225],vadim:[80,181],sanya:[335,186],marika:[310,394],nastya:[330,290],vanya:[585,552],vmel:[730,552],vika:[1000,300],kamila:[1025,195],khab:[895,165],nika:[915,405]}, camps:{}, roles:{yana:'Дипломат'}, badges:{yana:'✉'}, dim:{nika:.5}, fx:['p2'], tags:[[585,180,'«Они расстались… ничего нет»','#1f3c78']]
+    pos:{anton:[200,181],yana:[775,225],vadim:[80,181],sanya:[335,186],marika:[310,394],nastya:[330,290],vanya:[585,552],vmel:[730,552],vika:[1000,300],kamila:[1025,195],khab:[895,165],nika:[915,405]}, camps:{}, roles:{yana:'Дипломат'}, badges:{yana:'✉'}, fx:['cover']
   },
   {
-    short:'Удар в спину', title:'Фаза III · Удар в спину', date:'День 0 · за спиной Яны', sound:'boom',
-    text:'Пока Яна у Камилы, та за спиной говорит: «Антон — лох ебанный». Она полностью понимает Вику, встаёт на её сторону и объявляет бойкот и агрессию за спиной Антона.',
-    pos:{anton:[200,181],yana:[745,235],vadim:[80,181],sanya:[335,189],marika:[300,398],nastya:[330,293],vanya:[585,552],vmel:[730,552],vika:[1010,301],kamila:[995,197],khab:[865,165],nika:[915,405]}, camps:{kamila:'red'}, roles:{kamila:'Главком Эмпатии'}, badges:{kamila:'⚔', yana:'!'}, dim:{nika:.5}, fx:['p3'],
-    stamps:[{x:875,y:315,w:176,text:'БОЙКОТ',sub:'за спиной Антона',col:'#a61e2d',rot:-13}], tags:[[705,298,'Камила → сторона Вики','#8c1624']]
+    short:'Удар', title:'Фаза IV · Удар в спину', date:'День 0 · за спиной Яны', sound:'boom',
+    text:'Пока Яна у Камилы, та за спиной говорит: «Антон — лох ебанный». Она полностью понимает Вику, встаёт на её сторону (красные) и объявляет бойкот и агрессию за спиной Антона. Саня, Марика и Вадим всё ещё не выбрали сторону.',
+    pos:{anton:[200,181],yana:[745,235],vadim:[80,181],sanya:[335,189],marika:[300,398],nastya:[330,293],vanya:[585,552],vmel:[730,552],vika:[1010,301],kamila:[995,197],khab:[865,165],nika:[915,405]}, camps:{kamila:'red'}, roles:{kamila:'Главком Эмпатии'}, badges:{kamila:'⚔', yana:'!'}, fx:['backstab']
   },
   {
-    short:'Притон', title:'Фаза IV · Сбор на Ленина, 148 («Притон»)', date:'День 1 · обзвон и вечер', sound:'phone',
-    text:'Антон обзванивает Саню, Ваню и Вадима — поддержка. Вечером в «Притоне» собираются Антон, Яна, Вадим, Саня и приехавшая с Саней Марика: коалиция в курсе всех интересных подробностей и крепко обсуждает Вику и Камилу. Вероничка Мельникова всё знает и выбирает нейтралитет. Ваня поддерживает словами, но тоже в нейтралитете — ссориться с Камилой не хочет.',
-    pos:{anton:[255,365],yana:[395,365],vadim:[255,475],sanya:[395,475],marika:[535,422],nastya:[305,245],vanya:[585,552],vmel:[730,552],vika:[1005,291],kamila:[1015,186],khab:[875,175],nika:[915,405]},
-    camps:{kamila:'red'}, roles:{kamila:'Главком Эмпатии', marika:'В коалиции'}, badges:{marika:'★', vanya:'?', vmel:'○'}, dim:{nika:.5}, fx:['p4'],
-    tags:[[255,556,'голосом — за Антона','#5e5548']]
+    short:'Вадим', title:'Фаза V · Первый звонок: Вадим сразу на моей стороне', date:'День 1 · обзвон друзей', sound:'phone',
+    text:'Когда стало совсем худо и потянуло обратно к Вике, я начал звонить друзьям. Первым — Вадиму. Вадим слушает и СРАЗУ встаёт на мою сторону: «я с тобой». Саня и Марика пока остаются вне лагерей.',
+    pos:{anton:[300,215],yana:[430,225],vadim:[294,360],sanya:[650,215],marika:[715,345],nastya:[475,430],vanya:[585,552],vmel:[730,552],vika:[1006,309],kamila:[995,185],khab:[870,170],nika:[894,403]}, camps:{vadim:'blue'}, roles:{kamila:'Главком Эмпатии',vadim:'Прикрытие'}, badges:{vadim:'★'}, fx:['vadim']
   },
   {
-    short:'Институт', title:'Фаза V · Ледяной Институт', date:'День 2 · институт', sound:'cold',
-    text:'Камила полностью игнорирует Антона — и бывший член Вероника Хабирова начинает игнорировать тоже. Никто не спрашивает, почему он ушёл от Вики. Вадим: «ебал всех их в рот» — и обещает ходить в институт, чтобы Антон не был один. Саня — так же. Ваня поддерживает, но снова выбирает нейтралитет.',
-    pos:{anton:[575,215],yana:[445,325],vadim:[455,215],sanya:[335,215],marika:[305,335],nastya:[175,175],vanya:[585,552],vmel:[730,552],vika:[1005,280],kamila:[745,215],khab:[885,130],nika:[915,405]},
-    camps:{kamila:'red', khab:'red'}, roles:{kamila:'Главком Эмпатии', khab:'враг', vadim:'Щит Института'},
-    badges:{anton:'!?', vadim:'🛡', sanya:'!', kamila:'✕', khab:'✕'}, dim:{nika:.5}, fx:['p5'], tags:[[650,142,'стена игнора','#8c1624']]
+    short:'Притон', title:'Фаза VI · Сбор в «Притоне»: Саня и Марика — за меня', date:'День 1 · вечер · Ленина, 148', sound:'phone',
+    text:'Сбор на Ленина, 148: на меня встают Саня и Марика — теперь нас пятеро с Яной, Вадимом и Саней, и вечером в «Притоне» мы крепко обсуждаем Вику и Камилу. Вероничка всё знает и выбирает нейтралитет. Ваня поддерживает словами, но тоже нейтралитет — ссориться с Камилой не хочет. Настя пока не выбирала сторону.',
+    pos:{anton:[255,365],yana:[395,365],vadim:[255,475],sanya:[395,475],marika:[535,422],nastya:[305,245],vanya:[585,552],vmel:[730,552],vika:[1005,291],kamila:[1015,186],khab:[875,175],nika:[915,405]}, camps:{sanya:'blue', marika:'blue'}, roles:{kamila:'Главком Эмпатии', marika:'В коалиции', sanya:'В коалиции'}, badges:{sanya:'★', marika:'★', vanya:'?', vmel:'○'}, fx:['priton']
   },
   {
-    short:'Шабаш', title:'Фаза VI · Письмо про «эмпатию» и ночной шабаш', date:'Месяц спустя · ночь', sound:'shabash',
+    short:'Институт', title:'Фаза VII · Ледяной Институт', date:'День 2 · институт', sound:'cold',
+    text:'Камила полностью игнорирует Антона — и бывший член Вероника Хабирова начинает игнорировать тоже (становится врагом — красным). Никто не спрашивает, почему он ушёл от Вики. Вадим: «ебал всех их в рот» — и обещает ходить в институт, чтобы Антон не был один. Саня — так же.',
+    pos:{anton:[575,215],yana:[445,325],vadim:[455,215],sanya:[335,215],marika:[305,335],nastya:[175,175],vanya:[585,552],vmel:[730,552],vika:[1005,280],kamila:[745,215],khab:[885,130],nika:[915,405]}, camps:{khab:'red'}, roles:{kamila:'Главком Эмпатии', khab:'враг', vadim:'Щит Института'}, badges:{anton:'!?', vadim:'🛡', sanya:'!', kamila:'✕', khab:'✕'}, fx:['inst']
+  },
+  {
+    short:'Шабаш', title:'Фаза VIII · Письмо про «эмпатию» и ночной шабаш', date:'Месяц спустя · ночь', sound:'shabash',
     text:'Камила пишет Яне: все её старые друзья перестали с ней общаться, они плохие, а у всех красоток нет эмоционального интеллекта («мне похуй на красоток»). В ту же ночь Камила, Вероника Хабирова и Ника Трусова собираются дома у Хабировой — обсуждают, какие плохие старые красотки.',
-    pos:{anton:[468,386],yana:[232,365],vadim:[180,180],sanya:[335,238],marika:[346,338],nastya:[305,475],vanya:[585,552],vmel:[730,552],vika:[1085,215],kamila:[840,405],khab:[970,405],nika:[1100,407]},
-    camps:{kamila:'red', khab:'red', nika:'red'}, roles:{kamila:'Главком Эмпатии'}, badges:{nika:'🔥', yana:'✉'}, fx:['p6'],
-    stamps:[{x:975,y:338,w:120,text:'ШАБАШ',sub:'',col:'#6e1f5c',rot:-8}], tags:[[520,296,'«нет эмоц. интеллекта»','#8c1624']]
+    pos:{anton:[468,386],yana:[232,365],vadim:[180,180],sanya:[335,238],marika:[346,338],nastya:[305,475],vanya:[585,552],vmel:[730,552],vika:[1085,215],kamila:[840,405],khab:[970,405],nika:[1100,407]}, camps:{nika:'red'}, roles:{kamila:'Главком Эмпатии', khab:'враг'}, badges:{nika:'🔥', yana:'✉'}, fx:['shabash']
   },
   {
-    short:'Разнос', title:'Фаза VII · Отказ, три «друга» и поиск шпиона', date:'Перед ДР Яны', sound:'rage',
+    short:'Разнос', title:'Фаза IX · Отказ, три «друга» и поиск шпиона', date:'Перед ДР Яны', sound:'rage',
     text:'Ваня чуть тянется к Антону и Яне, но общается с теми и утешает плачущих Вику и Камилу. Встреча Вики и Антона: «секс по дружбе без отношений» — Антон отказывается. Вика обещает: «кто-то с банного точно расскажет» — под подозрением Настя и теперь даже Вероничка. Вика уходит в разнос про трёх друзей Антона:',
-    pos:{anton:[325,250],yana:[206,168],vadim:[84,166],sanya:[90,545],marika:[335,492],nastya:[255,388],vanya:[492,450],vmel:[730,552],vika:[455,250],kamila:[1015,195],khab:[875,130],nika:[1095,410]},
-    camps:{kamila:'red', khab:'red', nika:'red'}, roles:{kamila:'Главком Эмпатии', nastya:'под подозрением', vanya:'меж двух огней', vmel:'может быть шпионом'},
-    badges:{vika:'💢', nastya:'?', vanya:'?', vmel:'?'}, fx:['p7'],
-    tags:[[390,175,'«секс по дружбе?» — нет','#7a1420'], [338,452,'расскажет ли Настя?','#6d5326']]
+    pos:{anton:[325,250],yana:[206,168],vadim:[84,166],sanya:[90,545],marika:[335,492],nastya:[255,388],vanya:[492,450],vmel:[730,552],vika:[455,250],kamila:[1015,195],khab:[875,130],nika:[1095,410]}, camps:{}, roles:{kamila:'Главком Эмпатии', khab:'враг', nastya:'под подозрением', vanya:'меж двух огней', vmel:'может быть шпионом'}, badges:{vika:'💢', nastya:'?', vanya:'?', vmel:'?'}, fx:['raznos']
   },
   {
-    short:'Баня', title:'Фаза VIII · Банный ДР Яны: вердикт по шпиону', date:'День банного ДР и неделя после', sound:'banya',
-    text:'Вадим успокаивает: «никто не расскажет». Насте рассказывают всё — и Настя встаёт на сторону Антона и Яны: «люблю вас и только вас». Шпиона нет! Пьяный Ваня клянётся «всегда быть на стороне Антона» (сомнения остаются). Хабирову объявляют «нерукопожатной» — через неделю Антон ей не здоровается.',
-    pos:{anton:[475,210],yana:[610,210],vadim:[335,244],sanya:[335,453],marika:[300,348],nastya:[545,422],vanya:[585,552],vmel:[745,552],vika:[925,225],kamila:[1045,195],khab:[1010,398],nika:[865,398]},
-    camps:{kamila:'red', khab:'red', nika:'red'}, roles:{kamila:'Главком Эмпатии', yana:'Именинница', nastya:'своя навсегда', vanya:'за Антона?'},
-    badges:{nastya:'♥', yana:'♥', vanya:'?', khab:'✕'}, fx:['p8'],
-    stamps:[{x:430,y:116,w:172,text:'ШПИОНА НЕТ!',sub:'«люблю вас и только вас»',col:'#1f4e8c',rot:-7},
-            {x:1012,y:332,w:236,text:'НЕРУКОПОЖАТНА',sub:'через неделю — не здоровается',col:'#a61e2d',rot:-12}]
+    short:'Баня', title:'Фаза X · Банный ДР Яны: вердикт по шпиону', date:'День банного ДР и неделя после', sound:'banya',
+    text:'Вадим успокаивает: «никто не расскажет». Насте рассказывают всё — и Настя только ЗДЕСЬ встаёт на сторону Антона и Яны: «люблю вас и только вас». Шпиона нет! Пьяный Ваня клянётся «всегда быть на стороне Антона» (сомнения остаются). Хабирову объявляют «нерукопожатной» — через неделю Антон ей не здоровается.',
+    pos:{anton:[475,210],yana:[610,210],vadim:[335,244],sanya:[335,453],marika:[300,348],nastya:[545,422],vanya:[585,552],vmel:[745,552],vika:[925,225],kamila:[1045,195],khab:[1010,398],nika:[865,398]}, camps:{nastya:'blue'}, roles:{kamila:'Главком Эмпатии', khab:'враг', yana:'Именинница', nastya:'своя навсегда', vanya:'за Антона?'}, badges:{nastya:'♥', yana:'♥', vanya:'?', khab:'✕'}, fx:['banya']
   },
   {
-    short:'Игнор', title:'Фаза IX · «НЕ ПРОЩЕНО» и холодная война', date:'Ночь на притоне → месяцы после', sound:'ignore',
+    short:'Игнор', title:'Фаза XI · «НЕ ПРОЩЕНО» и холодная война', date:'Ночь на притоне → месяцы после', sound:'ignore',
     text:'Пьяный Антон на притоне пишет Камиле: «почему ты меня игноришь?». Она оправдывается и извиняется — Антон НЕ прощает и объявляет полный игнор. Месяцы идут: война угасает, но вспыхивает — за спиной срут друг друга, а в лицо улыбаются.',
-    pos:{anton:[238,364],yana:[356,366],vadim:[255,475],sanya:[395,475],marika:[165,175],nastya:[320,235],vanya:[585,552],vmel:[730,552],vika:[1005,365],kamila:[1010,250],khab:[855,160],nika:[1105,480]},
-    camps:{kamila:'red', khab:'red', nika:'red'}, roles:{kamila:'Главком Эмпатии'},
-    badges:{anton:'🥃', kamila:'🙏'}, fx:['p9'],
-    stamps:[{x:612,y:232,w:196,text:'НЕ ПРОЩЕНО',sub:'полный игнор Камилы',col:'#1f3c78',rot:-9}]
+    pos:{anton:[238,364],yana:[356,366],vadim:[255,475],sanya:[395,475],marika:[165,175],nastya:[320,235],vanya:[585,552],vmel:[730,552],vika:[1005,365],kamila:[1010,250],khab:[855,160],nika:[1105,480]}, camps:{}, roles:{kamila:'Главком Эмпатии', khab:'враг'}, badges:{anton:'🥃', kamila:'🙏'}, fx:['ignor']
   },
   {
-    short:'Раскол', title:'Фаза X · 25 декабря 2025 · «Святослав»', date:'25.12.2025 · эпилог года', sound:'schism',
+    short:'Святослав', title:'Фаза XII · 25 декабря 2025 · «Святослав»', date:'25.12.2025 · эпилог года', sound:'schism',
     text:'Война затихает и вспыхивает: за спиной — друг друга, в лицо — улыбки. Антон замечает: Вика стала ещё сумасшедшее, а Камила превращается в «Святослава» — говорит только о себе и орёт на Веронику Хабирову и Нику Трусову. Раскол начинается уже СРЕДИ НИХ.',
-    pos:{anton:[175,181],yana:[315,225],vadim:[175,524],sanya:[255,365],marika:[395,355],nastya:[300,470],vanya:[585,552],vmel:[730,552],vika:[875,405],kamila:[945,265],khab:[1105,215],nika:[1105,407]},
-    camps:{kamila:'red', khab:'red', nika:'red'}, roles:{kamila:'СВЯТОСЛАВ', vika:'ещё безумнее', khab:'под огнём', nika:'под огнём'},
-    badges:{kamila:'👑', vika:'🌀', khab:'💥', nika:'!'}, fx:['p10'],
-    stamps:[{x:1022,y:560,w:218,text:'РАСКОЛ В ИМПЕРИИ',sub:'у них — раскол, у нас — баня',col:'#8c1624',rot:-5}]
+    pos:{anton:[175,181],yana:[315,225],vadim:[175,524],sanya:[255,365],marika:[395,355],nastya:[300,470],vanya:[585,552],vmel:[730,552],vika:[875,405],kamila:[945,265],khab:[1105,215],nika:[1105,407]}, camps:{}, roles:{kamila:'СВЯТОСЛАВ', vika:'ещё безумнее', khab:'под огнём', nika:'под огнём'}, badges:{kamila:'👑', vika:'🌀', khab:'💥', nika:'!'}, fx:['svyatoslav']
   }
 ];
+
+const CW_CAMP_AT = (()=>{
+  const base = {};
+  CW_TOKENS.forEach(t=>{ base[t.id] = t.camp; });
+  return CW_PHASES.map(ph=>{
+    if(ph.camps) Object.keys(ph.camps).forEach(k=>{ base[k] = ph.camps[k]; });
+    return Object.assign({}, base);
+  });
+})();
 
 function cwMount(el, s){
   const fx = el.querySelector('.cw-fx');
@@ -4047,22 +4047,37 @@ function cwMount(el, s){
     P = positions;
     let out = '';
     list.forEach(k=>{
-      if(k==='p1'){
-        const a = conn('vika','anton', -42, CW_RED, 'cwAHr', false, .05);
-        out += a.svg;
-        const m = mid('vika','anton', 0, -6);
-        out += '<path d="M'+(m[0]+10)+','+(m[1]-22)+' l-12,16 l18,7 l-15,22" fill="none" stroke="#a61e2d" stroke-width="4" class="cw-fade" style="animation-delay:.45s"/>';
-        out += tag(m[0]+6, m[1]+44, 'разрыв отношений', '#8c1624', .2);
-        out += conn('anton','yana', 36, '#c73d6b', 'cwAHb', true, .3).svg;
-        const lm = mid('anton','yana', 0, 34);
-        out += tag(lm[0], lm[1], 'он любит Яну', '#8c2450', .45);
-      } else if(k==='p2'){
+      if(k==='breakup'){
+        const m = mid('vika','anton', 0, 0);
+        out += '<path d="M'+(m[0]+8)+','+(m[1]-30)+' l-12,16 l18,8 l-15,24" fill="none" stroke="#a61e2d" stroke-width="4.5" class="cw-fade" style="animation-delay:.35s"/>';
+        out += tag(m[0]+4, m[1]-40, 'разрыв отношений', '#8c1624', .2);
+        out += tag(305, 96, 'мы ещё все «Красотки»', '#3b2a16', .3);
+      } else if(k==='split'){
+        ['anton','yana'].forEach((id, i)=>{
+          const q = P[id];
+          out += '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="48" fill="url(#cwBlueGlow)" class="cw-fade" style="animation-delay:'+(i*.1)+'s"/>';
+        });
+        out += conn('anton','yana', -14, CW_BLUE, 'cwAHb', false, .08).svg;
+        const lm = mid('anton','yana', 0, -62);
+        out += tag(lm[0], lm[1], 'он любит Яну', '#8c2450', .3);
+        out += conn('vika','anton', -48, CW_RED, 'cwAHr', true, .25).svg;
+        out += tag(705, 448, 'ещё не выбрали', '#5e5548', .4);
+      } else if(k==='vadim'){
+        ['anton','yana','vadim'].forEach((id, i)=>{
+          const q = P[id];
+          out += '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="48" fill="url(#cwBlueGlow)" class="cw-fade" style="animation-delay:'+(i*.1)+'s"/>';
+        });
+        out += conn('vadim','anton', -20, CW_BLUE, 'cwAHb', false, .12).svg;
+        out += '<circle cx="'+P.vadim[0]+'" cy="'+P.vadim[1]+'" r="56" fill="none" stroke="#2b4c8c" stroke-width="2.5" stroke-dasharray="5 4" class="cw-fade"/>';
+        out += tag(360, 128, 'Вадим сразу на моей стороне', '#1f3c78', .25);
+        out += tag(690, 446, 'ещё не выбрали', '#5e5548', .4);
+      } else if(k==='cover'){
         const c = conn('anton','kamila', -75, CW_BLUE, 'cwAHb', true, .05);
         out += c.svg;
         out += '<rect width="18" height="13" rx="2" fill="#fbf2da" stroke="#1f3c78" stroke-width="2"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.06;0.82;1" dur="1.5s" fill="freeze"/><animateMotion dur="1.5s" fill="freeze" path="'+c.d+'"/></rect>';
         const t = P.yana;
         out += tag(t[0], t[1]-58, '«Они расстались… ничего нет»', '#1f3c78', .2);
-      } else if(k==='p3'){
+      } else if(k==='backstab'){
         out += conn('yana','anton', 48, CW_BLUE, 'cwAHb', false, .1).svg;
         const km = P.kamila;
         const targets = [[445,158],[420,218],[470,272]];
@@ -4076,7 +4091,7 @@ function cwMount(el, s){
         out += '<g class="cw-fade" transform="translate(712,222)"><circle r="15" fill="#a61e2d" stroke="#fff2cf" stroke-width="2.5"/>'
           + '<text y="5" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Manrope,sans-serif">✕</text></g>';
         out += stamp(km[0]-112, km[1]+118, 176, 'БОЙКОТ', 'за спиной Антона', '#a61e2d', -13);
-      } else if(k==='p4'){
+      } else if(k==='priton'){
         ['anton','yana','vadim','sanya','marika'].forEach((id, i)=>{
           const q = P[id];
           out += '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="48" fill="url(#cwBlueGlow)" class="cw-fade" style="animation-delay:'+(i*.1)+'s"/>';
@@ -4084,7 +4099,7 @@ function cwMount(el, s){
         out += conn('sanya','anton', 30, CW_BLUE, 'cwAHb', true, .15).svg;
         const v = P.vadim;
         out += tag(v[0]+10, v[1]+74, '«и как дальше жить?!»', '#3b2a16', .3);
-      } else if(k==='p5'){
+      } else if(k==='inst'){
         out += conn('vadim','anton', -14, CW_BLUE, 'cwAHb', false, .05).svg;
         const sA = P.sanya, tA = P.anton;
         const dArch = 'M'+(sA[0]+30)+','+(sA[1]-18)+' Q'+((sA[0]+tA[0])/2)+','+(sA[1]-92)+' '+(tA[0]-38)+','+(tA[1]-26);
@@ -4096,7 +4111,7 @@ function cwMount(el, s){
         out += conn('kamila','anton', -32, CW_RED, 'cwAHr', true, .28).svg;
         out += tag(P.kamila[0]-6, P.kamila[1]-58, 'игнор', '#8c1624', .35);
         out += conn('khab','anton', -22, CW_RED, 'cwAHr', true, .4).svg;
-      } else if(k==='p6'){
+      } else if(k==='shabash'){
         const cx = P.khab[0], cy = P.khab[1];
         out += '<ellipse cx="'+cx+'" cy="'+cy+'" rx="162" ry="50" fill="#7a2d6b" opacity=".14"/>';
         out += '<ellipse cx="'+cx+'" cy="'+cy+'" rx="156" ry="47" fill="none" stroke="#7a2d6b" stroke-width="2" stroke-dasharray="6 5" class="cw-fade"/>';
@@ -4105,7 +4120,7 @@ function cwMount(el, s){
         out += '<rect width="18" height="13" rx="2" fill="#fbf2da" stroke="#a61e2d" stroke-width="2"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.06;0.82;1" dur="1.4s" begin=".2s" fill="freeze"/><animateMotion dur="1.4s" begin=".2s" fill="freeze" path="'+a.d+'"/></rect>';
         out += tag(552, 246, '«мне похуй на красоток»', '#8c1624', .4);
         out += stamp(cx, cy-64, 122, 'ШАБАШ', '', '#6e1f5c', -8);
-      } else if(k==='p7'){
+      } else if(k==='raznos'){
         const m = mid('vika','anton', 0, 0);
         out += conn('vika','anton', -16, CW_RED, 'cwAHr', true, .1).svg;
         out += '<g class="cw-fade" transform="translate('+m[0]+','+(m[1]-8)+')"><circle r="14" fill="#a61e2d" stroke="#fff2cf" stroke-width="2"/><text y="5" text-anchor="middle" font-size="15" font-weight="900" fill="#fff" font-family="Manrope,sans-serif">✕</text></g>';
@@ -4118,7 +4133,7 @@ function cwMount(el, s){
         const vm = P.vmel;
         out += '<circle cx="'+vm[0]+'" cy="'+vm[1]+'" r="45" fill="none" stroke="#d4af37" stroke-width="3" stroke-dasharray="5 4" class="cw-fade"/>';
         out += tag(vm[0]+138, vm[1]+20, 'а Вероничка расскажет?', '#6d5326', .45);
-      } else if(k==='p8'){
+      } else if(k==='banya'){
         const n = P.nastya;
         out += heartBurst(n[0], n[1]);
         out += '<circle cx="'+n[0]+'" cy="'+n[1]+'" r="46" fill="none" stroke="#2b4c8c" stroke-width="3.5" class="cw-fade"/>';
@@ -4130,7 +4145,7 @@ function cwMount(el, s){
         out += tag(757, 196, 'не здоровается', '#8c1624', .7);
         out += stamp(424, 118, 172, 'ШПИОНА НЕТ!', '«люблю вас и только вас»', '#1f4e8c', -7);
         out += stamp(P.khab[0]-96, P.khab[1]-58, 236, 'НЕРУКОПОЖАТНА', 'через неделю — не здоровается', '#a61e2d', -12);
-      } else if(k==='p9'){
+      } else if(k==='ignor'){
         const a = conn('kamila','anton', -52, '#8c1624', 'cwAHr', true, .1);
         out += a.svg;
         out += '<rect width="18" height="13" rx="2" fill="#fbf2da" stroke="#a61e2d" stroke-width="2"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.06;0.82;1" dur="1.4s" fill="freeze"/><animateMotion dur="1.4s" fill="freeze" path="'+a.d+'"/></rect>';
@@ -4139,7 +4154,7 @@ function cwMount(el, s){
         out += tag(822, 428, 'за спиной — срут', '#8c1624', .55);
         out += tag(938, 78, '🙂  в лицо — улыбки', '#3b2a16', .65);
         out += stamp(585, 222, 196, 'НЕ ПРОЩЕНО', 'полный игнор Камилы', '#1f3c78', -9);
-      } else if(k==='p10'){
+      } else if(k==='svyatoslav'){
         out += '<ellipse cx="245" cy="348" rx="192" ry="192" fill="none" stroke="#2b4c8c" stroke-width="3" stroke-dasharray="10 6" opacity=".45" class="cw-fade"/>';
         out += tag(222, 116, 'коалиция устояла', '#1f3c78', .3);
         const km = P.kamila;
@@ -4207,15 +4222,24 @@ function cwMount(el, s){
     const positions = Object.assign({}, CW_HOME, ph.pos||{});
     CW_TOKENS.forEach(t=>{
       const te = tokEls[t.id];
-      const camp = (ph.camps && ph.camps[t.id]) || t.camp;
+      const camp = CW_CAMP_AT[curP-1][t.id] || t.camp;
       const xy = positions[t.id] || CW_HOME[t.id];
       te.g.style.transform = 'translate(' + xy[0] + 'px,' + xy[1] + 'px)';
       te.g.style.opacity = (ph.dim && ph.dim[t.id] != null) ? ph.dim[t.id] : 1;
       te.g.style.setProperty('--cw-col', camp==='blue' ? CW_BLUE : (camp==='red' ? CW_RED : CW_GREY));
       te.pagon.setAttribute('stroke-dasharray', t.id==='vanya' ? '4 2' : 'none');
-      te.g.classList.toggle('cw-shake', curP===7 && (t.id==='vika' || t.id==='nastya') || curP===10 && (t.id==='khab' || t.id==='nika' || t.id==='vika'));
-      te.g.classList.toggle('cw-wobble', (curP===8 && t.id==='vanya') || (curP===7 && t.id==='vanya'));
-      const role = (ph.roles && ph.roles[t.id]) || t.role;
+      te.g.classList.toggle('cw-shake', (curP===9 && (t.id==='vika' || t.id==='nastya')) || (curP===12 && (t.id==='khab' || t.id==='nika' || t.id==='vika')));
+      te.g.classList.toggle('cw-wobble', (curP===10 || curP===9) && t.id==='vanya');
+      let role = ph.roles && ph.roles[t.id];
+      if(!role){
+        if(camp==='grey'){
+          if(ph.greyRole) role = ph.greyRole;
+          else if(t.id==='vanya' || t.id==='vmel') role = 'нейтралитет';
+          else if(t.id==='khab') role = 'бывший член';
+          else if(t.id==='kamila' || t.id==='nika') role = t.role;
+          else role = 'красотки';
+        } else role = t.role;
+      }
       te.role.textContent = role;
       te.role.style.fill = role==='СВЯТОСЛАВ' ? '#a61e2d' : (camp==='red' ? '#7a1420' : (camp==='blue' ? '#1f3c78' : '#3b2a16'));
       const b = ph.badges ? ph.badges[t.id] : null;
