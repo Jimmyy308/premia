@@ -1938,6 +1938,53 @@ body.idle .edge{opacity:0}
   .cw-q{font-size:10.8px;padding:3px 6px}
   .cw-btn{padding:7px 11px}
 }
+
+.cw-orden-screen{display:none;position:fixed;inset:0;z-index:40;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:62px 28px 16px;overflow:hidden;text-align:center;color:#f7ead0;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 34%, rgba(196,38,48,.42) 0%, rgba(110,16,28,.28) 45%, rgba(18,8,10,.96) 100%),
+    repeating-linear-gradient(115deg, rgba(255,215,110,.025) 0 2px, transparent 2px 12px),
+    linear-gradient(180deg,#24070d 0%,#16060a 55%,#0d0507 100%);}
+.cw-orden-screen.on{display:flex}
+.cw-orden-screen.peek{display:none}
+.cw-orden-screen::before{content:'';position:absolute;inset:54px 14px 12px;border:2px solid rgba(212,175,55,.55);border-radius:16px;pointer-events:none;
+  box-shadow:inset 0 0 0 5px rgba(212,175,55,.08), inset 0 0 60px rgba(0,0,0,.55)}
+.cw-os-inner{position:relative;z-index:1;width:min(1560px,97vw);height:100%;display:flex;flex-direction:column;gap:10px;min-height:0}
+.cw-os-head{flex-shrink:0}
+.cw-os-kicker{font-family:var(--sans);font-weight:800;font-size:clamp(10px,1vw,13px);letter-spacing:.26em;text-transform:uppercase;color:#f6d776}
+.cw-os-title{font-family:var(--serif);font-weight:900;font-size:clamp(26px,3.3vw,48px);line-height:1.05;margin:5px 0 6px;
+  background:linear-gradient(180deg,#fff5bd 0%,#f0c84b 48%,#b98620 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 4px 24px rgba(255,190,60,.18)}
+.cw-os-sub{font-family:var(--sans);font-size:clamp(12px,1.15vw,16px);color:#f4e6c8;line-height:1.35;max-width:1050px;margin:0 auto}
+.cw-os-grid{flex:1 1 0;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:12px}
+.cw-orden-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:0;overflow:hidden;
+  padding:10px 14px 11px;border-radius:14px;border:1.5px solid rgba(226,184,76,.55);
+  background:radial-gradient(ellipse 80% 65% at 50% 38%, rgba(130,22,34,.42), rgba(22,10,12,.92) 78%);
+  box-shadow:0 8px 26px rgba(0,0,0,.42), inset 0 0 24px rgba(212,175,55,.07)}
+.cw-os-img-wrap{flex:1 1 0;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.cw-os-img{height:100%;width:auto;max-width:100%;object-fit:contain;mix-blend-mode:lighten;filter:drop-shadow(0 6px 16px rgba(0,0,0,.65))}
+.cw-os-order{font-family:var(--sans);font-weight:900;font-size:clamp(10px,.95vw,13px);letter-spacing:.08em;text-transform:uppercase;color:#ffe38a;margin-top:2px}
+.cw-os-who{font-family:var(--serif);font-weight:900;font-size:clamp(18px,1.8vw,28px);line-height:1.12;color:#fff6dc;margin-top:2px}
+.cw-os-why{font-family:var(--sans);font-size:clamp(10.5px,.92vw,13.5px);line-height:1.3;color:#efe1c4;margin-top:4px;max-width:430px}
+.cw-orden-card.neutral{border:1.5px dashed rgba(200,206,216,.75);background:radial-gradient(ellipse 80% 65% at 50% 38%, rgba(90,96,110,.38), rgba(18,14,16,.94) 78%)}
+.cw-orden-card.neutral .cw-os-order{color:#e6ebf2}
+.cw-orden-card.neutral .cw-os-why{color:#eceae4}
+.cw-os-badge{position:absolute;top:8px;right:10px;font-family:var(--sans);font-weight:800;font-size:10px;letter-spacing:.06em;
+  padding:3px 8px;border-radius:999px;background:rgba(124,130,140,.32);border:1px solid rgba(210,214,222,.6);color:#eef0f4}
+.cw-os-foot{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.cw-os-sign{font-family:var(--serif);font-style:italic;font-size:clamp(12px,1.15vw,16px);color:#f6e3b4;text-align:left}
+.cw-os-btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cw-orden-peekback{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:45;
+  font-family:var(--sans);font-weight:900;font-size:14px;padding:11px 20px;border-radius:999px;cursor:pointer;
+  background:linear-gradient(180deg,#f6e27a,#c99b2b);color:#1d1306;border:2px solid #fff0b8;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+.cw-orden-peekback.on{display:block}
+@media (max-height:800px){
+  .cw-orden-screen{padding-top:56px;padding-bottom:10px}
+  .cw-os-inner{gap:6px}
+  .cw-orden-card{padding:6px 10px 7px}
+  .cw-os-why{margin-top:2px}
+  .cw-os-grid{gap:8px}
+}
 </style>
 </head>
 <body>
@@ -3667,6 +3714,32 @@ function slideHTML(s){
           <button type="button" class="cw-btn next cw-next">Фаза дальше ➜</button>
         </div>
       </div>
+      <div class="cw-orden-screen" role="region" aria-label="Боевой ордер благодарности">
+        <div class="cw-os-inner">
+          <div class="cw-os-head">
+            <div class="cw-os-kicker">★ Приказ Реввоенсовета № 1 · Победа Красной Армии ★</div>
+            <h3 class="cw-os-title">БЛАГОДАРНОСТЬ ВСЕМ, КТО БЫЛ С НИМИ!</h3>
+            <p class="cw-os-sub">Антон и Яна подписывают боевой ордер: огромное спасибо всем, кто поддержал их в этой войне и не предал. От Антона и Яны — вот эти ордена:</p>
+          </div>
+          <div class="cw-os-grid">
+          <div class="cw-orden-card "><div class="cw-os-img-wrap"><img class="cw-os-img" src="media/orden-yana.jpg" alt="Орден «Красной Звезды»"></div><div class="cw-os-order">★ Орден «Красной Звезды»</div><div class="cw-os-who">Яна</div><div class="cw-os-why">За любовь и активную поддержку — не молча стояла за Антона в каждом бою.</div></div>
+          <div class="cw-orden-card "><div class="cw-os-img-wrap"><img class="cw-os-img" src="media/orden-vadim.jpg" alt="Орден «Разведчик»"></div><div class="cw-os-order">★ Орден «Разведчик»</div><div class="cw-os-who">Вадим</div><div class="cw-os-why">За первый звонок, «Притон» и долгую шпионскую службу в ТГ-канале врага.</div></div>
+          <div class="cw-orden-card "><div class="cw-os-img-wrap"><img class="cw-os-img" src="media/orden-defenders.jpg" alt="Орден Защитника"></div><div class="cw-os-order">★ Орден Защитника</div><div class="cw-os-who">Саня и Марика</div><div class="cw-os-why">За «Притон» и надёжный тыл: встали на сторону Антона, когда было совсем худо.</div></div>
+          <div class="cw-orden-card "><div class="cw-os-img-wrap"><img class="cw-os-img" src="media/orden-nastya.jpg" alt="Орден «Своя навсегда»"></div><div class="cw-os-order">★ Орден «Своя навсегда»</div><div class="cw-os-who">Настя</div><div class="cw-os-why">За верность после «Банного»: «люблю вас и только вас» — и ни разу не предала.</div></div>
+          <div class="cw-orden-card "><div class="cw-os-img-wrap"><img class="cw-os-img" src="media/orden-friends.jpg" alt="Медаль дружбы"></div><div class="cw-os-order">★ Медаль дружбы</div><div class="cw-os-who">Федос и Маша</div><div class="cw-os-why">За тёплые слова друзей и «всегда знал, что ты любишь Яну» — про Вику сказать не мог.</div></div>
+          <div class="cw-orden-card neutral"><span class="cw-os-badge">статус: НЕЙТРАЛИТЕТ</span><div class="cw-os-img-wrap"><img class="cw-os-img" src="media/orden-vanya.jpg" alt="Орден «Серый снаружи — красный внутри»"></div><div class="cw-os-order">★ Орден «Серый снаружи — красный внутри»</div><div class="cw-os-who">Ваня</div><div class="cw-os-why">Формально «нейтралитет» и «меж двух огней», а по факту — свой: всех утешал и остался рядом. Серый погон снаружи — красное сердце внутри.</div></div>
+          </div>
+          <div class="cw-os-foot">
+            <div class="cw-os-sign">Подписали: Антон · Яна &nbsp;|&nbsp; Вручение в «Притоне» и на всех остальных точках, до 2027-го и навсегда</div>
+            <div class="cw-os-btns">
+              <button type="button" class="cw-btn cw-os-map">🗺 Карта фазы</button>
+              <button type="button" class="cw-btn cw-os-prev">‹ Фаза назад</button>
+              <button type="button" class="cw-btn next cw-os-next">К «Битве» ➜</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="cw-orden-peekback">★ Вернуться к орденам</button>
       <audio class="cw-audio" src="media/belaya-armiya.mp3" preload="auto" loop></audio>
     </div>`;
 
@@ -4004,7 +4077,7 @@ short:'Итог', title:'Фаза XX · Итог: кто с кем осталс�
 {
 short:'Орден', title:'Фаза XXI · Боевой ордер: благодарность всем, кто был с нами', date:'Приказ Реввоенсовета № 1 · финал', sound:'schism',
     text:'ПОБЕДА КРАСНОЙ АРМИИ! Антон и Яна подписывают боевой ордер — БЛАГОДАРНОСТЬ всем, кто поддержал их и не предал. От Антона и Яны — огромное спасибо каждому из вас:',
-    pos:{anton:[175,181],yana:[315,225],vadim:[175,524],sanya:[255,365],marika:[395,355],nastya:[300,470],vanya:[690,545],vmel:[830,545],vika:[875,405],kamila:[555,545],khab:[1030,195],nika:[1105,410],fedos:[415,456],masha:[415,555],dima:[450,115]}, camps:{}, roles:{anton:'Фельдмаршал · спасибо', yana:'Орден Красной Звезды', vadim:'Орден Разведчика', sanya:'Орден Защитника', marika:'Орден Защитника', nastya:'Орден «Своя навсегда»', fedos:'Медаль дружбы', masha:'Медаль дружбы'}, badges:{yana:'★', vadim:'★', sanya:'★', marika:'★', nastya:'★', fedos:'★', masha:'★'}, fx:['orden']
+    pos:{anton:[175,181],yana:[315,225],vadim:[175,524],sanya:[255,365],marika:[395,355],nastya:[300,470],vanya:[690,545],vmel:[830,545],vika:[875,405],kamila:[555,545],khab:[1030,195],nika:[1105,410],fedos:[415,456],masha:[415,555],dima:[450,115]}, camps:{}, roles:{anton:'Фельдмаршал · спасибо', yana:'Орден Красной Звезды', vadim:'Орден Разведчика', sanya:'Орден Защитника', marika:'Орден Защитника', nastya:'Орден «Своя навсегда»', fedos:'Медаль дружбы', masha:'Медаль дружбы', vanya:'нейтралитет · но свой'}, badges:{yana:'★', vadim:'★', sanya:'★', marika:'★', nastya:'★', fedos:'★', masha:'★', vanya:'★'}, fx:['orden']
   }
 ];
 
@@ -4059,6 +4132,8 @@ function cwMount(el, s){
   const btnPrev = el.querySelector('.cw-prev');
   const btnNext = el.querySelector('.cw-next');
   const btnReset = el.querySelector('.cw-reset');
+  const ordenScreen = el.querySelector('.cw-orden-screen'), peekBtn = el.querySelector('.cw-orden-peekback');
+  function setPeek(v){ ordenScreen.classList.toggle('peek', v); peekBtn.classList.toggle('on', v); }
   const audio = el.querySelector('.cw-audio');
   const musicBtn = el.querySelector('.cw-music');
   const songEl = el.querySelector('.cw-lyric-song');
@@ -4447,6 +4522,9 @@ function cwMount(el, s){
         });
         out += '<g class="cw-fade" transform="translate(685,96)"><circle r="26" fill="#a61e2d" stroke="#f6e27a" stroke-width="3"/>'
           + '<polygon points="0,-18 4.2,-5.5 17.5,-5.5 6.8,2.2 10.8,14.8 0,7.2 -10.8,14.8 -6.8,2.2 -17.5,-5.5 -4.2,-5.5" fill="#f6e27a"/></g>';
+        const vq = P.vanya;
+        out += '<circle cx="'+vq[0]+'" cy="'+vq[1]+'" r="54" fill="none" stroke="#8a8d93" stroke-width="3.5" stroke-dasharray="9 5" class="cw-fade"/>';
+        out += '<circle cx="'+vq[0]+'" cy="'+vq[1]+'" r="43" fill="none" stroke="#a61e2d" stroke-width="2" class="cw-fade"/>';
         out += tag(315, 112, 'Яна — Красная Звезда', '#a61e2d', .2);
         out += tag(742, 305, 'от Антона и Яны — спасибо всем!', '#a61e2d', .3);
         out += stamp(685, 210, 268, 'БЛАГОДАРНОСТЬ!', 'боевой ордер от Антона и Яны', '#a61e2d', -4);
@@ -4615,13 +4693,9 @@ function cwMount(el, s){
         + '<div class="cw-q"><b>№2 · без имени</b>«Непонятно зачем приняли в красотки — не вписывается»</div>'
         + '<div class="cw-q third"><b>№3 → это Ваня</b>«Вроде нормальный, но скрытый мудак… единственный её успокаивал, знал всё и улыбался в лицо»</div>'
         + '</div>';
-    } else if(ph.short==='Орден'){
-      textEl.innerHTML = '<div>'+ph.text+'</div><div class="cw-quotes">'
-        + '<div class="cw-q" style="border-color:rgba(255,92,92,.6);background:rgba(166,30,45,.16)"><b style="color:#ff9d9d">★ ОРДЕН «КРАСНОЙ ЗВЕЗДЫ» · ЯНА</b>За любовь и активную поддержку — не молча стояла за Антона в каждом бою</div>'
-        + '<div class="cw-q" style="border-color:rgba(255,92,92,.6);background:rgba(166,30,45,.16)"><b style="color:#ff9d9d">★ ОРДЕН «РАЗВЕДЧИК» · ВАДИМ</b>За первый звонок, «Притон», прикрытие и шпионаж в ТГ-канале врага</div>'
-        + '<div class="cw-q" style="border-color:rgba(212,175,55,.6);background:rgba(212,175,55,.12)"><b style="color:#f6e27a">★ ОРДЕНА ЗАЩИТНИКОВ И ТЫЛА · САНЯ, МАРИКА, НАСТЯ, ФЕДОС, МАША</b>Саня и Марика — за «Притон»; Настя — «люблю вас и только вас»; Федос и Маша — за тёплые слова друзей</div>'
-        + '</div>';
     } else textEl.textContent = ph.text;
+    ordenScreen.classList.toggle('on', ph.short==='Орден');
+    setPeek(false);
 
     cntEl.textContent = 'Фаза ' + curP + ' / ' + CW_PHASES.length;
     chips.forEach((c,i)=>{ c.classList.toggle('on', i===curP-1); c.classList.toggle('done', i<curP-1); });
@@ -4654,6 +4728,10 @@ function cwMount(el, s){
   btnPrev.onclick = ()=>{ if(!el._cwStep(-1)) return; };
   btnNext.onclick = ()=>{ if(!el._cwStep(1)) go(cur+1); };
   btnReset.onclick = ()=>renderPhase(1, true);
+  ordenScreen.querySelector('.cw-os-prev').onclick = ()=>{ if(curP>1) renderPhase(curP-1, true); };
+  ordenScreen.querySelector('.cw-os-next').onclick = ()=>{ if(curP<CW_PHASES.length) renderPhase(curP+1, true); else go(cur+1); };
+  ordenScreen.querySelector('.cw-os-map').onclick = ()=>setPeek(true);
+  peekBtn.onclick = ()=>setPeek(false);
   renderPhase(1, false);
   syncVolUI();
 }
