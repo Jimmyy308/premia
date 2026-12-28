@@ -460,6 +460,21 @@ button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;posi
 .scream-actions{margin-top:12px}
 .scream-status{margin-top:8px;min-height:1.3em;font-size:13.5px;font-style:italic;color:var(--gold-light)}
 .slide.compact .shout-scream-video{max-height:38vh}
+.mosaic-text{font-size:clamp(14px,1.8vw,20px);max-width:820px}
+.mosaic-frame{position:relative;margin-top:14px;border:2px solid rgba(212,175,55,.55);border-radius:20px;padding:8px;background:linear-gradient(160deg,#1d1609,#0b0905);box-shadow:0 20px 60px rgba(0,0,0,.55),0 0 40px rgba(212,175,55,.12);line-height:0}
+.mosaic-canvas{display:block;width:auto;max-width:min(1040px,78vw);max-height:46vh;height:auto;margin:0 auto;border-radius:12px;background:#0b0905}
+.mosaic-maybe{position:absolute;top:16px;left:18px;background:rgba(10,8,4,.78);border:1px solid rgba(246,226,122,.5);color:var(--gold-light);border-radius:999px;padding:5px 13px;font-size:13px;letter-spacing:.06em;line-height:1.3}
+.mosaic-meter{width:min(640px,72vw);height:6px;border-radius:99px;background:rgba(246,226,122,.14);margin:12px auto 0;overflow:hidden}
+.mosaic-meter-fill{height:100%;width:0%;background:linear-gradient(90deg,#d4af37,#f6e27a);transition:width .25s ease}
+.mosaic-answer{margin-top:10px;min-height:1.2em;font-family:var(--serif);font-weight:900;font-size:clamp(24px,3.6vw,44px);color:var(--gold-light)}
+.mosaic-joke{margin-top:2px;min-height:1.3em;font-size:clamp(13px,1.7vw,17px);font-style:italic;color:var(--muted)}
+.mosaic-actions{margin-top:12px}
+.mosaic-score{display:flex;gap:14px;justify-content:center;align-items:center;margin-top:10px;font-size:13.5px;color:var(--muted);flex-wrap:wrap}
+.mosaic-pt{border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:var(--gold-light);border-radius:999px;padding:5px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+.mosaic-pt:hover{background:rgba(212,175,55,.2)}
+.mosaic-pt b{font-size:15px;margin-left:4px}
+.slide.compact .mosaic-canvas{max-height:38vh}
+.slide.compact .mosaic-frame{margin-top:8px}
 .quiz-quote{margin-top:8px}
 .cinema-actor{min-height:1.6em;margin-top:10px;font-family:var(--serif);font-style:italic;font-size:clamp(18px,2.8vw,26px);color:var(--gold-light)}
 .cinema-actor.pop{animation:toastIn .5s cubic-bezier(.2,1.3,.4,1) both}
@@ -1801,6 +1816,7 @@ body.idle .edge{opacity:0}
   .shout-scream-kicker{margin-bottom:6px;font-size:11px}
   .shout-scream-video{max-height:44vh}
   .shout-scream-caption{margin-top:6px;font-size:12.5px}
+  .mosaic-canvas{max-height:40vh}
   .scream-actions{margin-top:8px}
   .scream-status{margin-top:4px;font-size:12.5px}
   .award-desc{margin-bottom:14px}
@@ -2094,22 +2110,14 @@ const CEREMONY = [
     ],
     stamp:'ВЕДУЩИЙ' },
 
-  { type:'award', num:'01', title:'Завоз года',
-    desc:'Главные завозы года. То, что мы будем вспоминать и в 2027-м.',
-    hint:'жми на карточку со значком ▶ или 📷 — зал смотрит плёнку завоза.',
+  { type:'award', num:'01', title:'Ботан года',
+    desc:'Тот, кто учится больше всех. Голосуем за самый мощный мозг.',
     nominees:[
-      { name:'Настя', note:'описала пенис Ивана Невского', emoji:'🖊️', media:{ kind:'video', src:'media/zavoz-nastya.mp4', cap:'То самое описание. Теперь с доказательствами.' } },
-      { name:'Саня и Марика', note:'неожиданный приезд', emoji:'👯', media:{ kind:'video', src:'media/zavoz-sanya-marika.mov', cap:'Неожиданный приезд Сани и Марики. Зал не успел подготовиться.' } },
-      { name:'Саня', note:'делает татуировку', emoji:'💉', media:{ kind:'video', src:'media/zavoz-tatu.mp4', cap:'Плёнка с места событий: Саня делает татуировку. Зал смотрит молча.' } },
-      { name:'Антон', note:'послал Безрукова нахуй', emoji:'🖕', media:{ kind:'video', src:'media/zavoz-bezrukov.mov', cap:'Антон посылает Безрукова нахуй. Одним сообщением. Навсегда.' } },
-      { name:'Яна', note:'трогала письку 13 января. всем девочкам', emoji:'🙈', media:{ kind:'photo', src:'media/zavoz-yana13.png', cap:'Видео того происшествия нет, к сожалению. Уцелел только этот кадр. Берегите его.' } },
-      { name:'Ваня', note:'и попугайчик', emoji:'🦜', media:{ kind:'video', src:'media/zavoz-popugay.mp4', cap:'Попугайчик и Ваня. Каждое утро. Без выходных.' } },
-      { name:'Вероничка', note:'апгрейднула притон', emoji:'🏚️', media:{ kind:'photo', src:'media/zavoz-priton.png', cap:'Апгрейд притона до гнезда с подсветкой. Фотофиксация завоза.' } },
-      { name:'Вадим', note:'хочет стать ближе', emoji:'🫂', media:{ kind:'video', src:'media/zavoz-blizhe.mov', cap:'Вадим хочет стать ближе. Физически. Очень.' } },
-      { name:'Мужики', note:'поход на бусурман', emoji:'🚶', media:{ kind:'aftermath', src:'media/zavoz-busurman.mov', cap:'Видео самого похода на бусурман не сохранилось. Свидетели молчат. Но уцелела запись того, что было после.' } },
-      { name:'Саня и Вадим', note:'моются в душе вместе', emoji:'🚿', media:{ kind:'video', src:'media/zavoz-dush.mov', cap:'Саня и Вадим моются вместе. Братство без границ.' } },
+      { name:'Антон', note:'организатор премии. учёба — это тоже наука', emoji:'🤓' },
+      { name:'Яна', note:'умная и красивая. несправедливо', emoji:'📚' },
+      { name:'Ваня', note:'анализирует всё. даже пакты', emoji:'🧠' },
     ],
-    winner:'Антон — послал Безрукова нахуй', winnerLabel:'завоз года' },
+    winner:'Яна', winnerLabel:'ботан года' },
 
   { type:'break', kind:'drink',
     title:'Время выпить!',
@@ -2124,16 +2132,7 @@ const CEREMONY = [
       'За видеоотчёты! Чтобы в 2027 они были каждый час. Иначе наряд полиции.',
     ] },
 
-  { type:'award', num:'02', title:'Ботан года',
-    desc:'Тот, кто учится больше всех. Голосуем за самый мощный мозг.',
-    nominees:[
-      { name:'Антон', note:'организатор премии. учёба — это тоже наука', emoji:'🤓' },
-      { name:'Яна', note:'умная и красивая. несправедливо', emoji:'📚' },
-      { name:'Ваня', note:'анализирует всё. даже пакты', emoji:'🧠' },
-    ],
-    winner:'Яна', winnerLabel:'ботан года' },
-
-  { type:'award', num:'03', title:'Стиль года',
+  { type:'award', num:'02', title:'Стиль года',
     desc:'Кто одевается лучше всех. Голосуем за лук года.',
     nominees:[
       { name:'Антон', note:'ведущий одевается тоже', emoji:'🕶️' },
@@ -2147,7 +2146,7 @@ const CEREMONY = [
     ],
     winner:'Марика', winnerLabel:'стиль года' },
 
-  { type:'award', num:'04', title:'Причёска года',
+  { type:'award', num:'03', title:'Причёска года',
     desc:'Волосы года. Голосуем за причёску, которая пережила этот год красивее всех.',
     hint:'жми на карточку со значком 📷 — зал смотрит эпохи причёсок.',
     nominees:[
@@ -2188,7 +2187,7 @@ const CEREMONY = [
     actors:['Саня','Марика','Антон','Яна','Ваня','Вадим','Настя','Вероника'],
     hint:'угадавшие пьют за автора завоза. остальные — за себя. кто подглядывал — двойную.' },
 
-  { type:'award', num:'05', title:'Трек года',
+  { type:'award', num:'04', title:'Трек года',
     desc:'Тот, что включали чаще всего. Голосуем за главный саундтрек года.',
     hint:'жми на карточку со значком 🎵 — трек играет прямо на слайде. ещё раз — пауза, снова — продолжить. другой номинант переключает.',
     nominees:[
@@ -2203,6 +2202,23 @@ const CEREMONY = [
     ],
     winner:'Танкоград', winnerLabel:'трек года' },
 
+  { type:'award', num:'05', title:'Завоз года',
+    desc:'Главные завозы года. То, что мы будем вспоминать и в 2027-м.',
+    hint:'жми на карточку со значком ▶ или 📷 — зал смотрит плёнку завоза.',
+    nominees:[
+      { name:'Настя', note:'описала пенис Ивана Невского', emoji:'🖊️', media:{ kind:'video', src:'media/zavoz-nastya.mp4', cap:'То самое описание. Теперь с доказательствами.' } },
+      { name:'Саня и Марика', note:'неожиданный приезд', emoji:'👯', media:{ kind:'video', src:'media/zavoz-sanya-marika.mov', cap:'Неожиданный приезд Сани и Марики. Зал не успел подготовиться.' } },
+      { name:'Саня', note:'делает татуировку', emoji:'💉', media:{ kind:'video', src:'media/zavoz-tatu.mp4', cap:'Плёнка с места событий: Саня делает татуировку. Зал смотрит молча.' } },
+      { name:'Антон', note:'послал Безрукова нахуй', emoji:'🖕', media:{ kind:'video', src:'media/zavoz-bezrukov.mov', cap:'Антон посылает Безрукова нахуй. Одним сообщением. Навсегда.' } },
+      { name:'Яна', note:'трогала письку 13 января. всем девочкам', emoji:'🙈', media:{ kind:'photo', src:'media/zavoz-yana13.png', cap:'Видео того происшествия нет, к сожалению. Уцелел только этот кадр. Берегите его.' } },
+      { name:'Ваня', note:'и попугайчик', emoji:'🦜', media:{ kind:'video', src:'media/zavoz-popugay.mp4', cap:'Попугайчик и Ваня. Каждое утро. Без выходных.' } },
+      { name:'Вероничка', note:'апгрейднула притон', emoji:'🏚️', media:{ kind:'photo', src:'media/zavoz-priton.png', cap:'Апгрейд притона до гнезда с подсветкой. Фотофиксация завоза.' } },
+      { name:'Вадим', note:'хочет стать ближе', emoji:'🫂', media:{ kind:'video', src:'media/zavoz-blizhe.mov', cap:'Вадим хочет стать ближе. Физически. Очень.' } },
+      { name:'Мужики', note:'поход на бусурман', emoji:'🚶', media:{ kind:'aftermath', src:'media/zavoz-busurman.mov', cap:'Видео самого похода на бусурман не сохранилось. Свидетели молчат. Но уцелела запись того, что было после.' } },
+      { name:'Саня и Вадим', note:'моются в душе вместе', emoji:'🚿', media:{ kind:'video', src:'media/zavoz-dush.mov', cap:'Саня и Вадим моются вместе. Братство без границ.' } },
+    ],
+    winner:'Антон — послал Безрукова нахуй', winnerLabel:'завоз года' },
+
   { type:'break', kind:'drink',
     title:'Выпить за саундтрек!',
     text:'За треки, которые играли весь год. И за то, что будет играть в 2027-м.',
@@ -2215,6 +2231,25 @@ const CEREMONY = [
       'За видеоотчёты! Чтобы в 2027 они были каждый час.',
     ],
     hint:'пьют все. у кого сок — тост громче всех. компенсация.' },
+
+  { type:'mosaic', title:'Что за мыло?!',
+    text:'Фотография, у которой сначала болят глаза. Кричи ответ, пока пиксели не рассыпались.',
+    items:[
+      { src:'media/mosaic-01.jpg', ans:'Пицца', joke:'Круглая, тёплая, никого не обижает.' },
+      { src:'media/mosaic-02.jpg', ans:'Пёс сиба-ину', joke:'Тот самый мемный пёс. Кто угадал по ушам — тот сегодня сокол.' },
+      { src:'media/mosaic-03.jpg', ans:'Старый кнопочный телефон', joke:'Никаких кружочков. Зато когда звонил — это был повод встать.' },
+      { src:'media/mosaic-04.jpg', ans:'Пельмени', joke:'Единственное блюдо, которое лепят дольше, чем готовят.' },
+      { src:'media/mosaic-05.jpg', ans:'Енот', joke:'Маска на лице. Просто наш человек.' },
+      { src:'media/mosaic-06.jpg', ans:'Авокадо', joke:'Зелёное, модное, с огромной косточкой.' },
+      { src:'media/mosaic-07.jpg', ans:'Ёжик', joke:'В пальто из иголок. А кто-то кричал «киви»…' },
+      { src:'media/mosaic-08.jpg', ans:'Кроссовки', joke:'Белые. Пока что.' },
+      { src:'media/mosaic-09.jpg', ans:'Лягушка', joke:'Она была тут всё это время. Просто в лесном камуфляже.' },
+      { src:'media/mosaic-10.jpg', ans:'Мухоморы', joke:'Красные, в горошек. Сказочные — буквально.' },
+      { src:'media/mosaic-11.jpg', ans:'Корги', joke:'Хлеб с лапками. В мыле выглядел как котлета — тоже неплохо.' },
+      { src:'media/mosaic-12.jpg', ans:'Мороженое в рожках', joke:'Два рожка. Один залу, второй — тоже залу.' },
+      { src:'media/mosaic-13.jpg', ans:'Банан', joke:'Жёлтый и гнутый. Варианты «лодка» и «шкаф» не засчитаны.' },
+      { src:'media/mosaic-14.jpg', ans:'Клубника', joke:'На первом мыле похожа на сердце. Романтика, листай дальше.' }
+    ] },
 
   { type:'award', num:'06', title:'Гости года',
     desc:'Те, кто приехал и сделал год красивее. Голосуем за лучших гостей.',
@@ -3773,6 +3808,28 @@ function slideHTML(s){
     <div class="pap-caption"></div>
     ${s.hint ? `<div class="break-hint">${s.hint}</div>` : ''}`;
 
+  if(s.type==='mosaic') return `
+    <div class="kicker">игра · <b>глаза врут</b></div>
+    <h2 class="break-title gold-text">${s.title}</h2>
+    <div class="break-text mosaic-text">${s.text}</div>
+    <div class="mosaic-frame">
+      <canvas class="mosaic-canvas" width="1120" height="640"></canvas>
+      <div class="mosaic-maybe">Чёткость: 0%</div>
+    </div>
+    <div class="mosaic-meter"><div class="mosaic-meter-fill"></div></div>
+    <div class="mosaic-answer"></div>
+    <div class="mosaic-joke">Кричим ответы вслух. Кто первым — тот и молодец.</div>
+    <div class="break-actions mosaic-actions">
+      <button class="btn-gold small mosaic-sharpen">Ещё чётче 🔍</button>
+      <button class="btn-gold small mosaic-reveal">Открыть сразу 👀</button>
+      <button class="btn-gold small mosaic-next">Другая картинка ➔</button>
+    </div>
+    <div class="mosaic-score">
+      <button type="button" class="mosaic-pt mosaic-pg">+1 девочкам <b>0</b></button>
+      <span>очко за отгадку (необязательно)</span>
+      <button type="button" class="mosaic-pt mosaic-pb">+1 мальчикам <b>0</b></button>
+    </div>`;
+
   if(s.type==='fortune') return `
     <div class="kicker">астрология · <b>почти наука</b></div>
     <div class="break-emoji">🔮</div>
@@ -4891,7 +4948,7 @@ CEREMONY.forEach((s,i)=>{
   mi.className = 'menu-item';
   const kind = {award:'номинация', detective:'номинация', break:'отбивка', hockey:'отбивка', moment:'итог года', quote:'итог года',
     oath:'интерактив', paparazzi:'интерактив', fortune:'интерактив', coronation:'интерактив',
-    battle:'интерактив', slowdance:'интерактив', pose:'игра', anon:'момент', word:'момент', civilwar:'хроника'}[s.type] || 'церемония';
+    battle:'интерактив', slowdance:'интерактив', pose:'игра', mosaic:'игра', anon:'момент', word:'момент', civilwar:'хроника'}[s.type] || 'церемония';
   mi.innerHTML = `<span class="mi-kind">${kind}</span><span class="mi-title">${s.title || slideTitles[s.type] || ''}</span>`;
   mi.onclick = ()=>{ go(i); closeMenu(); };
   menuList.appendChild(mi);
@@ -6059,6 +6116,109 @@ CEREMONY.forEach((s,i)=>{
       card.onclick = ()=>openMedia({kind:'letter', text:s.letters[i].text, cap:'анонимно · от красоток'}, 'Конверт №'+(i+1)+' · '+s.letters[i].teaser);
     });
   }
+  if(s.type==='mosaic'){
+    const canvas = el.querySelector('.mosaic-canvas');
+    const ctx = canvas.getContext('2d');
+    const CW = canvas.width, CH = canvas.height;
+    const badge = el.querySelector('.mosaic-maybe');
+    const fill = el.querySelector('.mosaic-meter-fill');
+    const ansEl = el.querySelector('.mosaic-answer');
+    const jokeEl = el.querySelector('.mosaic-joke');
+    const sBtn = el.querySelector('.mosaic-sharpen');
+    const rBtn = el.querySelector('.mosaic-reveal');
+    const nBtn = el.querySelector('.mosaic-next');
+    const steps = [76, 56, 42, 30, 20, 12, 1];
+    const statuses = [
+      'Кричим ответы вслух. Кто первым — тот и молодец.',
+      'Уже похоже на что-то… но на что — вопрос.',
+      'Очертания есть! Самое время спорить.',
+      'Уши, хвост или ручка — вы уже близко.',
+      'Совсем чуть-чуть. Кто ещё сомневается?',
+      'Последний шаг мыльности!',
+    ];
+    const nextItem = bag(s.items);
+    const imgs = {};
+    let fullCanvas = null, fullCtx = null;
+    const tmp = document.createElement('canvas'), tctx = tmp.getContext('2d');
+    let curItem = null, stepIdx = 0, revealed = false;
+
+    const prepImage = (src, cb)=>{
+      const mk = ()=>{
+        const off = document.createElement('canvas'); off.width = CW; off.height = CH;
+        const octx = off.getContext('2d');
+        const im = imgs[src];
+        const sc = Math.max(CW/im.naturalWidth, CH/im.naturalHeight);
+        const dw = im.naturalWidth*sc, dh = im.naturalHeight*sc;
+        octx.drawImage(im, (CW-dw)/2, (CH-dh)/2, dw, dh);
+        if(curItem && curItem.src===src){ fullCanvas = off; fullCtx = octx; cb(); }
+      };
+      if(imgs[src] && imgs[src].complete && imgs[src].naturalWidth){ mk(); return; }
+      if(!imgs[src]) imgs[src] = new Image();
+      imgs[src].onload = mk;
+      imgs[src].src = src;
+    };
+
+    const draw = ()=>{
+      if(!fullCanvas) return;
+      const block = steps[stepIdx];
+      ctx.imageSmoothingEnabled = true;
+      if(block<=1){
+        ctx.drawImage(fullCanvas, 0, 0);
+      } else {
+        tmp.width = Math.max(2, Math.round(CW/block));
+        tmp.height = Math.max(2, Math.round(CH/block));
+        tctx.imageSmoothingEnabled = true;
+        tctx.drawImage(fullCanvas, 0, 0, tmp.width, tmp.height);
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(tmp, 0, 0, CW, CH);
+      }
+      const pct = Math.round(100 - (stepIdx/(steps.length-1))*100);
+      badge.textContent = revealed ? 'ОТВЕТ НА ЭКРАНЕ' : ('Мыло: ' + pct + '%');
+      fill.style.width = (100 - pct) + '%';
+    };
+
+    const doReveal = (silent)=>{
+      if(!curItem) return;
+      revealed = true;
+      stepIdx = steps.length - 1;
+      el.dataset.revealed = '1';
+      draw();
+      ansEl.textContent = curItem.ans;
+      jokeEl.textContent = curItem.joke;
+      sBtn.textContent = 'Максимум чёткости ✦';
+      if(!silent) confettiBurst(60);
+    };
+
+    const loadNext = ()=>{
+      curItem = nextItem();
+      stepIdx = 0;
+      revealed = false;
+      el.dataset.revealed = '0';
+      ansEl.textContent = '';
+      jokeEl.textContent = statuses[0];
+      sBtn.textContent = 'Ещё чётче 🔍';
+      fullCanvas = null;
+      ctx.fillStyle = '#0b0905'; ctx.fillRect(0,0,CW,CH);
+      prepImage(curItem.src, draw);
+    };
+
+    sBtn.onclick = ()=>{
+      if(revealed || !curItem) return;
+      if(stepIdx < steps.length - 1){
+        stepIdx++;
+        jokeEl.textContent = statuses[stepIdx] || statuses[statuses.length-1];
+        if(stepIdx === steps.length - 1){ doReveal(false); return; }
+        draw();
+      }
+    };
+    rBtn.onclick = ()=>{ doReveal(false); };
+    nBtn.onclick = ()=>{ loadNext(); };
+    el.querySelector('.mosaic-pg').onclick = (e)=>{ const b = e.currentTarget.querySelector('b'); b.textContent = (+b.textContent||0)+1; confettiBurst(30); };
+    el.querySelector('.mosaic-pb').onclick = (e)=>{ const b = e.currentTarget.querySelector('b'); b.textContent = (+b.textContent||0)+1; confettiBurst(30); };
+
+    s.items.forEach(it=>{ if(!imgs[it.src]){ imgs[it.src] = new Image(); imgs[it.src].src = it.src; } });
+    loadNext();
+  }
   if(s.type==='civilwar'){ cwMount(el, s); }
   if(s.type==='battle'){
     const btn = el.querySelector('.battle-btn');
@@ -6456,6 +6616,7 @@ addEventListener('keydown', e=>{
     }
     if(t==='civilwar'){ if(!menuOverlay.classList.contains('on')){ e.preventDefault(); navNext(); } return; }
     if(t==='oath'){ e.preventDefault(); slides[cur].querySelector('.oath-btn').click(); }
+    if(t==='mosaic'){ e.preventDefault(); const b = slides[cur].querySelector(slides[cur].dataset.revealed==='1' ? '.mosaic-next' : '.mosaic-sharpen'); if(b) b.click(); }
     const cb = slides[cur].querySelector('.cinema-btn');
     if(cb){ e.preventDefault(); cb.click(); }
   }
