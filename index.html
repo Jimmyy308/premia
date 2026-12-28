@@ -461,7 +461,7 @@ button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;posi
 .scream-status{margin-top:8px;min-height:1.3em;font-size:13.5px;font-style:italic;color:var(--gold-light)}
 .slide.compact .shout-scream-video{max-height:38vh}
 .mosaic-text{font-size:clamp(13px,1.6vw,18px);max-width:820px}
-.mz-body{display:flex;gap:24px;align-items:center;justify-content:center;margin-top:12px;width:min(1520px,94vw)}
+.mz-body{position:relative;display:flex;gap:24px;align-items:center;justify-content:center;margin-top:12px;width:min(1520px,94vw)}
 .mz-left{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center}
 .mz-right{flex:0 0 350px;width:350px;display:flex;flex-direction:column;gap:12px}
 .mosaic-frame{width:auto;max-width:100%;position:relative;border:2px solid rgba(212,175,55,.55);border-radius:20px;padding:8px;background:linear-gradient(160deg,#1d1609,#0b0905);box-shadow:0 20px 60px rgba(0,0,0,.55),0 0 40px rgba(212,175,55,.12);line-height:0}
@@ -485,6 +485,20 @@ button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;posi
 .mz-shuffle{width:100%;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.06);color:var(--gold-light);border-radius:999px;padding:8px 14px;font-size:13px;cursor:pointer;font-family:inherit}
 .mz-shuffle:hover{background:rgba(212,175,55,.16)}
 .mz-hintline{margin-top:8px;font-size:12.5px;color:var(--muted)}
+.mz-final{position:absolute;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(11,8,4,.97);border:2px solid rgba(246,226,122,.65);border-radius:22px;padding:20px 32px;box-shadow:0 0 60px rgba(212,175,55,.22)}
+.mz-final.show{display:flex}
+.mz-final-kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.mz-final-title{font-family:var(--serif);font-weight:900;font-size:clamp(32px,4.6vw,64px);line-height:1.08;margin-top:6px}
+.mz-final-names{margin-top:8px;font-size:clamp(18px,2.4vw,30px);font-weight:800;color:var(--gold-light);line-height:1.25}
+.mz-final-score{margin-top:4px;font-family:var(--serif);font-weight:900;font-size:clamp(38px,5vw,72px);color:#f6e27a;line-height:1}
+.mz-final-pen{margin-top:10px;max-width:920px;font-size:clamp(15px,1.8vw,22px);font-weight:700;color:#ffd7a8;line-height:1.3}
+.mz-final-actions{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.slide.compact .mz-final{padding:12px 20px}
+.slide.compact .mz-final-title{font-size:clamp(28px,4vw,44px);margin-top:3px}
+.slide.compact .mz-final-names{font-size:clamp(17px,2vw,24px);margin-top:4px}
+.slide.compact .mz-final-score{font-size:clamp(32px,4.4vw,52px)}
+.slide.compact .mz-final-pen{font-size:15px;margin-top:6px}
+.slide.compact .mz-final-actions{margin-top:10px}
 .slide.compact .mosaic-canvas{max-height:43vh}
 .slide.compact .mz-body{margin-top:8px;gap:18px}
 .slide.compact .mz-right{flex:0 0 320px;width:320px;gap:8px}
@@ -3866,6 +3880,17 @@ function slideHTML(s){
         </div>
         <button type="button" class="mz-shuffle">Перемешать команды 🎲</button>
       </div>
+      <div class="mz-final">
+        <div class="mz-final-kicker">все картинки сыграны · итоги «Что за мыло?!»</div>
+        <div class="mz-final-title gold-text"></div>
+        <div class="mz-final-names"></div>
+        <div class="mz-final-score"></div>
+        <div class="mz-final-pen"></div>
+        <div class="mz-final-actions">
+          <button type="button" class="btn-gold small mz-newgame">Новая игра · перемешать команды 🎲</button>
+          <button type="button" class="btn-gold small mz-again">Те же команды · счёт с 0 ➔</button>
+        </div>
+      </div>
     </div>
     <div class="mosaic-answer"></div>
     <div class="mosaic-joke">Одна попытка на уровень мыла. Сказали мимо — картинка чуть яснее, ход другой команде.</div>
@@ -6192,7 +6217,12 @@ CEREMONY.forEach((s,i)=>{
     const tmp = document.createElement('canvas'), tctx = tmp.getContext('2d');
     let teams = [[], []], scores = [0, 0], roundNo = 0;
     let fullCanvas = null;
-    let curItem = null, stepIdx = 0, revealed = false;
+    const finalBox = el.querySelector('.mz-final');
+    const fTitle = finalBox.querySelector('.mz-final-title');
+    const fNames = finalBox.querySelector('.mz-final-names');
+    const fScore = finalBox.querySelector('.mz-final-score');
+    const fPen = finalBox.querySelector('.mz-final-pen');
+    let curItem = null, stepIdx = 0, revealed = false, playedCount = 0, finished = false;
 
     const activeTeam = ()=> (roundNo + stepIdx) % 2;
 
@@ -6260,18 +6290,62 @@ CEREMONY.forEach((s,i)=>{
       draw();
       ansEl.textContent = curItem.ans;
       jokeEl.textContent = curItem.joke;
-      sBtn.textContent = 'Максимум чёткости ✦';
+      sBtn.textContent = (playedCount >= s.items.length) ? 'Итоги игры 🏆' : 'Максимум чёткости ✦';
       confettiBurst(60);
     };
 
+    const updateNextBtn = ()=>{
+      nBtn.textContent = (playedCount >= s.items.length) ? 'Итоги: кто победил? 🏆' : 'Другая картинка ➔';
+    };
+
+    const showFinal = ()=>{
+      if(finished) return;
+      finished = true;
+      el.dataset.final = '1';
+      const a = scores[0], b = scores[1];
+      finalBox.classList.add('show');
+      cardA.classList.remove('on'); cardB.classList.remove('on');
+      if(a > b){
+        fTitle.textContent = 'Победила команда 1!';
+        fNames.textContent = teams[0].join(' · ');
+        cardA.classList.add('on'); tagA.textContent = 'ПОБЕДА! 🏆'; tagB.textContent = 'ШТРАФНАЯ';
+      } else if(b > a){
+        fTitle.textContent = 'Победила команда 2!';
+        fNames.textContent = teams[1].join(' · ');
+        cardB.classList.add('on'); tagB.textContent = 'ПОБЕДА! 🏆'; tagA.textContent = 'ШТРАФНАЯ';
+      } else {
+        fTitle.textContent = 'Ничья!';
+        fNames.textContent = 'Команда 1: ' + teams[0].join(' · ') + ' — Команда 2: ' + teams[1].join(' · ');
+        cardA.classList.add('on'); cardB.classList.add('on');
+        tagA.textContent = 'ШТРАФНАЯ'; tagB.textContent = 'ШТРАФНАЯ';
+      }
+      fScore.textContent = a + ' : ' + b;
+      fPen.textContent = (a === b)
+        ? 'При ничьей ОБЕ команды пьют по ПОЛНОЙ ШТРАФНОЙ — каждый человек! (у кого сок — полная штрафная из сока)'
+        : 'Проигравшей команде — по ПОЛНОЙ ШТРАФНОЙ каждому человеку! (у кого сок — полная штрафная из сока)';
+      ansEl.textContent = '';
+      jokeEl.textContent = 'Все 16 картинок закончились. Пробел на этом экране ничего не переключает — спокойно пьём и объявляем.';
+      sBtn.textContent = 'Итоги на экране 🏆';
+      confettiBurst(140);
+    };
+
+    const hideFinal = ()=>{
+      finished = false;
+      el.dataset.final = '0';
+      finalBox.classList.remove('show');
+    };
+
     const loadNext = ()=>{
+      hideFinal();
+      playedCount++;
       curItem = nextItem();
       stepIdx = 0;
       revealed = false;
       el.dataset.revealed = '0';
       ansEl.textContent = '';
-      jokeEl.textContent = statuses[0];
+      jokeEl.textContent = playedCount >= s.items.length ? (statuses[0] + ' Последняя картинка — дальше итоги!') : statuses[0];
       sBtn.textContent = 'Ещё чётче 🔍';
+      updateNextBtn();
       fullCanvas = null;
       ctx.fillStyle = '#0b0905'; ctx.fillRect(0,0,CW,CH);
       renderTeams();
@@ -6279,6 +6353,8 @@ CEREMONY.forEach((s,i)=>{
     };
 
     sBtn.onclick = ()=>{
+      if(finished) return;
+      if(revealed && playedCount >= s.items.length){ showFinal(); return; }
       if(revealed || !curItem) return;
       if(stepIdx < steps.length - 1){
         stepIdx++;
@@ -6287,13 +6363,19 @@ CEREMONY.forEach((s,i)=>{
         draw();
       }
     };
-    rBtn.onclick = ()=>{ doReveal(-1); };
-    nBtn.onclick = ()=>{ roundNo++; loadNext(); };
+    rBtn.onclick = ()=>{ if(!finished) doReveal(-1); };
+    nBtn.onclick = ()=>{ if(playedCount >= s.items.length){ showFinal(); } else { roundNo++; loadNext(); } };
+    finalBox.querySelector('.mz-newgame').onclick = ()=>{ playedCount = 0; roundNo = 0; hideFinal(); shuffleTeams(); loadNext(); };
+    finalBox.querySelector('.mz-again').onclick = ()=>{ playedCount = 0; roundNo = 0; scores = [0,0]; hideFinal(); loadNext(); };
     el.querySelector('.mz-pt-a').onclick = ()=>{ doReveal(0); };
     el.querySelector('.mz-pt-b').onclick = ()=>{ doReveal(1); };
-    el.querySelector('.mz-shuffle').onclick = ()=>{ shuffleTeams(); };
+    el.querySelector('.mz-shuffle').onclick = ()=>{
+      if(finished){ playedCount = 0; roundNo = 0; hideFinal(); shuffleTeams(); loadNext(); }
+      else shuffleTeams();
+    };
 
     s.items.forEach(it=>{ if(!imgs[it.src]){ imgs[it.src] = new Image(); imgs[it.src].src = it.src; } });
+    el.dataset.final = '0';
     shuffleTeams();
     loadNext();
   }
@@ -6694,7 +6776,7 @@ addEventListener('keydown', e=>{
     }
     if(t==='civilwar'){ if(!menuOverlay.classList.contains('on')){ e.preventDefault(); navNext(); } return; }
     if(t==='oath'){ e.preventDefault(); slides[cur].querySelector('.oath-btn').click(); }
-    if(t==='mosaic'){ e.preventDefault(); const b = slides[cur].querySelector(slides[cur].dataset.revealed==='1' ? '.mosaic-next' : '.mosaic-sharpen'); if(b) b.click(); }
+    if(t==='mosaic'){ e.preventDefault(); if(slides[cur].dataset.final==='1') return; const b = slides[cur].querySelector(slides[cur].dataset.revealed==='1' ? '.mosaic-next' : '.mosaic-sharpen'); if(b) b.click(); }
     const cb = slides[cur].querySelector('.cinema-btn');
     if(cb){ e.preventDefault(); cb.click(); }
   }
