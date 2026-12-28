@@ -451,6 +451,15 @@ button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;posi
 @keyframes toastIn{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
 .break-actions{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .break-hint{margin-top:16px;font-size:16px;font-style:italic;color:rgba(233,220,190,.72)}
+.shout-duo{display:flex;align-items:center;justify-content:center;gap:clamp(24px,4vw,64px);width:min(1280px,94vw);flex-wrap:wrap}
+.shout-left{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;align-items:center}
+.shout-scream{flex:0 0 auto;width:min(344px,86vw);border:1px solid rgba(212,175,55,.38);border-radius:22px;background:linear-gradient(165deg,rgba(35,27,12,.92),rgba(14,11,5,.96));padding:16px 18px 18px;box-shadow:0 22px 60px rgba(0,0,0,.55),0 0 32px rgba(212,175,55,.12);text-align:center}
+.shout-scream-kicker{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light);margin-bottom:10px}
+.shout-scream-video{display:block;width:auto;max-width:100%;max-height:min(48vh,460px);margin:0 auto;background:#000;border-radius:14px;border:1px solid rgba(212,175,55,.35)}
+.shout-scream-caption{margin-top:10px;font-size:13.5px;line-height:1.35;color:rgba(233,220,190,.78)}
+.scream-actions{margin-top:12px}
+.scream-status{margin-top:8px;min-height:1.3em;font-size:13.5px;font-style:italic;color:var(--gold-light)}
+.slide.compact .shout-scream-video{max-height:38vh}
 .quiz-quote{margin-top:8px}
 .cinema-actor{min-height:1.6em;margin-top:10px;font-family:var(--serif);font-style:italic;font-size:clamp(18px,2.8vw,26px);color:var(--gold-light)}
 .cinema-actor.pop{animation:toastIn .5s cubic-bezier(.2,1.3,.4,1) both}
@@ -1788,6 +1797,12 @@ body.idle .edge{opacity:0}
   .toast-line{margin-top:12px}
   .zavoz-who{margin-top:6px}
   .break-hint{margin-top:10px}
+  .shout-scream{padding:10px 14px 12px}
+  .shout-scream-kicker{margin-bottom:6px;font-size:11px}
+  .shout-scream-video{max-height:44vh}
+  .shout-scream-caption{margin-top:6px;font-size:12.5px}
+  .scream-actions{margin-top:8px}
+  .scream-status{margin-top:4px;font-size:12.5px}
   .award-desc{margin-bottom:14px}
   .pose-scene{gap:16px;margin:8px 0 2px}
 }
@@ -2515,6 +2530,7 @@ const CEREMONY = [
     winner:'Ваня', winnerLabel:'болото-партнёр года · выбор зала' },
 
   { type:'break', kind:'shout',
+    screamVideo:'media/krichalka-scream.mp4',
     title:'Кричалка красоток',
     text:'Перед финалом — кричим все вместе. Чем громче, тем красивее был год.',
     shouts:['КРАСОТКИ!','67!','РИЖСКОЕ!','ЗАВОЗ ГОДА!','МЫ — СЕМЬЯ!','ВАДИМ, НЕ НАДО!'],
@@ -3716,6 +3732,17 @@ function slideHTML(s){
     const bottomHTML = `
       ${actions}
       ${s.hint ? `<div class="break-hint">${s.hint}</div>` : ''}`;
+    if(s.kind==='shout' && s.screamVideo) return `
+      <div class="shout-duo">
+        <div class="shout-left">${topHTML}${bottomHTML}</div>
+        <div class="shout-scream">
+          <div class="shout-scream-kicker">эталонный крик · со звуком 🔊</div>
+          <video class="shout-scream-video" src="${s.screamVideo}" preload="metadata" controls playsinline></video>
+          <div class="shout-scream-caption">«Давай» — и дальше 14 секунд чистого крика. А в финале: «Посмотрели?»</div>
+          <div class="break-actions scream-actions"><button class="btn-gold small scream-btn">▶ Запустить эталон</button></div>
+          <div class="scream-status">Зал должен перекричать вот это</div>
+        </div>
+      </div>`;
     return s.video
       ? `<div class="break-top">${topHTML}</div>${mediaHTML(s)}<div class="break-bottom">${bottomHTML}</div>`
       : `${topHTML}${mediaHTML(s)}${bottomHTML}`;
@@ -5956,6 +5983,24 @@ CEREMONY.forEach((s,i)=>{
       line.textContent = next();
       clapSound(); confettiBurst(90);
     };
+    const sv = el.querySelector('.shout-scream-video');
+    if(sv){
+      const sbtn = el.querySelector('.scream-btn');
+      const sstat = el.querySelector('.scream-status');
+      const idleStat = 'Зал должен перекричать вот это';
+      const endStat = 'Финал: «Посмотрели?» Теперь жмите «Ещё раз 📣» — ваша очередь!';
+      const playLabel = ()=> sv.ended ? '▶ Запустить ещё раз' : (sv.currentTime > 0 ? '▶ Продолжить крик' : '▶ Запустить эталон');
+      sbtn.onclick = ()=>{
+        sv.muted = false;
+        if(sv.paused){
+          if(sv.ended) sv.currentTime = 0;
+          const p = sv.play(); if(p) p.catch(()=>{});
+        } else sv.pause();
+      };
+      sv.onplay = ()=>{ sbtn.textContent = '⏸ Пауза'; sstat.textContent = 'Он орёт. Зал, громче!'; };
+      sv.onpause = ()=>{ sbtn.textContent = playLabel(); sstat.textContent = sv.ended ? endStat : idleStat; };
+      sv.onended = ()=>{ sbtn.textContent = '▶ Запустить ещё раз'; sstat.textContent = endStat; };
+    }
   }
   if(s.type==='oath'){
     const btn = el.querySelector('.oath-btn');
