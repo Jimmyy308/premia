@@ -73,8 +73,9 @@ body{
   position:absolute;inset:0;display:none;
   flex-direction:column;align-items:center;justify-content:center;
   justify-content:safe center;
-  text-align:center;padding:70px 24px 48px;overflow-y:auto;
+  text-align:center;padding:70px 24px 48px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-ms-overflow-style:none;
 }
+.slide::-webkit-scrollbar{display:none;width:0;height:0}
 .slide.active{display:flex;animation:slideIn .7s cubic-bezier(.2,.8,.2,1) both}
 .slide.active>*{flex-shrink:0}
 @keyframes slideIn{from{opacity:0;transform:scale(.965) translateY(14px)}to{opacity:1;transform:none}}
@@ -123,7 +124,7 @@ h1,h2{font-family:var(--serif);font-weight:900;line-height:1.08}
 .title-main{font-size:clamp(38px,7.5vw,88px);margin:10px 0 6px}
 .title-sub{font-family:var(--serif);font-style:italic;font-size:clamp(15px,2.2vw,22px);color:var(--muted);margin-bottom:22px}
 .cast-kicker{font-size:14px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
-.cast-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:24px;max-width:780px}
+.cast-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:min(780px,92vw);margin-bottom:24px}
 .cast-card{
   min-width:78px;padding:10px 12px 8px;border:1px solid rgba(212,175,55,.35);border-radius:14px;
   background:linear-gradient(180deg,rgba(212,175,55,.10),rgba(212,175,55,.03));
@@ -673,7 +674,7 @@ button.nom-card{font:inherit;color:inherit;text-align:center;cursor:pointer;posi
 }
 
 /* караоке красоток — рулетка песен */
-.karaoke-scene{display:flex;align-items:center;justify-content:center;gap:clamp(18px,4vw,44px);margin:14px 0 4px;flex-wrap:wrap}
+.karaoke-scene{display:flex;align-items:center;justify-content:center;gap:clamp(18px,4vw,44px);margin:14px 0 4px;flex-wrap:wrap;width:min(1060px,94vw)}
 .karaoke-wrap{--ws:min(250px,56vw,32vh);position:relative;width:var(--ws);height:var(--ws);flex:0 0 auto}
 .karaoke-wrap::before{
   content:'';position:absolute;inset:-18px;border-radius:50%;
@@ -2065,7 +2066,8 @@ body.idle .edge{opacity:0}
 }
 
 /* --- парад видеовизиток --- */
-.cast-glow{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(85px) brightness(.2) saturate(1.35);opacity:.9;pointer-events:none;z-index:0}
+.slide[data-type="castintro"],.slide[data-type="cast"]{overflow:hidden}
+.cast-glow{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(85px) brightness(.2) saturate(1.35);opacity:.9;pointer-events:none;z-index:0}
 .cast-glow-intro{background:radial-gradient(ellipse 65% 55% at 50% 38%,rgba(212,175,55,.2),transparent 70%);filter:none;opacity:1}
 .castintro-title{position:relative;z-index:1;font-family:var(--serif);font-weight:900;font-size:clamp(44px,6.2vw,92px);line-height:1.05;margin-top:6px}
 .castintro-lead{position:relative;z-index:1;max-width:920px;margin-top:14px;font-size:clamp(16px,1.65vw,23px);line-height:1.45;color:var(--ink)}
@@ -2080,14 +2082,14 @@ body.idle .edge{opacity:0}
 .cast-wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(270px,350px) minmax(0,1fr);align-items:center;gap:clamp(24px,3.4vw,56px);width:min(1420px,93vw);text-align:left}
 .cast-side{min-width:0}
 .cast-ava{width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;margin-top:16px;background:radial-gradient(circle at 35% 30%,#2d220f,#110c05);border:2px solid var(--gold);box-shadow:0 0 0 5px rgba(212,175,55,.12),0 0 32px rgba(212,175,55,.22)}
-.cast-name{font-family:var(--serif);font-weight:900;font-size:clamp(44px,5.4vw,80px);line-height:1.04;margin-top:14px}
+.cast-person-name{font-family:var(--serif);font-weight:900;font-size:clamp(44px,5.4vw,80px);line-height:1.04;margin-top:14px;min-width:0;overflow-wrap:break-word}
 .cast-tag{margin-top:12px;font-size:clamp(17px,1.55vw,22px);color:var(--gold-light);line-height:1.35;font-weight:600}
 .cast-status{margin-top:20px;display:inline-flex;align-items:center;gap:10px;padding:7px 13px;border:1px solid rgba(212,175,55,.4);border-radius:999px;font-size:12.5px;color:var(--ink);background:rgba(20,15,7,.7)}
 .cast-dot{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);animation:castPulse 1.6s ease-in-out infinite}
 .cast-status.paused .cast-dot{animation:none;opacity:.4;box-shadow:none}
 @keyframes castPulse{0%,100%{opacity:.4}50%{opacity:1}}
-.cast-steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
-.cast-step{min-width:36px;height:31px;padding:0 7px;border-radius:8px;border:1px solid rgba(212,175,55,.32);background:rgba(14,10,5,.6);color:var(--muted);font-family:var(--sans);font-weight:800;font-size:12px;cursor:pointer;transition:border-color .2s,color .2s,background-color .2s}
+.cast-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:18px;max-width:290px}
+.cast-step{min-width:0;height:34px;padding:0;border-radius:8px;border:1px solid rgba(212,175,55,.32);background:rgba(14,10,5,.6);color:var(--muted);font-family:var(--sans);font-weight:800;font-size:12px;cursor:pointer;transition:border-color .2s,color .2s,background-color .2s}
 .cast-step:hover{border-color:var(--gold);color:var(--gold-light)}
 .cast-step.on{background:var(--gold);color:#1a1204;border-color:var(--gold-light)}
 .cast-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
@@ -2113,7 +2115,7 @@ body.idle .edge{opacity:0}
 .cast-end.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .slide.compact .cast-wrap{grid-template-columns:minmax(230px,285px) minmax(0,1fr);gap:22px}
 .slide.compact .cast-ava{width:54px;height:54px;font-size:26px;margin-top:8px}
-.slide.compact .cast-name{font-size:clamp(32px,4.4vw,48px);margin-top:8px}
+.slide.compact .cast-person-name{font-size:clamp(32px,4.4vw,48px);margin-top:8px}
 .slide.compact .cast-tag{font-size:15px;margin-top:6px}
 .slide.compact .cast-status{margin-top:10px;padding:5px 10px;font-size:11.5px}
 .slide.compact .cast-steps{margin-top:10px}
@@ -2130,7 +2132,7 @@ body.idle .edge{opacity:0}
   .cast-wrap{grid-template-columns:1fr;gap:14px;text-align:center;width:92vw}
   .cast-side{display:flex;flex-direction:column;align-items:center}
   .cast-ava{display:none}
-  .cast-name{font-size:38px;margin-top:6px}
+  .cast-person-name{font-size:38px;margin-top:6px}
   .cast-tag{font-size:15px;margin-top:4px}
   .cast-status,.cast-hint{display:none}
   .cast-steps,.cast-btns{margin-top:8px}
@@ -2140,6 +2142,64 @@ body.idle .edge{opacity:0}
 @media (prefers-reduced-motion:reduce){
   .cast-dot{animation:none!important}
   .cast-step,.cast-end,.castintro-card{transition:none!important}
+}
+
+/* --- полировка вёрстки под любой монитор --- */
+.slide.measuring, .slide.measuring *{transition:none!important}
+.slide.compact .oath-list{gap:4px;margin:4px auto 4px}
+.slide.compact .oath-line{padding:3px 10px}
+.slide.compact .oath-text{font-size:15px}
+.slide.compact .oath-response{font-size:16px;min-height:1.3em;margin-bottom:4px}
+.slide.compact .oath-btn{padding:10px 22px;font-size:14px}
+@media (max-width:1050px){
+  .slide[data-type="mosaic"] .mz-body{flex-direction:row;gap:14px;width:95vw;margin-top:6px}
+  .slide[data-type="mosaic"] .mz-right{flex:0 0 280px;width:280px;flex-direction:column;gap:6px}
+  .slide[data-type="mosaic"] .mz-card{width:auto;padding:6px 10px}
+  .slide.compact[data-type="mosaic"] .mosaic-canvas{max-height:34vh}
+  .slide.compact[data-type="mosaic"] .mz-shuffle{padding:4px 10px;font-size:12px}
+  .slide.compact[data-type="mosaic"] .mz-hintline{margin-top:4px;font-size:11.5px}
+}
+.cast-end-bg{position:absolute;inset:0;z-index:2;background-size:cover;background-position:center;opacity:0;pointer-events:none;filter:brightness(.58) saturate(.95);transition:opacity .45s ease}
+.cast-frame.ended .cast-end-bg{opacity:1}
+.cast-end{padding:11px 22px;font-size:15px}
+
+.winner-name.w-long{font-size:clamp(34px,6.2vw,86px)}
+.winner-name.w-xlong{font-size:clamp(28px,4.6vw,64px);line-height:1.14}
+.slide.compact .winner-name.w-long{font-size:clamp(28px,5vw,64px)}
+.slide.compact .winner-name.w-xlong{font-size:clamp(22px,3.9vw,50px)}
+
+.slide.compact .nom-card{padding:8px 8px;flex:0 1 146px}
+.slide.compact .nom-note{font-size:11.5px;line-height:1.26;margin-top:4px}
+.slide.compact .envelope-zone{gap:8px}
+.slide.compact .envelope-zone .btn-gold{padding:11px 26px}
+.slide.revealed.compact .nom-card{padding:7px 8px}
+.slide.revealed.compact .avatar{width:34px;height:34px;font-size:17px;margin-bottom:3px}
+.slide.revealed.compact .nominees{gap:7px;margin-bottom:8px}
+.slide.revealed.compact .award-desc{margin-bottom:8px}
+.slide.compact .winner-label{font-size:12px;letter-spacing:.28em;margin-bottom:5px}
+.slide.compact .winner-trophy{font-size:38px;margin-top:4px}
+.slide.compact .buddy-zone{margin-top:8px;gap:5px}
+.slide.compact .reset-link{margin-top:8px}
+
+.slide[data-type="welcome"].compact .crown{font-size:44px}
+.slide[data-type="welcome"].compact .title-main{font-size:clamp(34px,6vw,64px);margin:4px 0}
+.slide[data-type="welcome"].compact .title-sub{font-size:16px;margin-bottom:12px}
+.slide[data-type="welcome"].compact .cast-row{gap:8px;margin-bottom:12px}
+.slide[data-type="welcome"].compact .cast-card{padding:6px 8px 5px}
+.slide[data-type="welcome"].compact .cast-emoji{font-size:18px}
+.slide[data-type="welcome"].compact .countdown{gap:10px;margin-bottom:12px}
+.slide[data-type="welcome"].compact .cd-cell{min-width:60px;padding:7px 8px}
+.slide[data-type="welcome"].compact .cd-num{font-size:23px}
+
+.slide[data-type="karaoke"].compact .karaoke-wrap{--ws:min(220px,46vw,27vh)}
+.slide[data-type="karaoke"].compact .karaoke-scene{margin:8px 0 2px;gap:20px}
+
+@media (max-width:980px){
+  .cast-steps{max-width:260px}
+  .cast-end-bg{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .cast-end-bg{transition:none}
 }
 </style>
 </head>
@@ -3584,7 +3644,7 @@ function slideHTML(s){
     <div class="countdown" id="countdown"></div>
     <button class="btn-gold" onclick="go(1)">Занять места ✦</button>
     <div class="evo-line">в прошлом году — PowerPoint. в этом — целый сайт. мы выросли.</div>
-    <div class="hint">листай стрелками ← → или по краям экрана · F — полный экран · M — звук</div>`;
+    <div class="hint">листай пробелом или стрелками ← → · F — полный экран · M — звук</div>`;
 
   if(s.type==='disclaimer') return `
     <div class="kicker">перед началом · <b>важное</b></div>
@@ -3639,9 +3699,9 @@ function slideHTML(s){
     <div class="cast-glow" style="background-image:url('${s.poster}')"></div>
     <div class="cast-wrap">
       <div class="cast-side">
-        <div class="kicker">видеовизитка <b>· ${s.no} из 08</b></div>
+        <div class="kicker">видеовизитка <b>· ${s.no} из 8</b></div>
         <div class="cast-ava">${s.e}</div>
-        <h2 class="cast-name gold-text">${s.title}</h2>
+        <h2 class="cast-person-name gold-text">${s.title}</h2>
         <div class="cast-tag">${s.tag}</div>
         <div class="cast-status"><span class="cast-dot"></span><span class="cast-status-txt">сейчас играет · со звуком</span></div>
         <div class="cast-steps">${castAll.map((x,j)=>`<button type="button" class="cast-step${j===s.no-1?' on':''}" data-j="${j}" title="${x.title}">${String(j+1).padStart(2,'0')}</button>`).join('')}</div>
@@ -3654,6 +3714,7 @@ function slideHTML(s){
       <div class="cast-stage">
         <div class="cast-frame">
           <video class="cast-video" src="${s.src}" poster="${s.poster}" playsinline preload="auto"></video>
+          <div class="cast-end-bg" style="background-image:url('${s.poster}')"></div>
           <i class="vf tl"></i><i class="vf tr"></i><i class="vf bl"></i><i class="vf br"></i>
           <div class="cast-badge">0${s.no} / 08</div>
           <div class="cast-bar"><div class="cast-bar-fill"></div></div>
@@ -5227,10 +5288,13 @@ CEREMONY.forEach((s,i)=>{
         zone.style.display='none';
         el.classList.add('revealed');
         winner.classList.add('on');
+        nameEl.classList.toggle('w-long', s.winner.length>14 && s.winner.length<=24);
+        nameEl.classList.toggle('w-xlong', s.winner.length>24);
         typeName(nameEl, s.winner);
         if(s.royal){ fanfareRoyal(); confettiSides(150); confettiBurst(140); }
         else { fanfare(); confettiBurst(200); }
         fitSlide(el);
+        setTimeout(()=>{ if(el.classList.contains('active')) fitSlide(el); }, s.winner.length*70 + 250);
         const wm = (s.nominees||[])
           .map((n,i)=>({n,i}))
           .filter(o=>o.n.media && (o.n.media.kind==='video' || o.n.media.kind==='audio') && s.winner.includes(o.n.name))
@@ -6578,12 +6642,14 @@ CEREMONY.forEach((s,i)=>{
       frame.style.width = Math.round(w) + 'px';
       frame.style.height = Math.round(h) + 'px';
     };
-    addEventListener('resize', ()=>{ if(el.classList.contains('active')) fitFrame(); });
+    el._castFit = fitFrame;
+    addEventListener('resize', ()=>{ if(el.classList.contains('active')){ fitFrame(); setTimeout(fitFrame, 120); } });
 
     const startPlay = (forceSound)=>{
       clearTimeout(playTimer);
       ended = false;
       endEl.classList.remove('show');
+      frame.classList.remove('ended');
       if(forceSound){ v.muted = false; } else { v.muted = muted; }
       const p = v.play();
       if(p && p.catch){
@@ -6607,6 +6673,7 @@ CEREMONY.forEach((s,i)=>{
     });
     v.addEventListener('ended', ()=>{
       ended = true;
+      frame.classList.add('ended');
       endEl.classList.add('show');
       setStatus('видеовизитка показана — пробел дальше', false);
       confettiBurst(45);
@@ -6615,6 +6682,7 @@ CEREMONY.forEach((s,i)=>{
     el._castEnter = ()=>{
       ended = false;
       endEl.classList.remove('show');
+      frame.classList.remove('ended');
       playOv.classList.remove('show');
       barFill.style.transform = 'scaleX(0)';
       v.pause();
@@ -6870,13 +6938,36 @@ const slides = [...deck.children];
 const menuItems = [...menuList.children];
 let cur = 0;
 
+function measureFlow(el){
+  const cs = getComputedStyle(el);
+  const padB = parseFloat(cs.paddingBottom) || 0;
+  let maxB = 0, maxR = 0;
+  for(const c of el.children){
+    const ccs = getComputedStyle(c);
+    if(ccs.position==='absolute' || ccs.position==='fixed' || ccs.display==='none') continue;
+    const b = c.offsetTop + c.offsetHeight;
+    const r = c.offsetLeft + c.offsetWidth;
+    if(b > maxB) maxB = b;
+    if(r > maxR) maxR = r;
+  }
+  return {overB: maxB - (el.clientHeight - Math.min(padB, 20)), overR: maxR - (el.clientWidth - 4)};
+}
 function fitSlide(el){
   if(el.dataset.type==='finale') return;
+  el.classList.add('measuring');
   el.classList.remove('compact');
-  if(el.scrollHeight - el.clientHeight > 2) el.classList.add('compact');
-  if(el.classList.contains('compact')) el.scrollTop = 0;
+  let m = measureFlow(el);
+  if(m.overB > 0 || m.overR > 0){
+    el.classList.add('compact');
+    m = measureFlow(el);
+  }
+  void el.offsetHeight;
+  el.classList.remove('measuring');
+  el.scrollTop = 0;
+  if(el._castFit) el._castFit();
 }
 addEventListener('resize', ()=>fitSlide(slides[cur]));
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ if(slides[cur]) fitSlide(slides[cur]); });
 
 function go(i){
   if(i<0 || i>=slides.length) return;
@@ -6898,7 +6989,7 @@ function go(i){
   el.classList.add('active');
   void el.offsetWidth;
   el.classList.add('play');
-  fitSlide(el); setTimeout(()=>fitSlide(el), 260);
+  fitSlide(el); [260,650].forEach(ms=>setTimeout(()=>{ if(slides[cur]===el) fitSlide(el); }, ms));
   menuItems.forEach((m,j)=>m.classList.toggle('on', j===cur));
   document.getElementById('edgePrev').disabled = cur===0;
   document.getElementById('edgeNext').disabled = cur===slides.length-1;
@@ -7046,16 +7137,31 @@ addEventListener('keydown', e=>{
   if(e.key==='Escape'){ menuOverlay.classList.contains('on') ? closeMenu() : openMenu(); }
   const t = slides[cur].dataset.type;
   if(e.key===' ' || e.key==='Enter'){
+    e.preventDefault();
+    if(e.repeat || menuOverlay.classList.contains('on')) return;
+    if(t==='cast'){ if(slides[cur]._castSpace) slides[cur]._castSpace(); return; }
+    if(t==='civilwar'){ navNext(); return; }
     if(t==='award'){
       const b = slides[cur].querySelector('.reveal-btn');
-      if(b && slides[cur].querySelector('.envelope-zone').style.display!=='none'){ e.preventDefault(); b.click(); }
+      const ez = slides[cur].querySelector('.envelope-zone');
+      if(b && ez && ez.style.display!=='none') b.click(); else navNext();
+      return;
     }
-    if(t==='civilwar'){ if(!menuOverlay.classList.contains('on')){ e.preventDefault(); navNext(); } return; }
-    if(t==='cast'){ e.preventDefault(); if(slides[cur]._castSpace) slides[cur]._castSpace(); return; }
-    if(t==='oath'){ e.preventDefault(); slides[cur].querySelector('.oath-btn').click(); }
-    if(t==='mosaic'){ e.preventDefault(); if(slides[cur].dataset.final==='1') return; const b = slides[cur].querySelector(slides[cur].dataset.revealed==='1' ? '.mosaic-next' : '.mosaic-sharpen'); if(b) b.click(); }
+    if(t==='oath'){
+      const lines = slides[cur].querySelectorAll('.oath-line');
+      const on = slides[cur].querySelectorAll('.oath-line.on').length;
+      if(on < lines.length) slides[cur].querySelector('.oath-btn').click(); else navNext();
+      return;
+    }
+    if(t==='mosaic'){
+      if(slides[cur].dataset.final==='1'){ navNext(); return; }
+      const b = slides[cur].querySelector(slides[cur].dataset.revealed==='1' ? '.mosaic-next' : '.mosaic-sharpen');
+      if(b) b.click(); else navNext();
+      return;
+    }
     const cb = slides[cur].querySelector('.cinema-btn');
-    if(cb){ e.preventDefault(); cb.click(); }
+    if(cb && cb.offsetParent !== null){ cb.click(); return; }
+    navNext();
   }
 });
 let touchX=null;
@@ -7254,12 +7360,22 @@ function croak(){
 }
 function typeName(el, text){
   el.innerHTML = '';
-  [...text].forEach((ch,i)=>{
-    const sp = document.createElement('span');
-    sp.className = 'wl';
-    sp.textContent = ch===' ' ? String.fromCharCode(160) : ch;
-    sp.style.animationDelay = (i*.07)+'s';
-    el.appendChild(sp);
+  let idx = 0;
+  text.split(/(\s+)/).forEach(part=>{
+    if(!part) return;
+    if(/^\s+$/.test(part)){ el.appendChild(document.createTextNode(' ')); return; }
+    const ww = document.createElement('span');
+    ww.style.display = 'inline-block';
+    ww.style.whiteSpace = 'nowrap';
+    [...part].forEach(ch=>{
+      const sp = document.createElement('span');
+      sp.className = 'wl';
+      sp.textContent = ch;
+      sp.style.animationDelay = (idx*.07)+'s';
+      idx++;
+      ww.appendChild(sp);
+    });
+    el.appendChild(ww);
   });
 }
 function clapSound(){
