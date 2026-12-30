@@ -2063,6 +2063,84 @@ body.idle .edge{opacity:0}
   .cw-os-badge{font-size:9px;padding:2px 6px;top:5px;right:6px}
   .cw-orden-card.neutral{padding-top:22px}
 }
+
+/* --- парад видеовизиток --- */
+.cast-glow{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(85px) brightness(.2) saturate(1.35);opacity:.9;pointer-events:none;z-index:0}
+.cast-glow-intro{background:radial-gradient(ellipse 65% 55% at 50% 38%,rgba(212,175,55,.2),transparent 70%);filter:none;opacity:1}
+.castintro-title{position:relative;z-index:1;font-family:var(--serif);font-weight:900;font-size:clamp(44px,6.2vw,92px);line-height:1.05;margin-top:6px}
+.castintro-lead{position:relative;z-index:1;max-width:920px;margin-top:14px;font-size:clamp(16px,1.65vw,23px);line-height:1.45;color:var(--ink)}
+.castintro-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;width:min(1000px,90vw);margin-top:26px}
+.castintro-card{display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:16px;border:1px solid rgba(212,175,55,.42);background:linear-gradient(135deg,rgba(36,27,12,.88),rgba(16,12,6,.92));color:var(--ink);cursor:pointer;text-align:left;font-family:var(--sans);box-shadow:0 10px 28px rgba(0,0,0,.35);transition:border-color .2s,transform .2s,box-shadow .2s;animation:riseIn .55s cubic-bezier(.2,.8,.2,1) both}
+.castintro-card:hover{border-color:var(--gold-light);transform:translateY(-3px);box-shadow:0 16px 34px rgba(0,0,0,.45),0 0 24px rgba(212,175,55,.16)}
+.castintro-card:focus-visible,.cast-step:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
+.ci-num{font-family:var(--serif);font-weight:900;font-size:22px;color:var(--gold);min-width:28px}
+.ci-ava{font-size:28px;line-height:1}
+.ci-name{font-family:var(--serif);font-weight:700;font-size:clamp(18px,1.6vw,23px);color:var(--gold-light);white-space:nowrap}
+.castintro-hint{position:relative;z-index:1;margin-top:24px;font-size:13px;color:var(--muted)}
+.cast-wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(270px,350px) minmax(0,1fr);align-items:center;gap:clamp(24px,3.4vw,56px);width:min(1420px,93vw);text-align:left}
+.cast-side{min-width:0}
+.cast-ava{width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;margin-top:16px;background:radial-gradient(circle at 35% 30%,#2d220f,#110c05);border:2px solid var(--gold);box-shadow:0 0 0 5px rgba(212,175,55,.12),0 0 32px rgba(212,175,55,.22)}
+.cast-name{font-family:var(--serif);font-weight:900;font-size:clamp(44px,5.4vw,80px);line-height:1.04;margin-top:14px}
+.cast-tag{margin-top:12px;font-size:clamp(17px,1.55vw,22px);color:var(--gold-light);line-height:1.35;font-weight:600}
+.cast-status{margin-top:20px;display:inline-flex;align-items:center;gap:10px;padding:7px 13px;border:1px solid rgba(212,175,55,.4);border-radius:999px;font-size:12.5px;color:var(--ink);background:rgba(20,15,7,.7)}
+.cast-dot{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);animation:castPulse 1.6s ease-in-out infinite}
+.cast-status.paused .cast-dot{animation:none;opacity:.4;box-shadow:none}
+@keyframes castPulse{0%,100%{opacity:.4}50%{opacity:1}}
+.cast-steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.cast-step{min-width:36px;height:31px;padding:0 7px;border-radius:8px;border:1px solid rgba(212,175,55,.32);background:rgba(14,10,5,.6);color:var(--muted);font-family:var(--sans);font-weight:800;font-size:12px;cursor:pointer;transition:border-color .2s,color .2s,background-color .2s}
+.cast-step:hover{border-color:var(--gold);color:var(--gold-light)}
+.cast-step.on{background:var(--gold);color:#1a1204;border-color:var(--gold-light)}
+.cast-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.cast-btns .btn-gold{white-space:nowrap;padding:11px 18px;font-size:13px}
+.cast-hint{margin-top:12px;font-size:12px;color:var(--muted);line-height:1.45}
+.cast-stage{display:flex;align-items:center;justify-content:center;min-width:0;width:100%;height:min(66vh,660px)}
+.cast-frame{position:relative;width:600px;height:600px;border-radius:16px;background:#050403;border:1.5px solid rgba(212,175,55,.75);box-shadow:0 30px 90px rgba(0,0,0,.65),0 0 50px rgba(212,175,55,.14);overflow:hidden}
+.cast-video{display:block;width:100%;height:100%;object-fit:contain;cursor:pointer}
+.vf{position:absolute;width:24px;height:24px;border-color:rgba(246,226,122,.85);border-style:solid;pointer-events:none;z-index:3}
+.vf.tl{top:10px;left:10px;border-width:2px 0 0 2px;border-top-left-radius:6px}
+.vf.tr{top:10px;right:10px;border-width:2px 2px 0 0;border-top-right-radius:6px}
+.vf.bl{bottom:10px;left:10px;border-width:0 0 2px 2px;border-bottom-left-radius:6px}
+.vf.br{bottom:10px;right:10px;border-width:0 2px 2px 0;border-bottom-right-radius:6px}
+.cast-badge{position:absolute;top:14px;left:44px;z-index:3;padding:4px 10px;border-radius:7px;background:rgba(10,8,4,.72);color:var(--gold-light);font-size:11.5px;font-weight:700;letter-spacing:.1em;pointer-events:none}
+.cast-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.12);z-index:4}
+.cast-bar-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));transform-origin:left center;transform:scaleX(0)}
+.cast-play{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,4,2,.45);z-index:5;border:0;cursor:pointer}
+.cast-play.show{display:flex}
+.cast-play-in{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 30px;border-radius:20px;background:rgba(14,10,4,.92);border:2px solid var(--gold-light);color:var(--gold-light);box-shadow:0 0 50px rgba(212,175,55,.3)}
+.cast-play-in b{font-size:40px;line-height:1}
+.cast-play-in em{font-style:normal;font-family:var(--sans);font-weight:700;font-size:15px}
+.cast-end{position:absolute;left:50%;bottom:18px;transform:translateX(-50%) translateY(8px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:4;padding:9px 18px;border-radius:999px;background:rgba(12,9,4,.9);border:1px solid rgba(246,226,122,.7);color:var(--gold-light);font-weight:700;font-size:14px;white-space:nowrap;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.cast-end.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.slide.compact .cast-wrap{grid-template-columns:minmax(230px,285px) minmax(0,1fr);gap:22px}
+.slide.compact .cast-ava{width:54px;height:54px;font-size:26px;margin-top:8px}
+.slide.compact .cast-name{font-size:clamp(32px,4.4vw,48px);margin-top:8px}
+.slide.compact .cast-tag{font-size:15px;margin-top:6px}
+.slide.compact .cast-status{margin-top:10px;padding:5px 10px;font-size:11.5px}
+.slide.compact .cast-steps{margin-top:10px}
+.slide.compact .cast-btns{margin-top:12px}
+.slide.compact .cast-btns .btn-gold{padding:8px 13px;font-size:12px}
+.slide.compact .cast-hint{display:none}
+.slide.compact .cast-stage{height:min(60vh,500px)}
+.slide.compact .castintro-title{font-size:40px}
+.slide.compact .castintro-lead{font-size:15px;margin-top:8px}
+.slide.compact .castintro-grid{gap:10px;margin-top:14px}
+.slide.compact .castintro-card{padding:10px 14px}
+.slide.compact .castintro-hint{margin-top:12px}
+@media (max-width:980px){
+  .cast-wrap{grid-template-columns:1fr;gap:14px;text-align:center;width:92vw}
+  .cast-side{display:flex;flex-direction:column;align-items:center}
+  .cast-ava{display:none}
+  .cast-name{font-size:38px;margin-top:6px}
+  .cast-tag{font-size:15px;margin-top:4px}
+  .cast-status,.cast-hint{display:none}
+  .cast-steps,.cast-btns{margin-top:8px}
+  .cast-stage{height:min(52vh,440px)}
+  .castintro-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){
+  .cast-dot{animation:none!important}
+  .cast-step,.cast-end,.castintro-card{transition:none!important}
+}
 </style>
 </head>
 <body>
@@ -2142,6 +2220,50 @@ const CEREMONY = [
       { value:328, suffix:'', label:'сообщений за 14 октября' },
     ],
     footnote:'Данные выгрузки чата красоток, март–декабрь 2026. Заверено ведущим.' },
+
+  { type:'castintro', title:'Парад красоток',
+    people:[
+      {name:"Ваня", e:"🦜"},
+      {name:"Вадим", e:"🔥"},
+      {name:"Вероника", e:"🛠️"},
+      {name:"Настя", e:"🩺"},
+      {name:"Марика", e:"🧃"},
+      {name:"Саня", e:"🕺"},
+      {name:"Яна", e:"💅"},
+      {name:"Антон", e:"🎤"}
+    ] },
+
+  { type:'cast', title:"Ваня", no:1, e:"🦜", tag:"Попугайчик официально объявлен в розыск",
+    src:"media/intro-01-vanya.mp4", poster:"media/intro-01-vanya.jpg",
+    nextLabel:"Дальше ➔", endText:"✦ Красавчик! Пробел — следующий видос" },
+
+  { type:'cast', title:"Вадим", no:2, e:"🔥", tag:"Крафтит легенды. Рижское в инвентаре",
+    src:"media/intro-02-vadim.mp4", poster:"media/intro-02-vadim.jpg",
+    nextLabel:"Дальше ➔", endText:"✦ Крафт удался! Пробел — дальше" },
+
+  { type:'cast', title:"Вероника", no:3, e:"🛠️", tag:"Своё молоко она точно не отдаст",
+    src:"media/intro-03-veronika.mp4", poster:"media/intro-03-veronika.jpg",
+    nextLabel:"Дальше ➔", endText:"✦ Сцена снята! Пробел — дальше" },
+
+  { type:'cast', title:"Настя", no:4, e:"🩺", tag:"Главная по новогоднему настроению",
+    src:"media/intro-04-nastya.mp4", poster:"media/intro-04-nastya.jpg",
+    nextLabel:"Дальше ➔", endText:"✦ Огонь! Пробел — следующий видос" },
+
+  { type:'cast', title:"Марика", no:5, e:"🧃", tag:"Чёрно-белая эстетика и комплект металла",
+    src:"media/intro-05-marika.mp4", poster:"media/intro-05-marika.jpg",
+    nextLabel:"Дальше ➔", endText:"✦ Стиль принят! Пробел — к Сане" },
+
+  { type:'cast', title:"Саня", no:6, e:"🕺", tag:"Хозяин «Притона» и мастер груши",
+    src:"media/intro-06-sanya.mp4", poster:"media/intro-06-sanya.jpg",
+    nextLabel:"Дальше ➔", endText:"✦ Сильный удар! Пробел — к Яне" },
+
+  { type:'cast', title:"Яна", no:7, e:"💅", tag:"Главная по ноутбуку и саундтреку вечера",
+    src:"media/intro-07-yana.mp4", poster:"media/intro-07-yana.jpg",
+    nextLabel:"Дальше ➔", endText:"✦ Блеск! Пробел — последняя визитка" },
+
+  { type:'cast', title:"Антон", no:8, e:"🎤", tag:"Досмотрите до конца — он сейчас выйдет",
+    src:"media/intro-08-anton.mp4", poster:"media/intro-08-anton.jpg",
+    nextLabel:"Ведущий вечера ➔", endText:"✦ А теперь — ведущий вечера! Пробел" },
 
   { type:'jury', title:'Ведущий вечера',
     desc:'главный по красоте в этом зале',
@@ -3497,6 +3619,50 @@ function slideHTML(s){
         </div>`).join('')}
     </div>
     <div class="footnote">${s.footnote}</div>`;
+
+  if(s.type==='castintro') return `
+    <div class="cast-glow cast-glow-intro"></div>
+    <div class="kicker" style="position:relative;z-index:1">наша традиция · <b>перед первым конвертом</b></div>
+    <h2 class="castintro-title gold-text">Парад красоток</h2>
+    <div class="castintro-lead">Восемь человек — восемь видеовизиток, специально смонтированных под каждого. Мемы, характер и ноль лишней скромности.</div>
+    <div class="castintro-grid">${s.people.map((p,i)=>`
+      <button type="button" class="castintro-card" data-i="${i}" style="animation-delay:${0.12 + i*0.06}s">
+        <span class="ci-num">0${i+1}</span>
+        <span class="ci-ava">${p.e}</span>
+        <span class="ci-name">${p.name}</span>
+      </button>`).join('')}</div>
+    <div class="castintro-hint">каждый ролик стартует сам со звуком 🔊 · пробел — следующий слайд · клик по карточке — сразу к этому человеку</div>`;
+
+  if(s.type==='cast'){
+    const castAll = CEREMONY.filter(x=>x.type==='cast');
+    return `
+    <div class="cast-glow" style="background-image:url('${s.poster}')"></div>
+    <div class="cast-wrap">
+      <div class="cast-side">
+        <div class="kicker">видеовизитка <b>· ${s.no} из 08</b></div>
+        <div class="cast-ava">${s.e}</div>
+        <h2 class="cast-name gold-text">${s.title}</h2>
+        <div class="cast-tag">${s.tag}</div>
+        <div class="cast-status"><span class="cast-dot"></span><span class="cast-status-txt">сейчас играет · со звуком</span></div>
+        <div class="cast-steps">${castAll.map((x,j)=>`<button type="button" class="cast-step${j===s.no-1?' on':''}" data-j="${j}" title="${x.title}">${String(j+1).padStart(2,'0')}</button>`).join('')}</div>
+        <div class="cast-btns">
+          <button type="button" class="btn-gold small cast-replay">↻ Ещё раз</button>
+          <button type="button" class="btn-gold small cast-next">${s.nextLabel}</button>
+        </div>
+        <div class="cast-hint">пробел — следующий слайд · клик по видео — пауза / пуск<br>клик по цифре 01–08 — прыжок к нужному человеку</div>
+      </div>
+      <div class="cast-stage">
+        <div class="cast-frame">
+          <video class="cast-video" src="${s.src}" poster="${s.poster}" playsinline preload="auto"></video>
+          <i class="vf tl"></i><i class="vf tr"></i><i class="vf bl"></i><i class="vf br"></i>
+          <div class="cast-badge">0${s.no} / 08</div>
+          <div class="cast-bar"><div class="cast-bar-fill"></div></div>
+          <button type="button" class="cast-play"><span class="cast-play-in"><b>▶</b><em>включить со звуком</em></span></button>
+          <div class="cast-end">${s.endText}</div>
+        </div>
+      </div>
+    </div>`;
+  }
 
   if(s.type==='jury') return `
     <div class="kicker">официальная информация</div>
@@ -5004,7 +5170,7 @@ function cwMount(el, s){
 }
 
 /* ================= сборка и навигация ================= */
-const slideTitles = { welcome:'Приветствие', disclaimer:'Дисклеймер', rules:'Правила', stats:'Год в цифрах', jury:'Ведущий',
+const slideTitles = { castintro:'Парад красоток', welcome:'Приветствие', disclaimer:'Дисклеймер', rules:'Правила', stats:'Год в цифрах', jury:'Ведущий',
   oath:'Клятва', paparazzi:'Папарацци', fortune:'Предсказания', anon:'Поздравления', word:'Слово пацана', pose:'Повтори, красотка!', hockey:'День хоккея', finale:'Финал' };
 
 CEREMONY.forEach((s,i)=>{
@@ -5019,7 +5185,7 @@ CEREMONY.forEach((s,i)=>{
   mi.className = 'menu-item';
   const kind = {award:'номинация', detective:'номинация', break:'отбивка', hockey:'отбивка', moment:'итог года', quote:'итог года',
     oath:'интерактив', paparazzi:'интерактив', fortune:'интерактив', coronation:'интерактив',
-    battle:'интерактив', slowdance:'интерактив', pose:'игра', mosaic:'игра', anon:'момент', word:'момент', civilwar:'хроника'}[s.type] || 'церемония';
+    battle:'интерактив', slowdance:'интерактив', pose:'игра', mosaic:'игра', castintro:'представление', cast:'представление', anon:'момент', word:'момент', civilwar:'хроника'}[s.type] || 'церемония';
   mi.innerHTML = `<span class="mi-kind">${kind}</span><span class="mi-title">${s.title || slideTitles[s.type] || ''}</span>`;
   mi.onclick = ()=>{ go(i); closeMenu(); };
   menuList.appendChild(mi);
@@ -6379,6 +6545,114 @@ CEREMONY.forEach((s,i)=>{
     shuffleTeams();
     loadNext();
   }
+  if(s.type==='castintro'){
+    el.querySelectorAll('.castintro-card').forEach(btn=>{
+      btn.onclick = ()=>{
+        const first = slides.findIndex(sl=>sl.dataset.type==='cast');
+        if(first>=0) go(first + (+btn.dataset.i));
+      };
+    });
+  }
+  if(s.type==='cast'){
+    const v = el.querySelector('.cast-video');
+    const frame = el.querySelector('.cast-frame');
+    const stage = el.querySelector('.cast-stage');
+    const barFill = el.querySelector('.cast-bar-fill');
+    const playOv = el.querySelector('.cast-play');
+    const endEl = el.querySelector('.cast-end');
+    const statusBox = el.querySelector('.cast-status');
+    const statusTxt = el.querySelector('.cast-status-txt');
+    let playTimer = null, ended = false;
+
+    const setStatus = (txt, live)=>{
+      statusTxt.textContent = txt;
+      statusBox.classList.toggle('paused', !live);
+    };
+    const fitFrame = ()=>{
+      const stW = stage.clientWidth, stH = stage.clientHeight;
+      if(!stW || !stH) return;
+      const vw = v.videoWidth || 848, vh = v.videoHeight || 848;
+      const r = vw / vh;
+      let h = stH, w = h * r;
+      if(w > stW){ w = stW; h = w / r; }
+      frame.style.width = Math.round(w) + 'px';
+      frame.style.height = Math.round(h) + 'px';
+    };
+    addEventListener('resize', ()=>{ if(el.classList.contains('active')) fitFrame(); });
+
+    const startPlay = (forceSound)=>{
+      clearTimeout(playTimer);
+      ended = false;
+      endEl.classList.remove('show');
+      if(forceSound){ v.muted = false; } else { v.muted = muted; }
+      const p = v.play();
+      if(p && p.catch){
+        p.catch(()=>{
+          playOv.classList.add('show');
+          setStatus('нажми кнопку ▶ — включить со звуком', false);
+        });
+      }
+    };
+
+    v.addEventListener('loadedmetadata', fitFrame);
+    v.addEventListener('play', ()=>{
+      playOv.classList.remove('show');
+      if(!ended) setStatus(v.muted ? 'сейчас играет (без звука — клавиша M)' : 'сейчас играет · со звуком', true);
+    });
+    v.addEventListener('pause', ()=>{
+      if(!ended && !v.ended && el.classList.contains('active')) setStatus('пауза — клик по видео, чтобы продолжить', false);
+    });
+    v.addEventListener('timeupdate', ()=>{
+      if(v.duration) barFill.style.transform = 'scaleX(' + Math.min(1, v.currentTime / v.duration) + ')';
+    });
+    v.addEventListener('ended', ()=>{
+      ended = true;
+      endEl.classList.add('show');
+      setStatus('видеовизитка показана — пробел дальше', false);
+      confettiBurst(45);
+    });
+
+    el._castEnter = ()=>{
+      ended = false;
+      endEl.classList.remove('show');
+      playOv.classList.remove('show');
+      barFill.style.transform = 'scaleX(0)';
+      v.pause();
+      try{ v.currentTime = 0; }catch(e){}
+      fitFrame();
+      setTimeout(fitFrame, 300);
+      clearTimeout(playTimer);
+      playTimer = setTimeout(()=>{ if(slides[cur]===el && !ended) startPlay(false); }, 180);
+    };
+    el._castLeave = ()=>{
+      clearTimeout(playTimer);
+      v.pause();
+    };
+    el._castSpace = ()=>{
+      if(playOv.classList.contains('show')){ startPlay(true); return; }
+      navNext();
+    };
+
+    v.onclick = ()=>{
+      if(v.paused || v.ended){ if(v.ended) v.currentTime = 0; startPlay(false); }
+      else v.pause();
+    };
+    playOv.onclick = (ev)=>{ ev.stopPropagation(); startPlay(true); };
+    el.querySelector('.cast-replay').onclick = (ev)=>{
+      ev.stopPropagation();
+      try{ v.currentTime = 0; }catch(e){}
+      barFill.style.transform = 'scaleX(0)';
+      startPlay(false);
+    };
+    el.querySelector('.cast-next').onclick = (ev)=>{ ev.stopPropagation(); go(cur+1); };
+    el.querySelectorAll('.cast-step').forEach(b=>{
+      b.onclick = (ev)=>{
+        ev.stopPropagation();
+        const first = slides.findIndex(sl=>sl.dataset.type==='cast');
+        if(first>=0) go(first + (+b.dataset.j));
+      };
+    });
+  }
   if(s.type==='civilwar'){ cwMount(el, s); }
   if(s.type==='battle'){
     const btn = el.querySelector('.battle-btn');
@@ -6614,6 +6888,7 @@ function go(i){
   if(prevT==='karaoke' && slides[cur]._karaokePause) slides[cur]._karaokePause();
   if(prevT==='finale' && slides[cur]._finalePause) slides[cur]._finalePause();
   if(prevT==='civilwar' && slides[cur]._cwPause) slides[cur]._cwPause();
+  if(prevT==='cast' && slides[cur]._castLeave) slides[cur]._castLeave();
   if(prevT==='break'){ slides[cur].querySelectorAll('.dance-audio,.toast-audio').forEach(a=>a.pause()); }
   if(prevT==='award'){ slides[cur].querySelectorAll('.nom-audio').forEach(a=>{ a.pause(); const c=a.closest('.nom-card'); c.classList.remove('playing'); const b=c.querySelector('.nom-badge'); if(b) b.textContent='🎵'; }); }
   slides[cur].classList.remove('active','play');
@@ -6641,6 +6916,7 @@ function go(i){
   if(t==='break' && el._cinemaReset) el._cinemaReset();
   if(t==='battle' && el._battleReset) el._battleReset();
   if(t==='civilwar' && el._cwEnter) el._cwEnter();
+  if(t==='cast' && el._castEnter) el._castEnter();
   if(t==='slowdance') document.body.classList.add('slow-mode');
   if(t==='finale'){
     setTimeout(()=>confettiBurst(200), 450);
@@ -6775,6 +7051,7 @@ addEventListener('keydown', e=>{
       if(b && slides[cur].querySelector('.envelope-zone').style.display!=='none'){ e.preventDefault(); b.click(); }
     }
     if(t==='civilwar'){ if(!menuOverlay.classList.contains('on')){ e.preventDefault(); navNext(); } return; }
+    if(t==='cast'){ e.preventDefault(); if(slides[cur]._castSpace) slides[cur]._castSpace(); return; }
     if(t==='oath'){ e.preventDefault(); slides[cur].querySelector('.oath-btn').click(); }
     if(t==='mosaic'){ e.preventDefault(); if(slides[cur].dataset.final==='1') return; const b = slides[cur].querySelector(slides[cur].dataset.revealed==='1' ? '.mosaic-next' : '.mosaic-sharpen'); if(b) b.click(); }
     const cb = slides[cur].querySelector('.cinema-btn');
@@ -6900,6 +7177,7 @@ function ac(){
 function toggleSound(){
   muted = !muted;
   document.getElementById('soundBtn').textContent = muted?'🔇':'🔊';
+  document.querySelectorAll('.cast-video').forEach(v=>{ v.muted = muted; });
   if(master) master.gain.value = muted?0:1;
   document.querySelectorAll('.cw-audio').forEach(a=>{
     a.muted = muted;
