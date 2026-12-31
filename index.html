@@ -1761,12 +1761,7 @@ body.slow-mode .slow-glow{opacity:1}
 .show-img{
   position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
 }
-.show-shade{
-  position:absolute;inset:0;pointer-events:none;
-  background:
-    linear-gradient(180deg,rgba(7,5,3,.88),rgba(7,5,3,.22) 18%,rgba(7,5,3,.10) 42%,rgba(7,5,3,.34) 72%,rgba(7,5,3,.92)),
-    radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(7,5,3,.55) 100%);
-}
+.show-shade{display:none}
 .finale-hud{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;justify-content:safe center;padding:64px 24px 30px;pointer-events:none}
 .finale-hud>*{pointer-events:auto;flex-shrink:0}
 .finale-intro{display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity 1.2s ease, transform 1.2s ease}
@@ -1807,13 +1802,7 @@ body.slow-mode .slow-glow{opacity:1}
 .cr-photo img{width:100%;border-radius:12px;border:2px solid rgba(212,175,55,.55);box-shadow:0 14px 40px rgba(0,0,0,.6)}
 .cr-photo .photo-cap{margin-top:8px;font-size:15px;color:rgba(245,236,215,.85);text-shadow:0 2px 10px rgba(0,0,0,.9)}
 .cr-fin{font-family:var(--serif);font-style:italic;font-size:clamp(20px,3.2vw,28px);color:var(--gold-light);text-shadow:0 2px 14px rgba(0,0,0,.95)}
-.finale-outro{
-  position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;
-  padding:40px 30px;text-align:center;opacity:0;pointer-events:none;transition:opacity 2.2s ease;
-  background:radial-gradient(ellipse at 50% 50%, rgba(7,5,3,.62), rgba(7,5,3,.88));
-}
-.finale-outro.on{opacity:1}
-.finale-outro-text{font-family:var(--serif);font-weight:900;font-size:clamp(30px,5.4vw,62px);line-height:1.28;max-width:1000px}
+
 
 /* ---- нижняя навигация ---- */
 /* ---- навигация ---- */
@@ -4296,9 +4285,7 @@ function slideHTML(s){
         <div class="cr-block"><div class="cr-role">тайны года</div><div class="cr-name">остались тайнами<small>расследование продолжается</small></div></div>
         <div class="cr-block"><div class="cr-role">фотоархив вечера</div><div class="cr-name">85 кадров<small>всё, что вы сейчас видите позади титров</small></div></div>
         <div class="cr-block"><div class="cr-role">в главной роли</div><div class="cr-name gold-text">КРАСОТА</div></div>
-        <div class="cr-block"><div class="cr-fin">Увидимся на церемонии 2027.<br>PowerPoint больше не будет. 💛</div></div>
       </div></div>
-      <div class="finale-outro"><div class="finale-outro-text gold-text">Увидимся на церемонии 2027.<br>PowerPoint больше не будет. 💛</div></div>
       <audio class="finale-audio" src="media/basta-sansara.mp3" preload="none"></audio>
     </div>
     <div class="finale-hud">
@@ -6829,7 +6816,6 @@ CEREMONY.forEach((s,i)=>{
     const startBtn = el.querySelector('.finale-start');
     const toggleBtn = el.querySelector('.finale-toggle');
     const roll = el.querySelector('.credits-roll');
-    const outro = el.querySelector('.finale-outro');
     const soundEl = el.querySelector('.finale-sound');
     const layers = [...el.querySelectorAll('.show-layer')];
     const imgs = layers.map(l=>l.querySelector('.show-img'));
@@ -6882,7 +6868,6 @@ CEREMONY.forEach((s,i)=>{
       controls.classList.add('on');
       el.classList.remove('paused');
       toggleBtn.textContent = '⏸ Пауза';
-      outro.classList.remove('on');
       soundEl.textContent = '♪ «Сансара» грузится…';
       try{ audio.currentTime = 0; }catch(e){}
       playMusic();
@@ -6907,7 +6892,6 @@ CEREMONY.forEach((s,i)=>{
       }
     };
     el.querySelector('.finale-again').onclick = ()=>{
-      outro.classList.remove('on');
       if(!running) toggleBtn.click();
       resetRoll(true);
     };
@@ -6919,7 +6903,6 @@ CEREMONY.forEach((s,i)=>{
       el.classList.remove('paused');
       intro.classList.remove('hidden');
       controls.classList.remove('on');
-      outro.classList.remove('on');
       soundEl.textContent = '♪ звук готов';
       roll.classList.remove('go'); void roll.offsetWidth; roll.style.animationDelay = '';
       idx = 0;
@@ -6928,7 +6911,6 @@ CEREMONY.forEach((s,i)=>{
     };
     roll.addEventListener('animationend', e=>{
       if(e.target !== roll || !roll.classList.contains('go')) return;
-      outro.classList.add('on');
       confettiBurst(320);
     });
   }
