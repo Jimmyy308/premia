@@ -142,6 +142,7 @@ h1,h2{font-family:var(--serif);font-weight:900;line-height:1.08}
 }
 .cd-num{font-family:var(--serif);font-size:30px;font-weight:700;color:var(--gold-light)}
 .cd-lab{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.cd-newyear{padding:14px 30px;border:1px solid rgba(212,175,55,.45);border-radius:16px;background:rgba(212,175,55,.08);font-family:var(--serif);font-weight:700;font-size:clamp(20px,2.6vw,30px);color:var(--gold-light);text-shadow:0 2px 18px rgba(212,175,55,.35)}
 .btn-gold{
   font-family:var(--sans);font-weight:800;font-size:15px;letter-spacing:.12em;text-transform:uppercase;
   color:#1a1206;background:linear-gradient(120deg,var(--gold-light),var(--gold) 60%,var(--gold-dark));
@@ -3619,7 +3620,7 @@ function slideHTML(s){
   if(s.type==='welcome') return `
     <div class="curtain"><div class="curtain-panel left"></div><div class="curtain-panel right"></div></div>
     <div class="crown">👑</div>
-    <div class="kicker">дамы и господа! · <b>31 декабря</b> · вход по приглашениям</div>
+    <div class="kicker">дамы и господа! · <b>1 января</b> · вход по приглашениям</div>
     <h1 class="title-main gold-text">Премия<br>Красоток</h1>
     <div class="title-sub">добро пожаловать на церемонию — самые красивые итоги года уже здесь</div>
     <div class="cast-kicker">в главных ролях · восемь красоток</div>
@@ -7243,7 +7244,11 @@ const NY = new Date('2027-01-01T00:00:00');
 function tick(){
   const box = document.getElementById('countdown');
   if(!box) return;
-  let ms = NY - Date.now(); if(ms<0) ms=0;
+  const ms = NY - Date.now();
+  if(ms <= 0){
+    if(box.dataset.done !== '1'){ box.innerHTML = '<div class="cd-newyear">С Новым 2027 годом! ✨</div>'; box.dataset.done = '1'; }
+    return;
+  }
   const d = Math.floor(ms/864e5), h = Math.floor(ms/36e5)%24, m = Math.floor(ms/6e4)%60, s = Math.floor(ms/1e3)%60;
   const cells = [[d,'дней'],[h,'часов'],[m,'минут'],[s,'секунд']];
   box.innerHTML = cells.map(([v,l])=>`<div class="cd-cell"><div class="cd-num">${String(v).padStart(2,'0')}</div><div class="cd-lab">${l}</div></div>`).join('');
