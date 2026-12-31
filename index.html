@@ -1874,8 +1874,8 @@ body.idle .edge{opacity:0}
 .slide.compact .nom-note{font-size:12px;line-height:1.3}
 .slide.compact .nominees{gap:6px;margin-bottom:8px}
 .slide.compact .kicker{margin-bottom:8px;font-size:13px}
-.slide.compact .award-title{margin-bottom:2px}
-.slide.compact .award-desc{margin-bottom:10px;font-size:clamp(13px,1.7vw,17px)}
+.slide.compact .award-title{font-size:clamp(24px,3.6vw,42px);margin-bottom:2px}
+.slide.compact .award-desc{margin-bottom:6px;font-size:clamp(13px,1.6vw,16px);line-height:1.38}
 .slide.compact .envelope-zone{gap:10px}
 .slide.compact .btn-gold{font-size:14px;padding:12px 28px}
 .slide.compact .rule{padding:10px 14px;gap:12px}
@@ -2162,6 +2162,7 @@ body.idle .edge{opacity:0}
 .slide.compact .nom-note{font-size:11.5px;line-height:1.26;margin-top:4px}
 .slide.compact .envelope-zone{gap:8px}
 .slide.compact .envelope-zone .btn-gold{padding:11px 26px}
+.slide.compact .env3d{transform:scale(.8);margin:-13px 0}
 .slide.revealed.compact .nom-card{padding:7px 8px}
 .slide.revealed.compact .avatar{width:34px;height:34px;font-size:17px;margin-bottom:3px}
 .slide.revealed.compact .nominees{gap:7px;margin-bottom:8px}
@@ -2170,6 +2171,17 @@ body.idle .edge{opacity:0}
 .slide.compact .winner-trophy{font-size:38px;margin-top:4px}
 .slide.compact .buddy-zone{margin-top:8px;gap:5px}
 .slide.compact .reset-link{margin-top:8px}
+.slide[data-type="detective"] .winner-name{font-size:clamp(32px,5.5vw,68px)}
+.slide.compact[data-type="detective"] .award-desc{display:none}
+.slide.compact[data-type="detective"] .quote-card{padding:8px 18px;margin-bottom:4px}
+.slide.compact[data-type="detective"] .quote-text{font-size:clamp(17px,2.2vw,24px)}
+.slide.compact[data-type="detective"] .winner-label{margin-bottom:4px}
+.slide.compact[data-type="detective"] .winner-name{font-size:clamp(28px,4.2vw,50px)}
+.slide.compact[data-type="detective"] .winner-trophy{font-size:26px;margin-top:2px}
+.slide.compact[data-type="detective"] .break-actions{margin-top:8px}
+.slide.compact[data-type="detective"] .det-task{margin-top:8px;padding:10px 18px;max-width:840px}
+.slide.compact[data-type="detective"] .det-task-label{font-size:12px;margin-bottom:4px}
+.slide.compact[data-type="detective"] .det-task-text{font-size:clamp(14px,1.5vw,19px);line-height:1.38}
 
 .slide[data-type="welcome"].compact .crown{font-size:44px}
 .slide[data-type="welcome"].compact .title-main{font-size:clamp(34px,6vw,64px);margin:4px 0}
@@ -5377,6 +5389,7 @@ CEREMONY.forEach((s,i)=>{
         revealed = false;
         btn.textContent = 'Назвать виновника';
       }
+      fitSlide(el);
     };
   }
   if(s.type==='hockey'){
@@ -7137,7 +7150,7 @@ addEventListener('keydown', e=>{
       return;
     }
     if(t==='mosaic'){
-      if(slides[cur].dataset.final==='1'){ navNext(); return; }
+      if(slides[cur].dataset.final==='1'){ return; }
       const b = slides[cur].querySelector(slides[cur].dataset.revealed==='1' ? '.mosaic-next' : '.mosaic-sharpen');
       if(b) b.click(); else navNext();
       return;
